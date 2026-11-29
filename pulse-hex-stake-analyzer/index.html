@@ -8883,43 +8883,21 @@ function closeSupport(){document.getElementById('support-overlay').classList.rem
 
 fpr();setInterval(fpr,60000);
 
-// ── Version check — detect stale cached pages, auto-reload on fresh visits ──
-// Fetches a small range of the live index.html from the server (cache:'no-store' so the
-// browser cache can't lie to us), extracts its HSA_VERSION, and compares to the running one.
-// If they differ:
-//   • Initial check (5s after page load): auto-reload with a URL query param so a fresh
-//     visitor lands on the newest build without a manual refresh step. The query param
-//     acts as a cache-buster AND a reload-loop guard — if we already tried reloading
-//     for this specific server version and it didn't take, we skip the reload and show
-//     the banner instead so the user isn't caught in an infinite reload.
-//   • Recurring check (every 30 min): banner only — never auto-reload a live tab that
-//     might have wallet data or an analysis in progress.
-// Silent on failure (offline, local file:// use, CORS).
+// ── Version check — gentle reminder only (never silent / forced auto-reload) ──
+// Fetches a small range of the live index.html (cache:'no-store'), extracts HSA_VERSION,
+// and if newer shows the update banner. User clicks to refresh. Silent on failure.
 (function(){
-  const BUMP_PARAM='updated_from';
-  function checkVersion(isInitial){
+  function checkVersion(){
     fetch(location.href,{cache:'no-store',headers:{'Range':'bytes=0-8000'}})
     .then(r=>{if(!r.ok)return;return r.text()})
     .then(t=>{
       if(!t)return;
       const m=t.match(/HSA_VERSION\s*=\s*'([^']+)'/);
       if(!m||m[1]===HSA_VERSION)return;
-      const serverVer=m[1];
-      const currentUrl=new URL(location.href);
-      const alreadyTried=currentUrl.searchParams.get(BUMP_PARAM)===serverVer;
-      if(isInitial&&!alreadyTried){
-        // Cache-bust the reload with a URL query param — many caches key on the full URL.
-        // Using replace() so the "stale" URL doesn't get added to the back-history stack.
-        currentUrl.searchParams.set(BUMP_PARAM,serverVer);
-        location.replace(currentUrl.toString());
-        return;
-      }
-      // Either it's a recurring check, or the reload already ran once and we're still stale
-      // for the same version — fall back to the banner.
       document.getElementById('hsa-update-banner').classList.add('show');
     }).catch(()=>{});
   }
-  setTimeout(()=>checkVersion(true),5000);
-  setInterval(()=>checkVersion(false),1800000);
+  setTimeout(checkVersion,5000);
+  setInterval(checkVersion,1800000);
 })();
 </script>

@@ -72,7 +72,7 @@ All read-only. All public. No API keys.
 - **sessionStorage** for a same-tab scan cache (auto-wipes on tab close).
 - **localStorage** for one thing only: the recent-address history (key `hsa_recent_addrs`, capped at 20). A visible **Clear addresses** button next to the search bar wipes it any time. Skip this on shared computers.
 - No cookies, no analytics, no tracking, no telemetry.
-- **Auto-update:** on a fresh visit, the app quickly checks whether a newer version has been published and, if so, reloads once to pick it up (adds a `?updated_from=...` cache-buster to the URL). Tabs you've had open for a while show an "update available" banner instead of reloading, so an in-progress analysis is never interrupted.
+- **Update check:** periodically compares the running `HSA_VERSION` to the live page and shows an "update available" banner if newer. Never auto-reloads — user clicks the banner when ready.
 
 ## Technical Notes
 
