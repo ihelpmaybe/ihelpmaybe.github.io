@@ -206,6 +206,58 @@ a { color: var(--green); }
 
 .btn:disabled { opacity: 0.6; cursor: wait; }
 
+.x-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 18px 32px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--green-ink);
+  background: var(--green-fill);
+  border: 2px solid #c6ead6;
+  box-shadow:
+    0 0 0 1px var(--green-fill),
+    0 0 28px rgba(143, 191, 160, 0.75);
+}
+
+.x-go:hover,
+.x-go:focus-visible {
+  text-decoration: none;
+  color: var(--green-ink);
+  filter: brightness(1.12);
+}
+
+.nav a.x-go {
+  min-height: 52px;
+  padding: 14px 20px;
+  font-size: 18px;
+}
+
+.actions .x-go {
+  min-height: 76px;
+  min-width: min(100%, 340px);
+  padding: 22px 40px;
+  font-size: 28px;
+}
+
+.card-go.x-go {
+  width: 100%;
+  margin-top: 16px;
+  min-height: 60px;
+  padding: 16px 18px;
+  font-size: 20px;
+}
+
+.foot-links .x-go {
+  min-height: 64px;
+  font-size: 22px;
+}
+
 .sheet {
   background: var(--sheet);
   border: 1px solid var(--line);
@@ -379,6 +431,8 @@ a { color: var(--green); }
 }
 
 .card-go:hover { text-decoration: underline; }
+.card-go.x-go:hover,
+.foot-links .x-go:hover { text-decoration: none; }
 
 .rules {
   list-style: none;
