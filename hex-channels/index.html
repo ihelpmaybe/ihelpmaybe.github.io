@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Hex Channels</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <button id="menu" type="button" aria-label="menu" title="Chains">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
+      </svg>
+    </button>
+    <input id="q" type="search" placeholder="Search channels" autocomplete="off" spellcheck="false">
+    <label class="chain">
+      <span id="dot" class="dot" title="Waiting for channels"></span>
+      <select id="chain" aria-label="Chain">
+        <option value="All">All Chains</option>
+      </select>
+    </label>
+  </header>
+  <div id="stage">
+    <svg id="field" role="img" aria-label="Channel hexes"></svg>
+  </div>
+  <footer id="status">Loading channels…</footer>
+  <div id="backdrop" hidden></div>
+  <aside id="drawer" hidden>
+    <div class="drawer-head">Chains</div>
+    <div id="chainList"></div>
+  </aside>
+  <script src="vendor/d3.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

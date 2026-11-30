@@ -1,0 +1,158 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: #121212;
+  color: #fff;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+header {
+  height: 48px;
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px;
+  background: #212121;
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+#menu {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+#menu:hover { background: rgba(255, 255, 255, 0.08); }
+#q {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(300px, 46vw);
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  background: #1e1e1e;
+  color: #fff;
+  text-align: center;
+  font: inherit;
+  font-size: 14px;
+}
+#q::placeholder { color: rgba(255, 255, 255, 0.72); font-size: 14px; }
+#q:hover { border-color: rgba(255, 255, 255, 0.4); }
+#q:focus { outline: none; border-color: #fff; }
+.chain { position: relative; display: flex; align-items: center; }
+.dot {
+  position: absolute;
+  left: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6a6a6a;
+  pointer-events: none;
+  z-index: 1;
+}
+.dot.ok { background: #3ddc5a; box-shadow: 0 0 6px #3ddc5a; }
+.dot.bad { background: #f44336; }
+#chain {
+  appearance: none;
+  height: 36px;
+  min-width: 148px;
+  max-width: 220px;
+  padding: 0 28px 0 26px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  background: #1e1e1e url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='white' d='M1 1l5 5 5-5'/></svg>") no-repeat right 8px center;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+#chain:hover { border-color: rgba(255, 255, 255, 0.4); }
+#chain:focus { outline: none; border-color: #fff; }
+#stage { flex: 1; min-height: 0; position: relative; overflow: hidden; touch-action: none; }
+#field { width: 100%; height: 100%; display: block; background: #121212; }
+#status {
+  height: 32px;
+  flex: 0 0 32px;
+  background: #212121;
+  text-align: center;
+  line-height: 32px;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 16px;
+}
+#backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 20;
+}
+#drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(320px, 86vw);
+  background: #1e1e1e;
+  z-index: 21;
+  overflow: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.4);
+}
+.drawer-head {
+  padding: 16px 14px 8px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.55);
+}
+#chainList button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 7px 14px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
+#chainList button:hover,
+#chainList button.active { background: rgba(255, 255, 255, 0.08); }
+#chainList .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#chainList .n { color: rgba(255, 255, 255, 0.45); flex: 0 0 auto; }
+.node { cursor: grab; }
+.node:active { cursor: grabbing; }
+.node:hover { filter: brightness(1.12); }
+.badge {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+.ring { pointer-events: none; }
+@media (max-width: 720px) {
+  #q { position: static; transform: none; width: auto; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring animateTransform { display: none; }
+}
