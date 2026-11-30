@@ -17,7 +17,7 @@
       <nav class="nav" aria-label="Pages">
         <a href="#work">Work</a>
         <a href="#sample">Sample</a>
-        <a href="#brief">Brief</a>
+        <a data-reply href="https://x.com/StakeHEX5555" target="_blank" rel="noopener noreferrer">Message</a>
         <a href="terms.html">Terms</a>
       </nav>
     </div>
@@ -26,7 +26,7 @@
   <main id="main">
     <noscript>
       <div class="wrap noscript">
-        <p>Scripts are off. The fees on this page are still the fees. To send a brief, message on X and include the chain, the addresses, the question, a date if you have one, and a budget.</p>
+        <p>Scripts are off. The fees on this page are still the fees.</p>
       </div>
     </noscript>
 
@@ -37,7 +37,7 @@
           <h1>Tell us what to look at. We write the report.</h1>
           <p class="lede">We read public chain records and write them up as a document. You say what you want to see. The quote comes before any work.</p>
           <div class="actions">
-            <a class="btn" href="#brief">Start a brief</a>
+            <a class="btn" data-reply href="https://x.com/StakeHEX5555" target="_blank" rel="noopener noreferrer">Message on X</a>
             <a class="btn btn-ghost" href="#work">See the work</a>
           </div>
           <p class="specialty">PulseChain and HEX are the deep work. Other public chains are quoted for the extra time.</p>
@@ -88,28 +88,28 @@
             <h3 data-name="wallet">Wallet path</h3>
             <p class="price"><span class="price-k">Starting fee</span> <span class="price-num" data-fee="wallet">$250</span></p>
             <p class="line" data-line="wallet">One address, one chain, and where the value moved.</p>
-            <a class="card-go" href="#brief" data-pick="wallet">Request this</a>
+            <a class="card-go" data-reply href="https://x.com/StakeHEX5555" target="_blank" rel="noopener noreferrer">Request this</a>
           </article>
           <article class="offer">
             <p class="meta" data-time="token">Usual time · 4 days</p>
             <h3 data-name="token">Token or contract</h3>
             <p class="price"><span class="price-k">Starting fee</span> <span class="price-num" data-fee="token">$450</span></p>
             <p class="line" data-line="token">Supply, holders, liquidity, and the public contract record.</p>
-            <a class="card-go" href="#brief" data-pick="token">Request this</a>
+            <a class="card-go" data-reply href="https://x.com/StakeHEX5555" target="_blank" rel="noopener noreferrer">Request this</a>
           </article>
           <article class="offer">
             <p class="meta" data-time="stake">Usual time · 7 days</p>
             <h3 data-name="stake">Stake or whale</h3>
             <p class="price"><span class="price-k">Starting fee</span> <span class="price-num" data-fee="stake">$800</span></p>
             <p class="line" data-line="stake">HEX stakes, or a few wallets, and how they behaved.</p>
-            <a class="card-go" href="#brief" data-pick="stake">Request this</a>
+            <a class="card-go" data-reply href="https://x.com/StakeHEX5555" target="_blank" rel="noopener noreferrer">Request this</a>
           </article>
           <article class="offer">
             <p class="meta" data-time="custom">Dated in the quote</p>
             <h3 data-name="custom">Custom</h3>
             <p class="price"><span class="price-k">Starting fee</span> <span class="price-num" data-fee="custom">from $500</span></p>
             <p class="line" data-line="custom">Any other question. We name the scope and the date first.</p>
-            <a class="card-go" href="#brief" data-pick="custom">Request this</a>
+            <a class="card-go" data-reply href="https://x.com/StakeHEX5555" target="_blank" rel="noopener noreferrer">Request this</a>
           </article>
         </div>
         <ul class="rules">
@@ -192,7 +192,7 @@
         <div class="process">
           <article>
             <p class="step">01</p>
-            <h3>Send the brief</h3>
+            <h3>Message on X</h3>
             <p>Tell us the chain, the addresses, and the question.</p>
           </article>
           <article>
@@ -213,91 +213,6 @@
         </div>
       </div>
     </section>
-
-    <section class="section" id="brief">
-      <div class="wrap brief-grid">
-        <div class="brief-note">
-          <p class="section-k">The brief</p>
-          <h2>A brief we can quote</h2>
-          <ol class="send-list">
-            <li>One chain. A second chain is a second quote.</li>
-            <li>The address, token, or contract, copied in full.</li>
-            <li>The question, the way you would ask a person.</li>
-            <li>A budget band, so the quote can be yes or no.</li>
-            <li>A date only if you have one. Inside <span data-num="rushWindow">48 hours</span> is a rush.</li>
-          </ol>
-          <p>The menu starts at <span data-fee="wallet">$250</span>. Under that is often too small for a written report. Not sure is a fair answer.</p>
-          <p class="decline">We decline briefs that ask us to name a private person, promise a profit, or handle accounts, keys, or off-chain records.</p>
-        </div>
-        <form id="brief-form" novalidate>
-          <p id="menu-note" class="menu-note" hidden></p>
-          <input id="menu-pick" name="menu" type="hidden" value="">
-          <div class="fields">
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
-              <p class="field-error" id="name-error"></p>
-            </div>
-            <div class="field">
-              <label for="reply">Where to reply</label>
-              <input id="reply" name="reply" type="text" placeholder="X handle or email" aria-describedby="reply-error">
-              <p class="field-error" id="reply-error"></p>
-            </div>
-            <div class="field">
-              <label for="chain">Chain</label>
-              <select id="chain" name="chain" aria-describedby="chain-error">
-                <option value="">Choose a chain</option>
-                <option>PulseChain</option>
-                <option>HEX on PulseChain</option>
-                <option>HEX on Ethereum</option>
-                <option>Ethereum</option>
-                <option>Other public chain</option>
-              </select>
-              <p class="field-error" id="chain-error"></p>
-            </div>
-            <div class="field">
-              <label for="budget">Budget</label>
-              <select id="budget" name="budget" aria-describedby="budget-error budget-note">
-                <option value="">Choose a budget</option>
-                <option>Under $250</option>
-                <option>$250–$750</option>
-                <option>$750–$2,000</option>
-                <option>$2,000+</option>
-                <option>Not sure</option>
-              </select>
-              <p class="hint" id="budget-note" hidden>Under <span data-fee="wallet">$250</span> is often too small for a written report. The quote will say so, or point at a menu job.</p>
-              <p class="field-error" id="budget-error"></p>
-            </div>
-            <div class="field wide" id="chain-other-field" hidden>
-              <label for="chain-other">Which chain</label>
-              <input id="chain-other" name="chainOther" type="text" placeholder="Name the public chain" aria-describedby="chain-other-error">
-              <p class="field-error" id="chain-other-error"></p>
-            </div>
-            <div class="field">
-              <label for="needed">Needed by <span class="opt">Optional</span></label>
-              <input id="needed" name="needed" type="date" aria-describedby="needed-note needed-error">
-              <p class="hint" id="needed-note" hidden></p>
-              <p class="field-error" id="needed-error"></p>
-            </div>
-            <div class="field">
-              <label for="decision">What this is for <span class="opt">Optional</span></label>
-              <input id="decision" name="decision" type="text" placeholder="The decision this report should help">
-            </div>
-            <div class="field wide">
-              <label for="look">What to look at</label>
-              <textarea id="look" name="look" rows="6" placeholder="Addresses, token, or contract, and the question in a sentence or two." aria-describedby="look-error"></textarea>
-              <p class="hint">Do not send keys, seed phrases, or passwords.</p>
-              <p class="field-error" id="look-error"></p>
-            </div>
-          </div>
-          <div class="submit-row">
-            <button class="btn" id="brief-submit" type="submit">Send the brief</button>
-            <p class="fine">By sending, you agree to the <a href="terms.html">terms</a>.</p>
-          </div>
-          <div id="brief-status" class="status" role="status" hidden></div>
-        </form>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -313,6 +228,5 @@
     </div>
   </footer>
   <script src="js/config.js"></script>
-  <script src="js/brief.js"></script>
 </body>
 </html>
