@@ -1,10 +1,11 @@
 /* Fee board and reply link. Pages read these values.
-   formEndpoint: leave "" to copy the brief and open X.
+   formEndpoint: leave "" to open an X message with the brief filled in.
    Set "https://formspree.io/f/xxxxxxxx" to email the brief.
-   If that send fails, the brief is still copied and X opens. */
+   If that send fails, the X message still opens. */
 (function () {
   var cfg = {
     replyUrl: "https://x.com/StakeHEX5555",
+    replyUserId: "1962906332211904512",
     replyLabel: "Message on X",
     formEndpoint: "",
     offers: [

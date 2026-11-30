@@ -602,18 +602,6 @@ textarea:focus-visible {
   border-color: #6b4038;
 }
 
-.brief-out {
-  margin-top: 12px;
-  white-space: pre-wrap;
-  background: #161513;
-  color: var(--ink);
-  border: 1px solid var(--line);
-  padding: 14px;
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
 .fee-rail {
   position: sticky;
   top: 84px;

@@ -4,7 +4,6 @@
   if (!cfg || !form) return;
 
   var status = document.getElementById("brief-status");
-  var out = document.getElementById("brief-out");
   var submitBtn = document.getElementById("brief-submit");
   var chainSelect = document.getElementById("chain");
   var chainOtherField = document.getElementById("chain-other-field");
@@ -215,49 +214,15 @@
     ].join("\n");
   }
 
-  function showOut(text) {
-    out.hidden = false;
-    out.textContent = text;
+  function messageUrl(text) {
+    var id = cfg.replyUserId || "";
+    if (!id) return cfg.replyUrl;
+    return "https://x.com/messages/compose?recipient_id=" +
+      encodeURIComponent(id) + "&text=" + encodeURIComponent(text);
   }
 
-  function copyTextSync(text) {
-    var area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.top = "0";
-    area.style.left = "0";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.focus();
-    area.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-    document.body.removeChild(area);
-    return ok;
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(
-        function () { return true; },
-        function () { return copyTextSync(text); }
-      );
-    }
-    return Promise.resolve(copyTextSync(text));
-  }
-
-  function openReply() {
-    return window.open(cfg.replyUrl, "_blank", "noopener,noreferrer");
-  }
-
-  function selectOut() {
-    var range = document.createRange();
-    range.selectNodeContents(out);
-    var sel = window.getSelection();
-    if (!sel) return;
-    sel.removeAllRanges();
-    sel.addRange(range);
+  function openMessage(text) {
+    return window.open(messageUrl(text), "_blank", "noopener,noreferrer");
   }
 
   function endpoint() {
@@ -288,11 +253,9 @@
     }).then(function (res) { return res.ok; });
   }
 
-  function pasteLine(copied, opened) {
-    if (copied && opened) return "Brief copied. Paste it in a message on X.";
-    if (copied) return "Brief copied. The X tab did not open. Use Message on X and paste.";
-    if (opened) return "Copy was blocked. Select the brief below, then paste it on X.";
-    return "Copy was blocked and the X tab did not open. Select the brief below and use Message on X.";
+  function openedLine(opened) {
+    if (opened) return "Message opened on X.";
+    return "The message window was blocked. Use Message on X.";
   }
 
   form.addEventListener("submit", function (event) {
@@ -304,42 +267,22 @@
 
     var data = collect();
     var text = formatBrief(data);
-    showOut(text);
-    out.scrollIntoView({ block: "nearest" });
+    var url = endpoint();
     submitBtn.disabled = true;
 
-    var copiedNow = copyTextSync(text);
-    var url = endpoint();
     if (!url) {
-      var opened = openReply();
-      if (!copiedNow) selectOut();
-      setStatus(pasteLine(copiedNow, !!opened), false);
+      setStatus(openedLine(!!openMessage(text)), false);
       submitBtn.disabled = false;
-      if (!copiedNow) {
-        copyText(text).then(function (copied) {
-          if (!copied) return;
-          setStatus(pasteLine(true, !!opened), false);
-        });
-      }
       return;
     }
 
-    setStatus("Sending the brief.", false);
+    setStatus("Sending.", false);
     postBrief(url, data, text).then(
       function (ok) { return ok; },
       function () { return false; }
     ).then(function (ok) {
-      return copyText(text).then(function (copied) {
-        return { ok: ok, copied: copied };
-      });
-    }).then(function (result) {
-      if (result.ok) {
-        setStatus(
-          result.copied
-            ? "Brief sent. A copy is below if you want it."
-            : "Brief sent. The copy is below.",
-          false
-        );
+      if (ok) {
+        setStatus("Sent.", false);
         form.reset();
         chainOtherField.hidden = true;
         if (budgetNote) budgetNote.hidden = true;
@@ -347,12 +290,8 @@
         clearPicked();
         return;
       }
-      if (!result.copied) selectOut();
-      var openedLater = openReply();
-      setStatus(
-        "The email send failed. " + pasteLine(result.copied, !!openedLater),
-        true
-      );
+      var opened = openMessage(text);
+      setStatus("The email send failed. " + openedLine(!!opened), true);
     }).then(
       function () { submitBtn.disabled = false; },
       function () { submitBtn.disabled = false; }
