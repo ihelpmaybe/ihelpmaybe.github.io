@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chain Brief reads public chain records and writes a report. PulseChain and HEX are the deep work. You get a quote before any work starts.">
+  <meta name="theme-color" content="#12110f">
+  <title>Chain Brief — on-chain reports</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231e4d3a'/%3E%3Cpath d='M9 8h10l4 4v12H9V8z' fill='none' stroke='%23f4f1ea' stroke-width='1.6'/%3E%3Cpath d='M19 8v4h4M12 17h8M12 21h5' stroke='%23f4f1ea' stroke-width='1.4' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="mark" href="index.html">Chain Brief</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="#work">Work</a>
+        <a href="#sample">Sample</a>
+        <a href="#brief">Brief</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <div class="wrap noscript">
+        <p>Scripts are off. The fees on this page are still the fees. To send a brief, message on X and include the chain, the addresses, the question, a date if you have one, and a budget.</p>
+      </div>
+    </noscript>
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">On-chain reports</p>
+          <h1>Tell us what to look at. We write the report.</h1>
+          <p class="lede">We read public chain records and write them up as a document. You say what you want to see. The quote comes before any work.</p>
+          <div class="actions">
+            <a class="btn" href="#brief">Start a brief</a>
+            <a class="btn btn-ghost" href="#work">See the work</a>
+          </div>
+          <p class="specialty">PulseChain and HEX are the deep work. Other public chains are quoted for the extra time.</p>
+        </div>
+        <article class="sheet" aria-label="Sample report, short page">
+          <p class="sheet-banner">Sample</p>
+          <div class="sheet-body">
+            <div class="doc-head">
+              <p class="doc-k">Chain Brief</p>
+              <p class="doc-k">Wallet path · page 1</p>
+            </div>
+            <h2>Where the PLS went</h2>
+            <p class="doc-meta">PulseChain · March 2024 · one address</p>
+            <h3>Finding</h3>
+            <p>1,000,000 PLS left <span class="mono">0x4c1e…a91f</span>, sat in a public contract for two days, and came back. No other PLS move over 10,000 PLS that month.</p>
+            <p class="doc-limit">The record does not show who holds the keys, or why the move happened.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" aria-label="What the work is">
+      <div class="wrap facts">
+        <article>
+          <h2>You send</h2>
+          <p>A chain, an address or contract, and the question in a sentence.</p>
+        </article>
+        <article>
+          <h2>You receive</h2>
+          <p>A document: what the chain shows, the order of the moves, and the hashes.</p>
+        </article>
+        <article>
+          <h2>We will not</h2>
+          <p>Name a private person, promise a profit, or handle keys.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Fees and times are filled from js/config.js. This text matches that file when scripts are off. -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <p class="section-k">The menu</p>
+        <h2>Four ways to start</h2>
+        <p class="intro">The fee on the card is the starting price for that shape of job. A wider question is quoted as custom.</p>
+        <div class="offers">
+          <article class="offer">
+            <p class="meta" data-time="wallet">Usual time · 3 days</p>
+            <h3 data-name="wallet">Wallet path</h3>
+            <p class="price"><span class="price-k">Starting fee</span> <span class="price-num" data-fee="wallet">$250</span></p>
+            <p class="line" data-line="wallet">One address, one chain, and where the value moved.</p>
+            <a class="card-go" href="#brief" data-pick="wallet">Request this</a>
+          </article>
+          <article class="offer">
+            <p class="meta" data-time="token">Usual time · 4 days</p>
+            <h3 data-name="token">Token or contract</h3>
+            <p class="price"><span class="price-k">Starting fee</span> <span class="price-num" data-fee="token">$450</span></p>
+            <p class="line" data-line="token">Supply, holders, liquidity, and the public contract record.</p>
+            <a class="card-go" href="#brief" data-pick="token">Request this</a>
+          </article>
+          <article class="offer">
+            <p class="meta" data-time="stake">Usual time · 7 days</p>
+            <h3 data-name="stake">Stake or whale</h3>
+            <p class="price"><span class="price-k">Starting fee</span> <span class="price-num" data-fee="stake">$800</span></p>
+            <p class="line" data-line="stake">HEX stakes, or a few wallets, and how they behaved.</p>
+            <a class="card-go" href="#brief" data-pick="stake">Request this</a>
+          </article>
+          <article class="offer">
+            <p class="meta" data-time="custom">Dated in the quote</p>
+            <h3 data-name="custom">Custom</h3>
+            <p class="price"><span class="price-k">Starting fee</span> <span class="price-num" data-fee="custom">from $500</span></p>
+            <p class="line" data-line="custom">Any other question. We name the scope and the date first.</p>
+            <a class="card-go" href="#brief" data-pick="custom">Request this</a>
+          </article>
+        </div>
+        <ul class="rules">
+          <li>
+            <span class="rules-k">Menu</span>
+            Paid in full when you accept the quote.
+          </li>
+          <li>
+            <span class="rules-k">Custom over <span data-num="halfStart">$1,000</span></span>
+            Half to start, half when the report is delivered. At or under that line, paid in full.
+          </li>
+          <li>
+            <span class="rules-k">Rush</span>
+            Inside <span data-num="rushWindow">48 hours</span>, add <span data-num="rushPct">50%</span>. Only when the quote says so.
+          </li>
+          <li>
+            <span class="rules-k">Payment</span>
+            Stablecoin or PLS. The instructions come with the quote.
+          </li>
+        </ul>
+        <p class="fee-note">Usual times are not a promise. The quote names the date. <a href="terms.html">Full terms</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sample">
+      <div class="wrap">
+        <p class="section-k">The document</p>
+        <h2>What you receive</h2>
+        <div class="sample-grid">
+          <div>
+            <p class="intro">Every report has the same bones. The page on the right is a sample, with made-up addresses, so you can see the shape.</p>
+            <ol class="bones">
+              <li><strong>Question.</strong> The thing you asked, in your words.</li>
+              <li><strong>Scope and limits.</strong> Chain, addresses, and the dates we covered.</li>
+              <li><strong>What the chain shows.</strong> The transfers, stakes, or contract facts in the window.</li>
+              <li><strong>Timeline.</strong> The moves, in order.</li>
+              <li><strong>What the record does not show.</strong> Keys, motive, and anything off the chain.</li>
+              <li><strong>Sources.</strong> Transaction hashes and explorer links.</li>
+            </ol>
+          </div>
+          <div>
+            <article class="sheet" aria-label="Sample report">
+              <p class="sheet-banner">Sample — made-up addresses, not a client report</p>
+              <div class="sheet-body">
+                <div class="doc-head">
+                  <p class="doc-k">Chain Brief · Wallet path</p>
+                  <p class="doc-k">Sample · page 1 of 1</p>
+                </div>
+                <h2>March PLS, one address</h2>
+                <h3>Question</h3>
+                <p>Did <span class="mono">0x4c1e…a91f</span> send PLS to a public pool in March 2024?</p>
+                <h3>Scope</h3>
+                <p>One address. PulseChain. 1 March 2024 through 31 March 2024. Public records only.</p>
+                <p class="hash">0x4c1e00000000000000000000000000000000a91f</p>
+                <h3>What the chain shows</h3>
+                <p>On 12 March 2024 the address sent 1,000,000 PLS to the contract below. Two days later the same amount came back. No other PLS transfer over 10,000 PLS showed in that month.</p>
+                <p class="hash">0x91b00000000000000000000000000000000000c2</p>
+                <h3>Timeline</h3>
+                <ul class="ledger">
+                  <li><span>12 March 2024</span><span>1,000,000 PLS out</span></li>
+                  <li><span>14 March 2024</span><span>1,000,000 PLS back</span></li>
+                </ul>
+                <h3>What the record does not show</h3>
+                <p>Who holds the keys. Why the transfer happened. Anything that settled off the chain.</p>
+                <h3>Sources</h3>
+                <p class="hash">0x7f3c9a1e4b208d65c0e7f14a6b93d258e10c4f7a9b6d3e81c5a20f48d7e6b193</p>
+                <p class="doc-meta">A live report links the block explorer beside each hash.</p>
+              </div>
+            </article>
+            <p class="caption">Sample. Not a client. The addresses are made up.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap">
+        <p class="section-k">How it goes</p>
+        <h2>Four steps</h2>
+        <div class="process">
+          <article>
+            <p class="step">01</p>
+            <h3>Send the brief</h3>
+            <p>Tell us the chain, the addresses, and the question.</p>
+          </article>
+          <article>
+            <p class="step">02</p>
+            <h3>Written quote</h3>
+            <p>Scope, fee, and the date. Nothing starts before you accept.</p>
+          </article>
+          <article>
+            <p class="step">03</p>
+            <h3>Pay</h3>
+            <p>Stablecoin or PLS. The quote carries the instructions.</p>
+          </article>
+          <article>
+            <p class="step">04</p>
+            <h3>The report</h3>
+            <p>A document you can keep. Sources are in the file.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="brief">
+      <div class="wrap brief-grid">
+        <div class="brief-note">
+          <p class="section-k">The brief</p>
+          <h2>A brief we can quote</h2>
+          <ol class="send-list">
+            <li>One chain. A second chain is a second quote.</li>
+            <li>The address, token, or contract, copied in full.</li>
+            <li>The question, the way you would ask a person.</li>
+            <li>A budget band, so the quote can be yes or no.</li>
+            <li>A date only if you have one. Inside <span data-num="rushWindow">48 hours</span> is a rush.</li>
+          </ol>
+          <p>The menu starts at <span data-fee="wallet">$250</span>. Under that is often too small for a written report. Not sure is a fair answer.</p>
+          <p class="decline">We decline briefs that ask us to name a private person, promise a profit, or handle accounts, keys, or off-chain records.</p>
+        </div>
+        <form id="brief-form" novalidate>
+          <p id="menu-note" class="menu-note" hidden></p>
+          <input id="menu-pick" name="menu" type="hidden" value="">
+          <div class="fields">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+              <p class="field-error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="reply">Where to reply</label>
+              <input id="reply" name="reply" type="text" placeholder="X handle or email" aria-describedby="reply-error">
+              <p class="field-error" id="reply-error"></p>
+            </div>
+            <div class="field">
+              <label for="chain">Chain</label>
+              <select id="chain" name="chain" aria-describedby="chain-error">
+                <option value="">Choose a chain</option>
+                <option>PulseChain</option>
+                <option>HEX on PulseChain</option>
+                <option>HEX on Ethereum</option>
+                <option>Ethereum</option>
+                <option>Other public chain</option>
+              </select>
+              <p class="field-error" id="chain-error"></p>
+            </div>
+            <div class="field">
+              <label for="budget">Budget</label>
+              <select id="budget" name="budget" aria-describedby="budget-error budget-note">
+                <option value="">Choose a budget</option>
+                <option>Under $250</option>
+                <option>$250–$750</option>
+                <option>$750–$2,000</option>
+                <option>$2,000+</option>
+                <option>Not sure</option>
+              </select>
+              <p class="hint" id="budget-note" hidden>Under <span data-fee="wallet">$250</span> is often too small for a written report. The quote will say so, or point at a menu job.</p>
+              <p class="field-error" id="budget-error"></p>
+            </div>
+            <div class="field wide" id="chain-other-field" hidden>
+              <label for="chain-other">Which chain</label>
+              <input id="chain-other" name="chainOther" type="text" placeholder="Name the public chain" aria-describedby="chain-other-error">
+              <p class="field-error" id="chain-other-error"></p>
+            </div>
+            <div class="field">
+              <label for="needed">Needed by <span class="opt">Optional</span></label>
+              <input id="needed" name="needed" type="date" aria-describedby="needed-note needed-error">
+              <p class="hint" id="needed-note" hidden></p>
+              <p class="field-error" id="needed-error"></p>
+            </div>
+            <div class="field">
+              <label for="decision">What this is for <span class="opt">Optional</span></label>
+              <input id="decision" name="decision" type="text" placeholder="The decision this report should help">
+            </div>
+            <div class="field wide">
+              <label for="look">What to look at</label>
+              <textarea id="look" name="look" rows="6" placeholder="Addresses, token, or contract, and the question in a sentence or two." aria-describedby="look-error"></textarea>
+              <p class="hint">Do not send keys, seed phrases, or passwords.</p>
+              <p class="field-error" id="look-error"></p>
+            </div>
+          </div>
+          <div class="submit-row">
+            <button class="btn" id="brief-submit" type="submit">Send the brief</button>
+            <p class="fine">By sending, you agree to the <a href="terms.html">terms</a>. Or <a data-reply href="https://x.com/StakeHEX5555" target="_blank" rel="noopener noreferrer">message on X</a> and paste the brief.</p>
+          </div>
+          <div id="brief-status" class="status" role="status" hidden></div>
+          <pre id="brief-out" class="brief-out" hidden aria-label="Brief ready to paste"></pre>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <strong>Chain Brief</strong>
+        <p>Public chain reports. PulseChain and HEX are the deep work. Other public chains on request.</p>
+      </div>
+      <div class="foot-links">
+        <a href="terms.html">Terms</a>
+        <a data-reply data-reply-label href="https://x.com/StakeHEX5555" target="_blank" rel="noopener noreferrer">Message on X</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/brief.js"></script>
+</body>
+</html>
