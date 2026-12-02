@@ -1,0 +1,202 @@
+/**
+ * Shared ihelpmaybe footer — tip jar + Surveys + X.
+ * Host: https://ihelpmaybe.github.io/footer.js (+ footer.css)
+ *
+ * Use:
+ *   <div id="ihmb-footer"></div>
+ *   <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css" />
+ *   <script src="https://ihelpmaybe.github.io/footer.js" defer></script>
+ *
+ * Or set data-ihmb-footer on <body> to auto-append a mount.
+ */
+(function () {
+  const HUB = "https://ihelpmaybe.github.io";
+  const DONATE_URL = HUB + "/donate.json";
+  const SOCIAL_URL = HUB + "/social.json";
+  const FALLBACK_ADDR = "0x64fB4919D9336a059cbD5F4428E319d0F232F64d";
+  const FALLBACK_LABEL = "Donate (PLS / PulseChain)";
+  const FALLBACK_SURVEYS = HUB + "/surveys/";
+  const FALLBACK_X = "https://x.com/StakeHEX5555";
+  const PUBKEY_B64 = "MCowBQYDK2VwAyEAL0vlzfs/pP7qrgq3K61S1MisC0YCCSTJuiOrrVXlw2w=";
+  const ADDR_RE = /^0x[a-fA-F0-9]{40}$/;
+  const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const SEEN_KEY = "ihmb-donate-updated";
+
+  function shortAddr(addr) {
+    if (!addr || addr.length < 12) return addr || "—";
+    return addr.slice(0, 6) + "…" + addr.slice(-4);
+  }
+
+  function b64ToU8(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function dateOk(updated) {
+    if (!DATE_RE.test(updated)) return false;
+    const t = Date.parse(updated + "T00:00:00Z");
+    if (!Number.isFinite(t) || t > Date.now() + 2 * 86_400_000) return false;
+    try {
+      const prev = localStorage.getItem(SEEN_KEY);
+      if (prev && updated < prev) return false;
+    } catch (_) {}
+    return true;
+  }
+
+  async function verifyDonateSig(v, updated, address, label, sigB64) {
+    if (!globalThis.crypto || !crypto.subtle) return false;
+    try {
+      const key = await crypto.subtle.importKey(
+        "spki",
+        b64ToU8(PUBKEY_B64),
+        { name: "Ed25519" },
+        false,
+        ["verify"]
+      );
+      const msg = new TextEncoder().encode(
+        "v" + v + "\n" + updated + "\n" + address.toLowerCase() + "\n" + label
+      );
+      return crypto.subtle.verify("Ed25519", key, b64ToU8(sigB64), msg);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function resolveDonate() {
+    const ctrl = new AbortController();
+    const timer = setTimeout(function () {
+      ctrl.abort();
+    }, 2500);
+    try {
+      const res = await fetch(DONATE_URL, {
+        signal: ctrl.signal,
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        return { label: FALLBACK_LABEL, address: FALLBACK_ADDR };
+      }
+      const data = await res.json();
+      const v = Number(data && data.v != null ? data.v : 0);
+      const updated = String((data && data.updated) || "");
+      const sig = String((data && data.sig) || "");
+      const address =
+        (data && data.pulse && data.pulse.address) ||
+        (data && data.address) ||
+        "";
+      const label =
+        (data && data.pulse && data.pulse.label) ||
+        (data && data.label) ||
+        FALLBACK_LABEL;
+      if (v !== 1 || !sig || !ADDR_RE.test(address) || !dateOk(updated)) {
+        return { label: FALLBACK_LABEL, address: FALLBACK_ADDR };
+      }
+      if (!(await verifyDonateSig(v, updated, address, label, sig))) {
+        return { label: FALLBACK_LABEL, address: FALLBACK_ADDR };
+      }
+      try {
+        const prev = localStorage.getItem(SEEN_KEY);
+        if (!prev || updated > prev) localStorage.setItem(SEEN_KEY, updated);
+      } catch (_) {}
+      return { label: label, address: address };
+    } catch (_) {
+      return { label: FALLBACK_LABEL, address: FALLBACK_ADDR };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function resolveSocial() {
+    try {
+      const res = await fetch(SOCIAL_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error("social");
+      const data = await res.json();
+      return {
+        surveys: (data && data.surveys) || FALLBACK_SURVEYS,
+        xUrl: (data && data.x && data.x.url) || FALLBACK_X,
+        xHandle: (data && data.x && data.x.handle) || "@StakeHEX5555",
+      };
+    } catch (_) {
+      return {
+        surveys: FALLBACK_SURVEYS,
+        xUrl: FALLBACK_X,
+        xHandle: "@StakeHEX5555",
+      };
+    }
+  }
+
+  function ensureCss() {
+    if (document.getElementById("ihmb-footer-css")) return;
+    const link = document.createElement("link");
+    link.id = "ihmb-footer-css";
+    link.rel = "stylesheet";
+    link.href = HUB + "/footer.css?v=1";
+    document.head.appendChild(link);
+  }
+
+  function mountEl() {
+    let el = document.getElementById("ihmb-footer");
+    if (el) return el;
+    if (document.body && document.body.hasAttribute("data-ihmb-footer")) {
+      el = document.createElement("div");
+      el.id = "ihmb-footer";
+      document.body.appendChild(el);
+      return el;
+    }
+    return null;
+  }
+
+  async function paint(root) {
+    ensureCss();
+    const [tip, social] = await Promise.all([resolveDonate(), resolveSocial()]);
+    root.className = "ihmb-footer";
+    root.setAttribute("role", "contentinfo");
+    root.innerHTML =
+      '<span class="ihmb-footer-label"></span>' +
+      '<code class="ihmb-footer-addr"></code>' +
+      '<button type="button" class="ihmb-footer-copy">Copy</button>' +
+      '<a class="ihmb-footer-link ihmb-footer-surveys" rel="noopener">Surveys</a>' +
+      '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>';
+
+    const labelEl = root.querySelector(".ihmb-footer-label");
+    const addrEl = root.querySelector(".ihmb-footer-addr");
+    const copyBtn = root.querySelector(".ihmb-footer-copy");
+    const surveysA = root.querySelector(".ihmb-footer-surveys");
+    const xA = root.querySelector(".ihmb-footer-x");
+
+    labelEl.textContent = tip.label;
+    addrEl.textContent = shortAddr(tip.address);
+    addrEl.setAttribute("title", tip.address);
+    surveysA.href = social.surveys;
+    xA.href = social.xUrl;
+    xA.textContent = "X";
+    xA.setAttribute("title", social.xHandle);
+
+    copyBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(tip.address).then(
+        function () {
+          copyBtn.textContent = "Copied";
+          setTimeout(function () {
+            copyBtn.textContent = "Copy";
+          }, 1600);
+        },
+        function () {}
+      );
+    });
+  }
+
+  function boot() {
+    const root = mountEl();
+    if (!root) return;
+    paint(root);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  window.ihmbFooter = { refresh: boot };
+})();
