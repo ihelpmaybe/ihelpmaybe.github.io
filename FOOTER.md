@@ -4,8 +4,8 @@ One footer for every public face: **tip jar · Surveys · X**.
 
 ## Hosted files
 
-- https://ihelpmaybe.github.io/footer.js
-- https://ihelpmaybe.github.io/footer.css
+- https://ihelpmaybe.github.io/kit/footer.js
+- https://ihelpmaybe.github.io/kit/footer.css
 - https://ihelpmaybe.github.io/social.json — X + Surveys URLs
 - https://ihelpmaybe.github.io/donate.json — signed tip address
 
@@ -13,7 +13,7 @@ One footer for every public face: **tip jar · Surveys · X**.
 
 ```html
 <div id="ihmb-footer"></div>
-<script src="https://ihelpmaybe.github.io/footer.js" defer></script>
+<script src="https://ihelpmaybe.github.io/kit/footer.js" defer></script>
 ```
 
 CSS loads itself. Or put `data-ihmb-footer` on `<body>` and skip the div — script appends one.
