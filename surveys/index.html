@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <title>Surveys — ihelpmaybe</title>
+  <meta name="description" content="PulseChain network questionnaires — start Demand, then Talent. Donate PLS tip jar on this page." />
+  <style>
+    html, body { margin: 0; background: #000; color: #e8e8e8; font-family: "Segoe UI", system-ui, sans-serif; }
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 1.25rem clamp(1rem, 3vw, 2rem) 3rem; }
+    .eyebrow { margin: 0 0 0.4rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a8a; }
+    .eyebrow a { color: #bdbdbd; text-decoration: none; }
+    .eyebrow a:hover { text-decoration: underline; }
+    h1 { margin: 0 0 0.45rem; font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -0.02em; }
+    .lede { margin: 0 0 1.25rem; color: #8a8a8a; line-height: 1.45; max-width: 40rem; }
+    .lede strong { color: #e8e8e8; }
+    h2 { margin: 1.5rem 0 0.35rem; font-size: 1rem; font-weight: 650; }
+    .note { margin: 0 0 0.75rem; color: #8a8a8a; font-size: 0.88rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.65rem; }
+    .card {
+      display: flex; flex-direction: column; gap: 0.28rem;
+      background: #0a0a0a; border: 1px solid #222; border-radius: 10px;
+      padding: 0.8rem 0.85rem; text-decoration: none; min-height: 0;
+    }
+    .card:hover { border-color: #3a3a3a; }
+    .rank { font-size: 0.72rem; color: #9b8cff; font-variant-numeric: tabular-nums; }
+    .name { font-weight: 650; font-size: 0.95rem; }
+    .desc { font-size: 0.78rem; color: #8a8a8a; line-height: 1.35; }
+    .badge { align-self: flex-start; margin-top: 0.2rem; font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; color: #8a8a8a; border: 1px solid #222; border-radius: 999px; padding: 0.1rem 0.4rem; }
+    .donate {
+      margin: 1.75rem 0 0; padding: 0.9rem 1rem; border: 1px solid #2a2a2a; border-radius: 10px;
+      background: #0a0a0a; display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; align-items: center;
+    }
+    .donate-label { color: #e6b84d; font-weight: 650; font-size: 0.9rem; }
+    .donate code { font-size: 0.85rem; color: #cfcfcf; word-break: break-all; }
+    .donate button {
+      background: #151515; color: #e8e8e8; border: 1px solid #333; border-radius: 6px;
+      padding: 0.3rem 0.65rem; cursor: pointer; font: inherit; font-size: 0.85rem;
+    }
+    .donate button:hover { border-color: #555; }
+    .foot { margin-top: 1.25rem; font-size: 0.8rem; color: #8a8a8a; }
+    .foot a { color: #bdbdbd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow"><a href="/">ihelpmaybe</a> · pulsechain network</p>
+    <h1>Surveys</h1>
+    <p class="lede">Do them in order. <strong>1 Demand → 2 Talent</strong> first. One form beats none. Same doors as <a href="/questionnaires/">/questionnaires/</a>.</p>
+
+    <h2>Do in order</h2>
+    <p class="note">1 Demand · 2 Talent · then Projects → Content → Education → Onboarding → lane doors.</p>
+    <div class="grid" id="ranked"></div>
+
+    <h2>Optional</h2>
+    <p class="note">Only if that lane is you — after 1–2.</p>
+    <div class="grid" id="optional"></div>
+
+    <div class="donate" id="donate">
+      <span class="donate-label">Donate (PLS / PulseChain)</span>
+      <code id="addr">loading…</code>
+      <button type="button" id="copy">Copy</button>
+    </div>
+    <p class="foot"><a href="/">Hub</a> · <a href="/questionnaires/">Questionnaires twin</a></p>
+  </div>
+  <script>
+    const ranked = [
+      { rank:1, name:"Demand", desc:"Spine — pay · ONE tool · revealed want", href:"https://docs.google.com/forms/d/e/1FAIpQLSff-qybKWbKD43f5UrD3lo69XCHpebdV9qi_-3vcrO9mebssg/viewform" },
+      { rank:2, name:"Talent", desc:"Proof · hours · deal shapes · intro filters", href:"https://docs.google.com/forms/d/e/1FAIpQLScYrXLa-fmQO6vULwF7I4q8hz3SvxgRrUND2L92Y8BtfuLu3w/viewform" },
+      { rank:3, name:"Projects", desc:"Last user · pay · ONE unblock · triage", href:"https://docs.google.com/forms/d/e/1FAIpQLSdK2a4TzXWuX5rDIFjuqWnHsN8fCrLmLWAJCVUlSc8-Z2nw4A/viewform" },
+      { rank:4, name:"Content / Media", desc:"ONE explainer · finish / rage-quit · film slate", href:"https://docs.google.com/forms/d/e/1FAIpQLScRnWQZ4PZNXfd70KinLIovigAqjjt-aq816EDnGpAgMddWLQ/viewform" },
+      { rank:5, name:"Education", desc:"ONE class outcome · show-up · take or teach", href:"https://docs.google.com/forms/d/e/1FAIpQLSez0Ds2rfBLhEByq397-59qRZ3_Xg8zwmtX4TBBfexNafFlGA/viewform" },
+      { rank:6, name:"Onboarding / Rails", desc:"First 24h · broken step · pay for guided fix", href:"https://docs.google.com/forms/d/e/1FAIpQLSdfEMsaMNnG4ihuUEnsuoJtIaKC2OuTEVMx5QfEumIjGRMQCQ/viewform" },
+      { rank:7, name:"Safety / Scams", desc:"Near-miss · ONE tool · pay · inverse", href:"https://docs.google.com/forms/d/e/1FAIpQLScTI1nHq_OrG3H2Iv0m5dHG2W7zJ0nAxVKB4wZZmSegmqmR4A/viewform" },
+      { rank:8, name:"DeFi / Yield", desc:"Last capital action · ONE pain · pay", href:"https://docs.google.com/forms/d/e/1FAIpQLSdHoK-6EUVpVAXruBxL6Yhm7pkeRkQ1_kf49mP__Q3HIikV0w/viewform" },
+      { rank:9, name:"Pulse Products", desc:"Weekly open · abandon · pay for gap", href:"https://docs.google.com/forms/d/e/1FAIpQLSfgoRqYjg99KoY6Kc8lt0GEX6m9YpyE_l35MTnTEoYxXEObog/viewform" },
+      { rank:10, name:"Pump.tires", desc:"Last open · ONE pain · pay for fix", href:"https://docs.google.com/forms/d/e/1FAIpQLSeOl4HEefmbCU4Rzn_rP11eRqyHAI_S2in63Ax3KyrOL-7NLg/viewform" },
+      { rank:11, name:"NFTs / Art", desc:"Last Pulse NFT action · ONE drop · intros", href:"https://docs.google.com/forms/d/e/1FAIpQLSe53LGwEz8LpKynHCGOlqFsAhY5MgZgR-8PmCv3fh-5ISkqow/viewform" }
+    ];
+    const optional = [
+      { name:"Referral", desc:"Last share · ONE offer · ready to push", href:"https://docs.google.com/forms/d/e/1FAIpQLSc0GuTmYtBk2HfMEYMSbcklbJq5BDUXWOy-6PqvsGyLPQxm8A/viewform" },
+      { name:"Data", desc:"Last open · ONE gap · pay for the view", href:"https://docs.google.com/forms/d/e/1FAIpQLScSvLQke7hTvI-maW6XVHhNY3XdDS56eNRXB6SKG0Y8fQrppw/viewform" },
+      { name:"Creators / Cam", desc:"18+ tip rails · last tip · ONE rail change", href:"https://docs.google.com/forms/d/e/1FAIpQLSdj674TWuVKIZMB_QAwMycVIzYQyt-dZTemBoW4l3Ja5GA3VQ/viewform" },
+      { name:"Reach", desc:"Cohort / contact (feeds Demand)", href:"https://docs.google.com/forms/d/e/1FAIpQLSfyAcxAw7epJHnbt4WLCL-GvGkAfJDsjWXN0AaQkFoL6lKCow/viewform" },
+      { name:"Heartbeat", desc:"Motion (feeds Demand)", href:"https://docs.google.com/forms/d/e/1FAIpQLSc_OCaGaS-vVfR6CKtp4k_2VDgxV-d9DDgtVfpPVX2d7jNdLQ/viewform" },
+      { name:"Collaboration", desc:"Feeds Talent", href:"https://docs.google.com/forms/d/e/1FAIpQLSejXtHCBLu84ZMUfH346zhKY5U8tdTkCmzH-x58H-sTQVo-UA/viewform" },
+      { name:"Hardware", desc:"Devices — deposit vs pallet fantasy", href:"https://docs.google.com/forms/d/e/1FAIpQLSfPm01kY2ExGHJXWvmpoCbEpP3iI6wdWdDROWbwW_8ZuSe3Hg/viewform" }
+    ];
+    function card(d) {
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = d.href;
+      a.rel = "noopener";
+      a.target = "_blank";
+      a.innerHTML =
+        (d.rank != null ? '<span class="rank">' + d.rank + "</span>" : "") +
+        '<span class="name">' + d.name + "</span>" +
+        '<span class="desc">' + d.desc + "</span>" +
+        '<span class="badge">Google Form</span>';
+      return a;
+    }
+    const r = document.getElementById("ranked");
+    const o = document.getElementById("optional");
+    ranked.forEach((d) => r.appendChild(card(d)));
+    optional.forEach((d) => o.appendChild(card(d)));
+
+    const fallback = "0x64fB4919D9336a059cbD5F4428E319d0F232F64d";
+    const addrEl = document.getElementById("addr");
+    const copyBtn = document.getElementById("copy");
+    let addr = fallback;
+    function short(a) { return a.slice(0, 6) + "…" + a.slice(-4); }
+    function setAddr(a) {
+      addr = a;
+      addrEl.textContent = short(a);
+      addrEl.title = a;
+    }
+    setAddr(fallback);
+    fetch("/donate.json", { cache: "no-store" })
+      .then((res) => res.ok ? res.json() : null)
+      .then((j) => {
+        if (j && j.pulse && j.pulse.address) setAddr(String(j.pulse.address));
+      })
+      .catch(() => {});
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(addr);
+        copyBtn.textContent = "Copied";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>
