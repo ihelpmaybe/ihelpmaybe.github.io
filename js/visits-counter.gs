@@ -7,27 +7,35 @@
  *   Who has access: Anyone
  * Copy the /exec URL into visits-config.js → countUrl
  *
- * Pixel: GET ?site=chart&ts=…  (image beacon)
- * Rows on Sheet1: date | site | visits
+ * Session pixel: GET ?site=chart&ts=…
+ *   Sheet1: date | site | visits
+ * Action hit:   GET ?site=hex-watch&event=lookup&ts=…
+ *   Events:  date | site | event | count
  */
-var TAB = "Sheet1";
+var VISITS_TAB = "Sheet1";
+var EVENTS_TAB = "Events";
 
 function doGet(e) {
-  var site = normalizeSite(e && e.parameter && e.parameter.site);
+  var site = normalizeToken(e && e.parameter && e.parameter.site, 32);
+  var eventName = normalizeToken(e && e.parameter && e.parameter.event, 24);
   try {
-    bump(site);
+    if (eventName) {
+      bumpEvent(site, eventName);
+    } else if (site && site !== "unknown") {
+      bumpVisit(site);
+    }
   } catch (err) {
-    // Still return a 1x1 so the image beacon doesn't error in the browser.
+    // Still return ok so the image beacon does not error in the browser.
   }
   return ContentService.createTextOutput("ok").setMimeType(ContentService.MimeType.TEXT);
 }
 
-function normalizeSite(raw) {
+function normalizeToken(raw, max) {
   var s = String(raw || "unknown")
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9_-]+/g, "-")
-    .slice(0, 32);
+    .slice(0, max || 32);
   return s || "unknown";
 }
 
@@ -36,9 +44,9 @@ function todayStamp() {
   return Utilities.formatDate(new Date(), tz, "yyyy-MM-dd");
 }
 
-function bump(site) {
+function bumpVisit(site) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(TAB) || ss.insertSheet(TAB);
+  var sh = ss.getSheetByName(VISITS_TAB) || ss.insertSheet(VISITS_TAB);
   if (sh.getLastRow() === 0) {
     sh.appendRow(["date", "site", "visits"]);
   }
@@ -56,6 +64,35 @@ function bump(site) {
     }
   }
   sh.appendRow([day, site, 1]);
+}
+
+function bumpEvent(site, eventName) {
+  if (!site || site === "unknown") return;
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(EVENTS_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(EVENTS_TAB);
+    sh.appendRow(["date", "site", "event", "count"]);
+  } else if (sh.getLastRow() === 0) {
+    sh.appendRow(["date", "site", "event", "count"]);
+  }
+  var day = todayStamp();
+  var data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    var rowDay = formatCellDay(data[i][0]);
+    var rowSite = String(data[i][1] || "")
+      .trim()
+      .toLowerCase();
+    var rowEvent = String(data[i][2] || "")
+      .trim()
+      .toLowerCase();
+    if (rowDay === day && rowSite === site && rowEvent === eventName) {
+      var n = Number(data[i][3]) || 0;
+      sh.getRange(i + 1, 4).setValue(n + 1);
+      return;
+    }
+  }
+  sh.appendRow([day, site, eventName, 1]);
 }
 
 function formatCellDay(v) {

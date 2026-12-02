@@ -3,6 +3,23 @@
 const LABELS = {
   guide: "HEX TV Guide",
   chart: "From The Bottom",
+  "hex-watch": "HEX Watch",
+  "hsi-watch": "HSI Watch",
+  hub: "Hub",
+  hearts: "Heart’s Archive",
+  "chain-brief": "Chain Brief",
+  sellhex: "SellHEX",
+  tip: "Tip",
+  sandbox: "Pulse Sandbox",
+  garden: "PulseChain Garden",
+  "pulse-alerts": "Pulse Alerts",
+  "hex-channels": "HEX Channels",
+  "pulse-hex-daily": "Pulse HEX Daily",
+  delta: "Delta Discounts",
+  "free-super-chat": "Free Super Chat",
+  "just-the-tip": "Just The Tip",
+  pulsetape: "PulseTape",
+  surveys: "Surveys",
 };
 
 function cellText(cell) {
