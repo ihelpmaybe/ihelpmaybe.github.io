@@ -1,6 +1,8 @@
 # Shared footer (hub)
 
-One footer for every public face: **tip jar · Surveys · X**.
+One footer for every public face: **tip jar · Hub · Surveys · X**.
+
+Hub always links back to https://ihelpmaybe.github.io/
 
 ## Hosted files
 
@@ -21,5 +23,5 @@ One footer for every public face: **tip jar · Surveys · X**.
 | Want | Edit |
 |------|------|
 | Tip address | donate.json (sign + deploy) |
-| X / Surveys | social.json |
+| Hub / X / Surveys | social.json |
 | Look | footer.css |

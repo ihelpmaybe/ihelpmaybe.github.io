@@ -113,12 +113,14 @@
       if (!res.ok) throw new Error("social");
       const data = await res.json();
       return {
+        hub: (data && data.hub) || HUB + "/",
         surveys: (data && data.surveys) || FALLBACK_SURVEYS,
         xUrl: (data && data.x && data.x.url) || FALLBACK_X,
         xHandle: (data && data.x && data.x.handle) || "@StakeHEX5555",
       };
     } catch (_) {
       return {
+        hub: HUB + "/",
         surveys: FALLBACK_SURVEYS,
         xUrl: FALLBACK_X,
         xHandle: "@StakeHEX5555",
@@ -131,7 +133,7 @@
     const link = document.createElement("link");
     link.id = "ihmb-footer-css";
     link.rel = "stylesheet";
-    link.href = HUB + "/kit/footer.css?v=1";
+    link.href = HUB + "/footer.css?v=2";
     document.head.appendChild(link);
   }
 
@@ -156,18 +158,21 @@
       '<span class="ihmb-footer-label"></span>' +
       '<code class="ihmb-footer-addr"></code>' +
       '<button type="button" class="ihmb-footer-copy">Copy</button>' +
+      '<a class="ihmb-footer-link ihmb-footer-hub" rel="noopener">Hub</a>' +
       '<a class="ihmb-footer-link ihmb-footer-surveys" rel="noopener">Surveys</a>' +
       '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>';
 
     const labelEl = root.querySelector(".ihmb-footer-label");
     const addrEl = root.querySelector(".ihmb-footer-addr");
     const copyBtn = root.querySelector(".ihmb-footer-copy");
+    const hubA = root.querySelector(".ihmb-footer-hub");
     const surveysA = root.querySelector(".ihmb-footer-surveys");
     const xA = root.querySelector(".ihmb-footer-x");
 
     labelEl.textContent = tip.label;
     addrEl.textContent = shortAddr(tip.address);
     addrEl.setAttribute("title", tip.address);
+    hubA.href = (social && social.hub) || HUB + "/";
     surveysA.href = social.surveys;
     xA.href = social.xUrl;
     xA.textContent = "X";
