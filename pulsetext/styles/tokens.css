@@ -1,0 +1,78 @@
+:root {
+  --bg0: #0b0c0f;
+  --bg1: #12141a;
+  --ink: #f2efe8;
+  --muted: #9a958a;
+  --line: rgba(242, 239, 232, 0.12);
+  --accent: #ff3b5c;
+  --accent-ink: #14080c;
+  --panel: rgba(22, 24, 30, 0.82);
+  --field: #0e1015;
+  --glow-a: rgba(255, 59, 92, 0.22);
+  --glow-b: rgba(56, 120, 255, 0.14);
+  --font-display: "Syne", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  background:
+    radial-gradient(1000px 520px at 8% -8%, var(--glow-a) 0%, transparent 55%),
+    radial-gradient(900px 480px at 100% 0%, var(--glow-b) 0%, transparent 52%),
+    linear-gradient(165deg, var(--bg0), var(--bg1));
+}
+
+.noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.wave {
+  pointer-events: none;
+  position: fixed;
+  right: -12%;
+  top: 8%;
+  width: min(70vw, 640px);
+  height: min(70vw, 640px);
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0 14px,
+      rgba(255, 59, 92, 0.07) 14px 16px
+    );
+  mask-image: radial-gradient(circle, #000 30%, transparent 72%);
+  animation: pulse-wave 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes pulse-wave {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
