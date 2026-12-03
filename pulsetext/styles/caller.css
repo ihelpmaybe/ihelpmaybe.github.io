@@ -1,0 +1,138 @@
+.caller-modal-panel {
+  width: min(28rem, 100%);
+}
+
+.caller-profile-stats {
+  margin-bottom: 0.85rem;
+}
+
+.caller-aka-list {
+  display: grid;
+  gap: 0.4rem;
+  max-height: 14rem;
+  overflow: auto;
+}
+
+.caller-aka-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.caller-aka-name {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.tip-pill {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(255, 59, 92, 0.4);
+}
+
+.msg-tx {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pay-status {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pay-status.is-paid {
+  color: #7dffa3;
+  border: 1px solid rgba(125, 255, 163, 0.45);
+}
+
+.pay-status.is-not-paid {
+  color: #ff8f8f;
+  border: 1px solid rgba(255, 143, 143, 0.45);
+}
+
+.msg.is-tip .msg-text {
+  font-size: 0.92rem;
+}
+
+.caller-avg small {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.caller-avg.rating-hot {
+  color: #ffd56a;
+  border-color: rgba(255, 213, 106, 0.45);
+}
+.caller-avg.rating-good {
+  color: #7dffa3;
+  border-color: rgba(125, 255, 163, 0.4);
+}
+.caller-avg.rating-meh {
+  color: #c9c2b4;
+}
+.caller-avg.rating-skip {
+  color: #ff8f8f;
+  border-color: rgba(255, 143, 143, 0.4);
+}
+
+.rating-avg {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.msg-head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0;
+}
+
+.msg-amount {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.msg-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.msg audio {
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .msg-head {
+    flex-wrap: wrap;
+  }
+}
