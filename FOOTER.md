@@ -2,6 +2,8 @@
 
 One footer for every public face: **tip jar · Hub · Surveys · X**.
 
+Full new-face paste (dark head · footer · visits) → [BOILERPLATE.md](./BOILERPLATE.md).
+
 Hub always links back to https://ihelpmaybe.github.io/
 
 ## Hosted files
@@ -18,6 +20,8 @@ Hub always links back to https://ihelpmaybe.github.io/
 <script src="https://ihelpmaybe.github.io/footer.js" defer></script>
 ```
 
+Skip the tip jar on one page: put `data-ihmb-no-donate` on `#ihmb-footer` (or on `body`).
+
 ## Change once
 
 | Want | Edit |
@@ -25,3 +29,4 @@ Hub always links back to https://ihelpmaybe.github.io/
 | Tip address | donate.json (sign + deploy) |
 | Hub / X / Surveys | social.json |
 | Look | footer.css |
+| No tip on one face | `data-ihmb-no-donate` on the mount |

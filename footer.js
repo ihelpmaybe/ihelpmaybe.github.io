@@ -149,35 +149,48 @@
     return null;
   }
 
+  function wantsDonate(root) {
+    if (!root) return true;
+    if (root.hasAttribute("data-ihmb-no-donate")) return false;
+    if (document.body && document.body.hasAttribute("data-ihmb-no-donate")) return false;
+    return true;
+  }
+
   async function paint(root) {
     ensureCss();
-    const [tip, social] = await Promise.all([resolveDonate(), resolveSocial()]);
+    const showDonate = wantsDonate(root);
+    const social = await resolveSocial();
+    const tip = showDonate ? await resolveDonate() : null;
     root.className = "ihmb-footer";
     root.setAttribute("role", "contentinfo");
     root.innerHTML =
-      '<span class="ihmb-footer-label"></span>' +
-      '<code class="ihmb-footer-addr"></code>' +
-      '<button type="button" class="ihmb-footer-copy">Copy</button>' +
+      (showDonate
+        ? '<span class="ihmb-footer-label"></span>' +
+          '<code class="ihmb-footer-addr"></code>' +
+          '<button type="button" class="ihmb-footer-copy">Copy</button>'
+        : "") +
       '<a class="ihmb-footer-link ihmb-footer-hub" rel="noopener">Hub</a>' +
       '<a class="ihmb-footer-link ihmb-footer-surveys" rel="noopener">Surveys</a>' +
       '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>';
 
-    const labelEl = root.querySelector(".ihmb-footer-label");
-    const addrEl = root.querySelector(".ihmb-footer-addr");
-    const copyBtn = root.querySelector(".ihmb-footer-copy");
     const hubA = root.querySelector(".ihmb-footer-hub");
     const surveysA = root.querySelector(".ihmb-footer-surveys");
     const xA = root.querySelector(".ihmb-footer-x");
 
-    labelEl.textContent = tip.label;
-    addrEl.textContent = shortAddr(tip.address);
-    addrEl.setAttribute("title", tip.address);
     hubA.href = (social && social.hub) || HUB + "/";
     surveysA.href = social.surveys;
     xA.href = social.xUrl;
     xA.textContent = "X";
     xA.setAttribute("title", social.xHandle);
 
+    if (!showDonate || !tip) return;
+
+    const labelEl = root.querySelector(".ihmb-footer-label");
+    const addrEl = root.querySelector(".ihmb-footer-addr");
+    const copyBtn = root.querySelector(".ihmb-footer-copy");
+    labelEl.textContent = tip.label;
+    addrEl.textContent = shortAddr(tip.address);
+    addrEl.setAttribute("title", tip.address);
     copyBtn.addEventListener("click", function () {
       navigator.clipboard.writeText(tip.address).then(
         function () {
