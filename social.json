@@ -7,6 +7,7 @@
   },
   "hub": "https://ihelpmaybe.github.io/",
   "surveys": "https://ihelpmaybe.github.io/surveys/",
+  "chats": "https://ihelpmaybe.github.io/chats/",
   "donate": "https://ihelpmaybe.github.io/donate.json",
   "groupChats": [
     {
@@ -32,6 +33,10 @@
     {
       "name": "Hexico",
       "href": "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu"
+    },
+    {
+      "name": "The Shit Storm",
+      "href": "https://x.com/i/chat/group_join/g2117310601877926139/VdVb3r354E"
     }
   ]
 }
