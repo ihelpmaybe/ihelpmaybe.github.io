@@ -1,0 +1,514 @@
+{
+  "title": "PulseChain Socials",
+  "tagline": "X groups, X accounts, Telegram, Reddit — links only.",
+  "source": "social.json groupChats + Garden links social + plstart/pulse-chats rooms",
+  "updated": "2026-12-04",
+  "rooms": [
+    {
+      "name": "PulseChain Garden",
+      "url": "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3",
+      "platform": "x",
+      "kind": "group",
+      "official": false,
+      "group": "X Groups"
+    },
+    {
+      "name": "FreeRH",
+      "url": "https://x.com/i/chat/group_join/g2125741445747494981/r6ANZlu5sE",
+      "platform": "x",
+      "kind": "group",
+      "official": false,
+      "group": "X Groups"
+    },
+    {
+      "name": "Pulsechain Signal Boost",
+      "url": "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q",
+      "platform": "x",
+      "kind": "group",
+      "official": false,
+      "group": "X Groups"
+    },
+    {
+      "name": "PumpTires",
+      "url": "https://x.com/i/chat/group_join/g2128807271773905403/hG8NJzMRK2",
+      "platform": "x",
+      "kind": "group",
+      "official": false,
+      "group": "X Groups"
+    },
+    {
+      "name": "PulseChain",
+      "url": "https://x.com/i/chat/group_join/g2128807375431950761/NxX5EdDV06",
+      "platform": "x",
+      "kind": "group",
+      "official": false,
+      "group": "X Groups"
+    },
+    {
+      "name": "Hexico",
+      "url": "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu",
+      "platform": "x",
+      "kind": "group",
+      "official": false,
+      "group": "X Groups"
+    },
+    {
+      "name": "The Shit Storm",
+      "url": "https://x.com/i/chat/group_join/g2117310601877926139/VdVb3r354E",
+      "platform": "x",
+      "kind": "group",
+      "official": false,
+      "group": "X Groups"
+    },
+    {
+      "name": "@RichardHeartWin",
+      "url": "https://x.com/RichardHeartWin",
+      "platform": "x",
+      "kind": "profile",
+      "official": true,
+      "group": "X Accounts",
+      "note": "Richard Heart"
+    },
+    {
+      "name": "@PulsechainCom",
+      "url": "https://x.com/PulsechainCom",
+      "platform": "x",
+      "kind": "profile",
+      "official": true,
+      "group": "X Accounts",
+      "note": "PulseChain"
+    },
+    {
+      "name": "@HEXCrypto",
+      "url": "https://x.com/HEXCrypto",
+      "platform": "x",
+      "kind": "profile",
+      "official": true,
+      "group": "X Accounts",
+      "note": "HEX"
+    },
+    {
+      "name": "@StakeHEX5555",
+      "url": "https://x.com/StakeHEX5555",
+      "platform": "x",
+      "kind": "profile",
+      "official": false,
+      "group": "X Accounts",
+      "note": "Hexlena · HEX / Pulse art"
+    },
+    {
+      "name": "@PUMPtires",
+      "url": "https://x.com/PUMPtires",
+      "platform": "x",
+      "kind": "profile",
+      "official": false,
+      "group": "X Accounts",
+      "note": "PUMP.tires"
+    },
+    {
+      "name": "@HeartsArc",
+      "url": "https://x.com/HeartsArc",
+      "platform": "x",
+      "kind": "profile",
+      "official": false,
+      "group": "X Accounts",
+      "note": "Hearts Archive"
+    },
+    {
+      "name": "PulseChain",
+      "url": "https://t.me/PulsechainCom",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "group": "Official",
+      "note": ""
+    },
+    {
+      "name": "PulseX",
+      "url": "https://t.me/PulseXcom",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "group": "Official",
+      "note": ""
+    },
+    {
+      "name": "PulseDEV",
+      "url": "https://t.me/PulseDEV",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "group": "Official",
+      "note": ""
+    },
+    {
+      "name": "HEX",
+      "url": "https://t.me/HEXcrypto",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "group": "Official",
+      "note": ""
+    },
+    {
+      "name": "HEX Dev",
+      "url": "https://t.me/HEXcryptoDev",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "group": "Official",
+      "note": ""
+    },
+    {
+      "name": "Maximus DAO",
+      "url": "https://t.me/MaximusDAO",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "group": "Official",
+      "note": ""
+    },
+    {
+      "name": "Hedron",
+      "url": "https://t.me/HedronCrypto",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "group": "Official",
+      "note": ""
+    },
+    {
+      "name": "Icosa",
+      "url": "https://t.me/IcosaCrypto",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "group": "Official",
+      "note": ""
+    },
+    {
+      "name": "r/Pulsechain",
+      "url": "https://www.reddit.com/r/Pulsechain/",
+      "platform": "reddit",
+      "kind": "group",
+      "official": true,
+      "group": "Official",
+      "note": ""
+    },
+    {
+      "name": "Sunny's Pub 🍻",
+      "url": "https://t.me/sunnyspubv2",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "DeFi Prince's Royal Lounge 👑",
+      "url": "https://t.me/DeFiPrincesRoyalLounge",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Degen Protocol™ 🐐",
+      "url": "https://t.me/Degen_Protocol",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": "Degen Protocol Headquarters!\t\t www.youtube.com/cryptoblacksheep\t\thttps://degenprotocol.io"
+    },
+    {
+      "name": "Degen Roundtable",
+      "url": "https://t.me/drtjoinnow",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "The Kryptonite Show 🔥",
+      "url": "https://t.me/TheKryptoniteShow",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": "Superman's Crypto GEMS is a brand new Alpha Hub for PulseChain. Promoting New & Fresh Protocols on Pulse.\t\tWe Provide Updated Lists and Opportunities With New P"
+    },
+    {
+      "name": "$ROB's Of Brothership🛸",
+      "url": "https://t.me/RichardsBrotherV2",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": "We started as a small guild in efforts to obtain acceptance of my Brother Richard Heart. Now we have 1 $ROB token. https://rob.dextop.pro/"
+    },
+    {
+      "name": "RH Pepe 🐸",
+      "url": "https://t.me/RichardHeartPepe",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "EMIT 📡",
+      "url": "https://t.me/+pFak2DxSuwQ4NTg5",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Project Pi Labs",
+      "url": "https://t.me/ProjectPiLabs",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Vouch.run Official",
+      "url": "https://t.me/vouchrun",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Pulse Bear 🐻",
+      "url": "https://t.me/pulsebear",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": "You've heard of hexbear, same same. Pulse will bring us to the promise land. Free flow of ideas."
+    },
+    {
+      "name": "Glass",
+      "url": "https://t.me/prc20GLASS",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Freedom Printers",
+      "url": "https://t.me/freedomprinters",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "The Grays Currency",
+      "url": "https://t.me/thegrayscurrency",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": "Ticker: pTGC \t\tContract Address:\t0x94534eeee131840b1c0f61847c572228bdfdde93\t\tPTGC & UFO are “fee on transaction tokens”. Fees on all buys, sells, transfers wall"
+    },
+    {
+      "name": "V.I.C. FOUNDATION 🦅",
+      "url": "https://t.me/VetsInCrypto",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "SaintWolfVision",
+      "url": "https://t.me/saintwolfvision",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Αεί δω (Αδ)",
+      "url": "https://t.me/+yg38qErnpZA3YjRk",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Plstart",
+      "url": "https://t.me/plstartme",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Opportunity Of Finance $OOF",
+      "url": "https://t.me/OpportunityOfFinance_OOF",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": "https://twitter.com/SerJeetOOF"
+    },
+    {
+      "name": "The Camel Clan 🐫",
+      "url": "https://t.me/CamelClan",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "The OverLords",
+      "url": "https://t.me/TheOverlordz",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "The Council of LP",
+      "url": "https://t.me/CouncilofLP",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Hunters Diary",
+      "url": "https://t.me/HuntersGemDiary",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": "Enter at your own Peril"
+    },
+    {
+      "name": "Trade Brawl",
+      "url": "https://t.me/jointradebrawl",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "PokéChain",
+      "url": "https://t.me/PokeChainPLS",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "TruDeFi",
+      "url": "https://t.me/Tru_P2X",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "~ Icaria Forge ~",
+      "url": "https://t.me/icariaforge",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "OGWebChef Community",
+      "url": "https://t.me/ogwebchef888_community",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Underdog PRC20s",
+      "url": "https://t.me/UnderdogPRC20s",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "PulseChain DAILY",
+      "url": "https://t.me/PulseChainDailyUnfiltered",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Leonidas Army ♆",
+      "url": "https://t.me/LeonidasArmy",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "PulsePRC20Maxis",
+      "url": "https://t.me/PulsePRC20Maxis",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "Official Krypto Pulse Illuminati",
+      "url": "https://t.me/CryptoChads420",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "PLS POKER",
+      "url": "https://t.me/PLSPOKER",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    },
+    {
+      "name": "WePulse",
+      "url": "https://t.me/WePulseChat",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "group": "Community",
+      "note": ""
+    }
+  ]
+}

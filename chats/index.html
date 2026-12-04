@@ -5,24 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
-  <meta name="description" content="PulseChain X group chat join links." />
-  <title>Group Chats — ihelpmaybe</title>
+  <meta name="description" content="PulseChain socials — X groups, X accounts, Telegram, Reddit." />
+  <title>PulseChain Socials — ihelpmaybe</title>
   <style>html,body{background:#000;color:#e8e8e8;margin:0}</style>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="hero">
-    <p class="brand">Group Chats</p>
-    <h1>X rooms for PulseChain</h1>
-    <p class="lede">Join links only — verify the room before you chat. Nothing is hosted here.</p>
+    <p class="brand">PulseChain Socials</p>
+    <h1>X groups, accounts, Telegram, Reddit</h1>
+    <p class="lede">Join / follow links only — verify before you click. Nothing is hosted here.</p>
   </header>
+
+  <aside class="rail" aria-label="Filters">
+    <label class="search">
+      <span class="sr">Search</span>
+      <input id="q" type="search" placeholder="Filter…" autocomplete="off" />
+    </label>
+    <div class="seg" role="group" aria-label="Section">
+      <button type="button" data-filter="all" class="on">All</button>
+      <button type="button" data-filter="official">Official</button>
+      <button type="button" data-filter="community">Community</button>
+      <button type="button" data-filter="x">X</button>
+      <button type="button" data-filter="telegram">Telegram</button>
+      <button type="button" data-filter="reddit">Reddit</button>
+    </div>
+    <p id="meta" class="meta"></p>
+  </aside>
 
   <main id="wall" class="wall" aria-live="polite">
     <p class="ghost">Loading…</p>
   </main>
 
   <footer class="foot">
-    <span>Links open on X. Scams happen — double-check names and invite URLs.</span>
+    <span>Seeded from hub X groups + Garden socials + plstart / pulse-chats rooms. Scams happen — double-check.</span>
   </footer>
 
   <div id="ihmb-footer"></div>
