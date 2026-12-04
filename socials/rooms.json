@@ -191,8 +191,8 @@
       "url": "https://www.reddit.com/r/HEXcrypto/",
       "platform": "reddit",
       "kind": "community",
-      "official": false,
-      "group": "Reddit",
+      "official": true,
+      "group": "Official",
       "note": "~29k members"
     },
     {

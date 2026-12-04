@@ -79,6 +79,11 @@ for (const r of data.rooms) {
     r.group = "Official";
     r.note = "~31k members";
   }
+  if (/reddit\.com\/r\/hexcrypto\/?$/i.test(r.url)) {
+    r.official = true;
+    r.group = "Official";
+    r.note = "~29k members";
+  }
 }
 
 const toAdd = [];
