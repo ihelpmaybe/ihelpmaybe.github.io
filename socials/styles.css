@@ -19,119 +19,39 @@ html, body {
   min-height: 100%;
 }
 
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-
 body {
-  display: grid;
-  grid-template-columns: minmax(200px, 240px) 1fr;
-  grid-template-rows: auto 1fr auto auto;
-  grid-template-areas:
-    "hero hero"
-    "rail wall"
-    "foot foot"
-    "ihmb ihmb";
-  gap: 0;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
 }
 
 .hero {
-  grid-area: hero;
-  padding: 1.25rem 1.5rem 1rem;
+  padding: 1.35rem 1.5rem 1.1rem;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(1200px 280px at 12% -40%, rgba(94, 234, 212, 0.12), transparent 60%),
+    radial-gradient(1100px 260px at 10% -40%, rgba(94, 234, 212, 0.12), transparent 60%),
     #000;
 }
 
 .brand {
-  margin: 0 0 0.35rem;
-  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  margin: 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.05;
 }
 
-.hero h1 {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
 .lede {
   margin: 0.45rem 0 0;
-  max-width: 42rem;
+  max-width: 40rem;
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.4;
 }
 
-.rail {
-  grid-area: rail;
-  padding: 1rem 1rem 1.5rem 1.5rem;
-  border-right: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  position: sticky;
-  top: 0;
-  align-self: start;
-}
-
-.search input {
-  width: 100%;
-  background: var(--chip);
-  border: 1px solid var(--line);
-  color: var(--fg);
-  border-radius: 6px;
-  padding: 0.55rem 0.7rem;
-  font: inherit;
-}
-
-.search input:focus {
-  outline: 1px solid var(--accent);
-  border-color: var(--accent);
-}
-
-.seg {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.seg button {
-  text-align: left;
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  border-radius: 6px;
-  padding: 0.45rem 0.65rem;
-  font: inherit;
-  cursor: pointer;
-}
-
-.seg button.on,
-.seg button:hover {
-  color: var(--fg);
-  border-color: #444;
-  background: var(--chip);
-}
-
-.meta {
-  margin: 0.25rem 0 0;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
 .wall {
-  grid-area: wall;
-  padding: 1rem 1.25rem 2rem;
+  flex: 1;
+  padding: 1.15rem 1.5rem 2rem;
 }
 
 .ghost {
@@ -139,11 +59,11 @@ body {
 }
 
 .section {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.35rem;
 }
 
 .section h2 {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.7rem;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -154,20 +74,20 @@ body {
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.45rem;
+  gap: 0.55rem;
 }
 
 .chat {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.65rem 0.75rem;
+  gap: 0.35rem;
+  padding: 0.85rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: #0a0a0a;
   color: inherit;
   text-decoration: none;
-  min-height: 3.4rem;
+  min-height: 4rem;
 }
 
 .chat:hover,
@@ -178,8 +98,8 @@ body {
 }
 
 .chat .name {
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 650;
   line-height: 1.25;
 }
 
@@ -208,12 +128,10 @@ body {
 }
 
 .pill.telegram { color: #7dd3fc; }
-.pill.discord { color: #a5b4fc; }
 .pill.reddit { color: #fdba74; }
 .pill.x { color: var(--accent); border-color: #1a3a34; }
 
 .foot {
-  grid-area: foot;
   padding: 0.75rem 1.5rem;
   border-top: 1px solid var(--line);
   font-size: 0.75rem;
@@ -221,29 +139,5 @@ body {
 }
 
 #ihmb-footer {
-  grid-area: ihmb;
-}
-
-@media (max-width: 760px) {
-  body {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "hero"
-      "rail"
-      "wall"
-      "foot"
-      "ihmb";
-  }
-
-  .rail {
-    position: static;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-    padding: 0.85rem 1rem;
-  }
-
-  .seg {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+  margin-top: auto;
 }
