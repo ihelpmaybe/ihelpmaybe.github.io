@@ -1,6 +1,9 @@
 (() => {
   const wall = document.getElementById("wall");
-  const SOCIAL_URL = "https://ihelpmaybe.github.io/social.json";
+  const SOCIAL_URLS = [
+    new URL("../social.json", location.href).href,
+    "https://ihelpmaybe.github.io/social.json",
+  ];
   const CHAT_RE = /^https:\/\/x\.com\/i\/chat\/group_join\/[A-Za-z0-9/_-]+$/i;
   const FALLBACK = [
     { name: "PulseChain Garden", href: "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3" },
@@ -51,11 +54,19 @@
       `</section>`;
   }
 
-  fetch(SOCIAL_URL, { cache: "no-store" })
-    .then((r) => {
-      if (!r.ok) throw new Error("social");
-      return r.json();
-    })
-    .then((data) => render(clean(data && data.groupChats)))
+  async function loadSocial() {
+    for (const url of SOCIAL_URLS) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const data = await res.json();
+        return clean(data && data.groupChats);
+      } catch (_) {}
+    }
+    return FALLBACK.slice();
+  }
+
+  loadSocial()
+    .then(render)
     .catch(() => render(FALLBACK.slice()));
 })();
