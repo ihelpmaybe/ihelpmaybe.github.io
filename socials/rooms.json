@@ -1,6 +1,6 @@
 {
   "title": "PulseChain Socials",
-  "tagline": "X groups, X accounts, Telegram, Reddit — links only.",
+  "tagline": "X groups, X accounts, and community Telegram rooms — links only.",
   "source": "social.json groupChats + Garden links social + plstart/pulse-chats rooms",
   "updated": "2026-12-04",
   "rooms": [
@@ -113,87 +113,6 @@
       "official": false,
       "group": "X Accounts",
       "note": "Hearts Archive"
-    },
-    {
-      "name": "PulseChain",
-      "url": "https://t.me/PulsechainCom",
-      "platform": "telegram",
-      "kind": "group",
-      "official": true,
-      "group": "Official",
-      "note": ""
-    },
-    {
-      "name": "PulseX",
-      "url": "https://t.me/PulseXcom",
-      "platform": "telegram",
-      "kind": "group",
-      "official": true,
-      "group": "Official",
-      "note": ""
-    },
-    {
-      "name": "PulseDEV",
-      "url": "https://t.me/PulseDEV",
-      "platform": "telegram",
-      "kind": "group",
-      "official": true,
-      "group": "Official",
-      "note": ""
-    },
-    {
-      "name": "HEX",
-      "url": "https://t.me/HEXcrypto",
-      "platform": "telegram",
-      "kind": "group",
-      "official": true,
-      "group": "Official",
-      "note": ""
-    },
-    {
-      "name": "HEX Dev",
-      "url": "https://t.me/HEXcryptoDev",
-      "platform": "telegram",
-      "kind": "group",
-      "official": true,
-      "group": "Official",
-      "note": ""
-    },
-    {
-      "name": "Maximus DAO",
-      "url": "https://t.me/MaximusDAO",
-      "platform": "telegram",
-      "kind": "group",
-      "official": true,
-      "group": "Official",
-      "note": ""
-    },
-    {
-      "name": "Hedron",
-      "url": "https://t.me/HedronCrypto",
-      "platform": "telegram",
-      "kind": "group",
-      "official": true,
-      "group": "Official",
-      "note": ""
-    },
-    {
-      "name": "Icosa",
-      "url": "https://t.me/IcosaCrypto",
-      "platform": "telegram",
-      "kind": "group",
-      "official": true,
-      "group": "Official",
-      "note": ""
-    },
-    {
-      "name": "r/Pulsechain",
-      "url": "https://www.reddit.com/r/Pulsechain/",
-      "platform": "reddit",
-      "kind": "group",
-      "official": true,
-      "group": "Official",
-      "note": ""
     },
     {
       "name": "Sunny's Pub 🍻",
