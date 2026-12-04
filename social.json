@@ -1,11 +1,37 @@
 {
   "v": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "x": {
     "handle": "@StakeHEX5555",
     "url": "https://x.com/StakeHEX5555"
   },
   "hub": "https://ihelpmaybe.github.io/",
   "surveys": "https://ihelpmaybe.github.io/surveys/",
-  "donate": "https://ihelpmaybe.github.io/donate.json"
+  "donate": "https://ihelpmaybe.github.io/donate.json",
+  "groupChats": [
+    {
+      "name": "PulseChain Garden",
+      "href": "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3"
+    },
+    {
+      "name": "FreeRH",
+      "href": "https://x.com/i/chat/group_join/g2125741445747494981/r6ANZlu5sE"
+    },
+    {
+      "name": "Pulsechain Signal Boost",
+      "href": "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q"
+    },
+    {
+      "name": "PumpTires",
+      "href": "https://x.com/i/chat/group_join/g2128807271773905403/hG8NJzMRK2"
+    },
+    {
+      "name": "PulseChain",
+      "href": "https://x.com/i/chat/group_join/g2128807375431950761/NxX5EdDV06"
+    },
+    {
+      "name": "Hexico",
+      "href": "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu"
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-/* Shared ihelpmaybe site footer — tip · Surveys · X */
+/* Shared ihelpmaybe site footer — tip · Hub · Surveys · Chats · X */
 .ihmb-footer {
   display: flex;
   flex-wrap: wrap;
@@ -14,6 +14,7 @@
   font-size: 0.72rem;
   color: #9a9a9a;
   background: transparent;
+  position: relative;
 }
 
 .ihmb-footer-label {
@@ -68,8 +69,81 @@
   outline: none;
 }
 
+.ihmb-footer-chats {
+  position: relative;
+  margin: 0;
+  margin-left: 0.15rem;
+}
+
+.ihmb-footer-chats-sum {
+  list-style: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid color-mix(in srgb, #666 70%, transparent);
+}
+
+.ihmb-footer-chats-sum::-webkit-details-marker {
+  display: none;
+}
+
+.ihmb-footer-chats-sum:hover,
+.ihmb-footer-chats-sum:focus-visible,
+.ihmb-footer-chats[open] > .ihmb-footer-chats-sum {
+  color: #e8e8e8;
+  border-bottom-color: currentColor;
+  outline: none;
+}
+
+.ihmb-footer-chats-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.45rem);
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.35rem;
+  min-width: min(22rem, 86vw);
+  max-width: min(34rem, 92vw);
+  padding: 0.55rem;
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.ihmb-footer-chat {
+  display: block;
+  padding: 0.4rem 0.55rem;
+  color: #e8e8e8;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 6px;
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.ihmb-footer-chat:hover,
+.ihmb-footer-chat:focus-visible {
+  border-color: #666;
+  outline: none;
+}
+
 @media (max-width: 720px) {
   .ihmb-footer {
     margin-bottom: 4.25rem;
+  }
+
+  .ihmb-footer-chats-panel {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
   }
 }
