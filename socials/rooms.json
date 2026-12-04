@@ -1,6 +1,6 @@
 {
   "title": "PulseChain Socials",
-  "tagline": "X groups, X accounts, and community Telegram rooms — links only.",
+  "tagline": "X groups, X accounts, community Telegram, and Reddit — links only.",
   "source": "social.json groupChats + Garden links social + plstart/pulse-chats rooms",
   "updated": "2026-12-04",
   "rooms": [
@@ -365,6 +365,42 @@
       "official": false,
       "group": "Community",
       "note": ""
+    },
+    {
+      "name": "r/Pulsechain",
+      "url": "https://www.reddit.com/r/Pulsechain/",
+      "platform": "reddit",
+      "kind": "community",
+      "official": false,
+      "group": "Reddit",
+      "note": "~31k members"
+    },
+    {
+      "name": "r/HEXcrypto",
+      "url": "https://www.reddit.com/r/HEXcrypto/",
+      "platform": "reddit",
+      "kind": "community",
+      "official": false,
+      "group": "Reddit",
+      "note": "~29k members"
+    },
+    {
+      "name": "r/pulseX",
+      "url": "https://www.reddit.com/r/pulseX/",
+      "platform": "reddit",
+      "kind": "community",
+      "official": false,
+      "group": "Reddit",
+      "note": "~9.6k members · PulseX DEX"
+    },
+    {
+      "name": "r/PulsechainAltcoins",
+      "url": "https://www.reddit.com/r/PulsechainAltcoins/",
+      "platform": "reddit",
+      "kind": "community",
+      "official": false,
+      "group": "Reddit",
+      "note": "PulseChain alts discussion"
     }
   ]
 }

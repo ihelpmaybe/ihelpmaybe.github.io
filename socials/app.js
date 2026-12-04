@@ -56,12 +56,13 @@
   function sectionTitle(room) {
     if (room.platform === "x" && room.kind === "group") return "X Group Chats";
     if (room.platform === "x" && room.kind === "profile") return "X Accounts";
+    if (room.platform === "reddit") return "Reddit";
     if (room.official) return "Official";
     return "Community";
   }
 
   function sectionOrder(title) {
-    const order = ["X Group Chats", "X Accounts", "Official", "Community"];
+    const order = ["X Group Chats", "X Accounts", "Reddit", "Official", "Community"];
     const i = order.indexOf(title);
     return i === -1 ? 99 : i;
   }
