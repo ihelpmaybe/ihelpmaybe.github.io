@@ -16,19 +16,11 @@
   const FALLBACK_ADDR = "0x64fB4919D9336a059cbD5F4428E319d0F232F64d";
   const FALLBACK_LABEL = "Donate (PLS / PulseChain)";
   const FALLBACK_SURVEYS = HUB + "/surveys/";
+  const FALLBACK_CHATS = HUB + "/chats/";
   const FALLBACK_X = "https://x.com/StakeHEX5555";
-  const FALLBACK_CHATS = [
-    { name: "PulseChain Garden", href: "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3" },
-    { name: "FreeRH", href: "https://x.com/i/chat/group_join/g2125741445747494981/r6ANZlu5sE" },
-    { name: "Pulsechain Signal Boost", href: "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q" },
-    { name: "PumpTires", href: "https://x.com/i/chat/group_join/g2128807271773905403/hG8NJzMRK2" },
-    { name: "PulseChain", href: "https://x.com/i/chat/group_join/g2128807375431950761/NxX5EdDV06" },
-    { name: "Hexico", href: "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu" },
-  ];
   const PUBKEY_B64 = "MCowBQYDK2VwAyEAL0vlzfs/pP7qrgq3K61S1MisC0YCCSTJuiOrrVXlw2w=";
   const ADDR_RE = /^0x[a-fA-F0-9]{40}$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-  const CHAT_RE = /^https:\/\/x\.com\/i\/chat\/group_join\/[A-Za-z0-9/_-]+$/i;
   const SEEN_KEY = "ihmb-donate-updated";
 
   function shortAddr(addr) {
@@ -54,17 +46,17 @@
     return true;
   }
 
-  function cleanChats(list) {
-    if (!Array.isArray(list)) return FALLBACK_CHATS.slice();
-    const out = [];
-    for (const item of list) {
-      if (!item || typeof item !== "object") continue;
-      const name = String(item.name || "").trim();
-      const href = String(item.href || "").trim();
-      if (!name || !CHAT_RE.test(href)) continue;
-      out.push({ name: name, href: href });
+  function cleanChatsUrl(raw) {
+    const href = String(raw || "").trim();
+    if (!href) return FALLBACK_CHATS;
+    try {
+      const u = new URL(href);
+      if (u.protocol !== "https:") return FALLBACK_CHATS;
+      if (u.hostname !== "ihelpmaybe.github.io") return FALLBACK_CHATS;
+      return u.href;
+    } catch (_) {
+      return FALLBACK_CHATS;
     }
-    return out.length ? out : FALLBACK_CHATS.slice();
   }
 
   async function verifyDonateSig(v, updated, address, label, sigB64) {
@@ -137,17 +129,17 @@
       return {
         hub: (data && data.hub) || HUB + "/",
         surveys: (data && data.surveys) || FALLBACK_SURVEYS,
+        chats: cleanChatsUrl(data && data.chats),
         xUrl: (data && data.x && data.x.url) || FALLBACK_X,
         xHandle: (data && data.x && data.x.handle) || "@StakeHEX5555",
-        chats: cleanChats(data && data.groupChats),
       };
     } catch (_) {
       return {
         hub: HUB + "/",
         surveys: FALLBACK_SURVEYS,
+        chats: FALLBACK_CHATS,
         xUrl: FALLBACK_X,
         xHandle: "@StakeHEX5555",
-        chats: FALLBACK_CHATS.slice(),
       };
     }
   }
@@ -157,7 +149,7 @@
     const link = document.createElement("link");
     link.id = "ihmb-footer-css";
     link.rel = "stylesheet";
-    link.href = HUB + "/footer.css?v=3";
+    link.href = HUB + "/footer.css?v=4";
     document.head.appendChild(link);
   }
 
@@ -180,20 +172,6 @@
     return true;
   }
 
-  function fillChats(panel, chats) {
-    if (!panel) return;
-    panel.replaceChildren();
-    for (const room of chats || []) {
-      const a = document.createElement("a");
-      a.className = "ihmb-footer-chat";
-      a.href = room.href;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = room.name;
-      panel.appendChild(a);
-    }
-  }
-
   async function paint(root) {
     ensureCss();
     const showDonate = wantsDonate(root);
@@ -209,23 +187,20 @@
         : "") +
       '<a class="ihmb-footer-link ihmb-footer-hub" rel="noopener">Hub</a>' +
       '<a class="ihmb-footer-link ihmb-footer-surveys" rel="noopener">Surveys</a>' +
-      '<details class="ihmb-footer-chats">' +
-      '<summary class="ihmb-footer-chats-sum">Chats</summary>' +
-      '<div class="ihmb-footer-chats-panel" role="list"></div>' +
-      "</details>" +
+      '<a class="ihmb-footer-link ihmb-footer-chats" rel="noopener">Chats</a>' +
       '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>';
 
     const hubA = root.querySelector(".ihmb-footer-hub");
     const surveysA = root.querySelector(".ihmb-footer-surveys");
+    const chatsA = root.querySelector(".ihmb-footer-chats");
     const xA = root.querySelector(".ihmb-footer-x");
-    const chatsPanel = root.querySelector(".ihmb-footer-chats-panel");
 
     hubA.href = (social && social.hub) || HUB + "/";
     surveysA.href = social.surveys;
+    chatsA.href = social.chats;
     xA.href = social.xUrl;
     xA.textContent = "X";
     xA.setAttribute("title", social.xHandle);
-    fillChats(chatsPanel, social.chats);
 
     if (!showDonate || !tip) return;
 

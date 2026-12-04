@@ -36,8 +36,8 @@ Also: one clear `<h1>`, add the URL to hub `sitemap.xml` + `llms.txt`, hub tile 
 
 ```html
 <div id="ihmb-footer"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css" />
-<script src="https://ihelpmaybe.github.io/footer.js" defer></script>
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=4" />
+<script src="https://ihelpmaybe.github.io/footer.js?v=4" defer></script>
 ```
 
 Tip → `donate.json` (sign + deploy). Hub / Surveys / X → `social.json`. Details → [FOOTER.md](./FOOTER.md).

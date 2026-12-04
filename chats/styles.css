@@ -1,0 +1,142 @@
+:root {
+  --bg: #000;
+  --fg: #e8e8e8;
+  --muted: #8a8a8a;
+  --line: #222;
+  --chip: #141414;
+  --accent: #5eead4;
+  --font: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.hero {
+  padding: 1.35rem 1.5rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(1100px 260px at 10% -40%, rgba(94, 234, 212, 0.12), transparent 60%),
+    #000;
+}
+
+.brand {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.lede {
+  margin: 0.45rem 0 0;
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.wall {
+  flex: 1;
+  padding: 1.15rem 1.5rem 2rem;
+}
+
+.ghost {
+  color: var(--muted);
+}
+
+.section {
+  margin: 0;
+}
+
+.section h2 {
+  margin: 0 0 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.55rem;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0a0a0a;
+  color: inherit;
+  text-decoration: none;
+  min-height: 4rem;
+}
+
+.chat:hover,
+.chat:focus-visible {
+  border-color: #3a3a3a;
+  background: #101010;
+  outline: none;
+}
+
+.chat .name {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.chat .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pill.x { color: var(--accent); border-color: #1a3a34; }
+
+.foot {
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+#ihmb-footer {
+  margin-top: auto;
+}
