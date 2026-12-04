@@ -1,7 +1,7 @@
 {
   "title": "PulseChain Socials",
   "tagline": "X groups, X accounts, official + community Telegram, and Reddit — links only.",
-  "source": "social.json groupChats + Garden links social + plstart/pulse-chats rooms",
+  "source": "social.json groupChats + Garden links social + official Telegram/Reddit",
   "updated": "2026-12-04",
   "rooms": [
     {
