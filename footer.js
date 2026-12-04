@@ -1,5 +1,5 @@
 /**
- * Shared ihelpmaybe footer — tip jar + Hub + Surveys + Chats + X.
+ * Shared ihelpmaybe footer — tip jar + Hub + Surveys + Socials + X.
  * Host: https://ihelpmaybe.github.io/footer.js (+ footer.css)
  *
  * Use:
@@ -16,7 +16,7 @@
   const FALLBACK_ADDR = "0x64fB4919D9336a059cbD5F4428E319d0F232F64d";
   const FALLBACK_LABEL = "Donate (PLS / PulseChain)";
   const FALLBACK_SURVEYS = HUB + "/surveys/";
-  const FALLBACK_CHATS = HUB + "/chats/";
+  const FALLBACK_SOCIALS = HUB + "/socials/";
   const FALLBACK_X = "https://x.com/StakeHEX5555";
   const PUBKEY_B64 = "MCowBQYDK2VwAyEAL0vlzfs/pP7qrgq3K61S1MisC0YCCSTJuiOrrVXlw2w=";
   const ADDR_RE = /^0x[a-fA-F0-9]{40}$/;
@@ -46,16 +46,16 @@
     return true;
   }
 
-  function cleanChatsUrl(raw) {
+  function cleanSocialsUrl(raw) {
     const href = String(raw || "").trim();
-    if (!href) return FALLBACK_CHATS;
+    if (!href) return FALLBACK_SOCIALS;
     try {
       const u = new URL(href);
-      if (u.protocol !== "https:") return FALLBACK_CHATS;
-      if (u.hostname !== "ihelpmaybe.github.io") return FALLBACK_CHATS;
+      if (u.protocol !== "https:") return FALLBACK_SOCIALS;
+      if (u.hostname !== "ihelpmaybe.github.io") return FALLBACK_SOCIALS;
       return u.href;
     } catch (_) {
-      return FALLBACK_CHATS;
+      return FALLBACK_SOCIALS;
     }
   }
 
@@ -129,7 +129,7 @@
       return {
         hub: (data && data.hub) || HUB + "/",
         surveys: (data && data.surveys) || FALLBACK_SURVEYS,
-        chats: cleanChatsUrl(data && data.chats),
+        socials: cleanSocialsUrl((data && data.socials) || (data && data.chats)),
         xUrl: (data && data.x && data.x.url) || FALLBACK_X,
         xHandle: (data && data.x && data.x.handle) || "@StakeHEX5555",
       };
@@ -137,7 +137,7 @@
       return {
         hub: HUB + "/",
         surveys: FALLBACK_SURVEYS,
-        chats: FALLBACK_CHATS,
+        socials: FALLBACK_SOCIALS,
         xUrl: FALLBACK_X,
         xHandle: "@StakeHEX5555",
       };
@@ -149,7 +149,7 @@
     const link = document.createElement("link");
     link.id = "ihmb-footer-css";
     link.rel = "stylesheet";
-    link.href = HUB + "/footer.css?v=4";
+    link.href = HUB + "/footer.css?v=5";
     document.head.appendChild(link);
   }
 
@@ -187,17 +187,17 @@
         : "") +
       '<a class="ihmb-footer-link ihmb-footer-hub" rel="noopener">Hub</a>' +
       '<a class="ihmb-footer-link ihmb-footer-surveys" rel="noopener">Surveys</a>' +
-      '<a class="ihmb-footer-link ihmb-footer-chats" rel="noopener">Chats</a>' +
+      '<a class="ihmb-footer-link ihmb-footer-socials" rel="noopener">Socials</a>' +
       '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>';
 
     const hubA = root.querySelector(".ihmb-footer-hub");
     const surveysA = root.querySelector(".ihmb-footer-surveys");
-    const chatsA = root.querySelector(".ihmb-footer-chats");
+    const socialsA = root.querySelector(".ihmb-footer-socials");
     const xA = root.querySelector(".ihmb-footer-x");
 
     hubA.href = (social && social.hub) || HUB + "/";
     surveysA.href = social.surveys;
-    chatsA.href = social.chats;
+    socialsA.href = social.socials;
     xA.href = social.xUrl;
     xA.textContent = "X";
     xA.setAttribute("title", social.xHandle);
