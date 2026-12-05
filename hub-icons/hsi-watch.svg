@@ -1,0 +1,5 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="HSI Watch">
+  <circle cx="64" cy="64" r="40" fill="none" stroke="#5ce1ff" stroke-width="7"/>
+  <path d="M64 40v28l18 12" fill="none" stroke="#e8f4ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="118" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="18" font-weight="700" fill="#5ce1ff">HSI</text>
+</svg>
