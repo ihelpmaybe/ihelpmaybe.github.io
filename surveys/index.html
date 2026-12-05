@@ -260,6 +260,14 @@
       { name: "The Outfit", desc: "Maker / checker / publisher · finish = stranger can use it", file: "the-outfit.pptx", speech: "the-outfit.md" }
     ];
 
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function formCard(d) {
       const a = document.createElement("a");
       a.className = "card";
@@ -267,9 +275,9 @@
       a.rel = "noopener";
       a.target = "_blank";
       a.innerHTML =
-        (d.rank != null ? '<span class="rank">' + d.rank + "</span>" : "") +
-        '<span class="name">' + d.name + "</span>" +
-        '<span class="desc">' + d.desc + "</span>" +
+        (d.rank != null ? '<span class="rank">' + esc(d.rank) + "</span>" : "") +
+        '<span class="name">' + esc(d.name) + "</span>" +
+        '<span class="desc">' + esc(d.desc) + "</span>" +
         '<span class="badge">Google Form</span>';
       return a;
     }
@@ -278,12 +286,12 @@
       const wrap = document.createElement("div");
       wrap.className = "card";
       const ppt = document.createElement("a");
-      ppt.href = "decks/" + d.file;
+      ppt.href = "decks/" + encodeURIComponent(d.file).replace(/%2F/gi, "/");
       ppt.style.textDecoration = "none";
       ppt.style.color = "inherit";
       ppt.innerHTML =
-        '<span class="name">' + d.name + "</span>" +
-        '<span class="desc">' + d.desc + "</span>" +
+        '<span class="name">' + esc(d.name) + "</span>" +
+        '<span class="desc">' + esc(d.desc) + "</span>" +
         '<span class="badge deck">PowerPoint</span>';
       wrap.appendChild(ppt);
       if (d.speech) {
