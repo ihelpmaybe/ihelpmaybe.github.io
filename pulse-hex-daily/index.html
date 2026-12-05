@@ -3,10 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="HEX daily stats — Pulse/ETH day history, charts, and outsized-move glow. Read-only; not financial advice." />
+  <link rel="canonical" href="https://ihelpmaybe.github.io/pulse-hex-daily/" />
   <title>HEX daily stats</title>
+  <style>html,body{background:#000;color:#e8eaed}</style>
   <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <style>
-    :root { color-scheme: dark; --bg:#0b0d10; --fg:#e8eaed; --muted:#9aa0a6; --line:#2a2f36; --panel:#14181e; --acc:#6dcf8a; }
+    :root { color-scheme: dark; --bg:#000; --fg:#e8eaed; --muted:#9aa0a6; --line:#2a2f36; --panel:#14181e; --acc:#6dcf8a; }
     * { box-sizing: border-box; }
     body { margin: 0; font: 13px/1.35 system-ui, Segoe UI, sans-serif; background: var(--bg); color: var(--fg); }
     .wrap { padding: 16px 18px 40px; }
@@ -162,8 +167,10 @@
       </table>
     </div>
     <p class="foot">
+      Read-only stats · not financial advice · MIT.
       Charts: TradingView <a href="https://github.com/tradingview/lightweight-charts" style="color:var(--acc)">Lightweight Charts</a> (Apache-2).
       Feed: togosh HEXDailyStats lineage / hexstats.today / chingching Worker.
+      Source: <a href="https://github.com/ihelpmaybe/pulse-hex-daily" style="color:var(--acc)">pulse-hex-daily</a>.
     </p>
   </div>
   <script>
@@ -178,6 +185,14 @@
     const MIRROR_BURN = "https://hexstats.chingching.xyz/burnvalue";
     const LOCAL_BURN = "./data/burnvalue.json";
     const $ = (id) => document.getElementById(id);
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
     /** @type {any[]} */
     let ROWS = [];
@@ -396,7 +411,7 @@
     }
 
     function tdAttn(cls, html) {
-      return '<td class="' + (cls || "") + '">' + html + "</td>";
+      return '<td class="' + esc(cls || "") + '">' + esc(html) + "</td>";
     }
 
     function card(label, value, hint, key, attn) {
@@ -406,17 +421,17 @@
         '<button type="button" class="card' +
         (chartable ? " chartable" : "") +
         (activeKey === key ? " active" : "") +
-        (glow ? " " + glow : "") +
+        (glow ? " " + esc(glow) : "") +
         '"' +
-        (chartable ? ' data-key="' + key + '"' : "") +
+        (chartable ? ' data-key="' + esc(key) + '"' : "") +
         (glow ? ' title="Notable vs recent days"' : "") +
         '><div class="k">' +
-        label +
+        esc(label) +
         (chartable ? " · chart" : "") +
         '</div><div class="v">' +
-        value +
+        esc(value) +
         "</div>" +
-        (hint ? '<div class="hint">' + hint + "</div>" : "") +
+        (hint ? '<div class="hint">' + esc(hint) + "</div>" : "") +
         "</button>"
       );
     }
@@ -604,13 +619,13 @@
       const rich = ROWS.find((r) => r.currentHolders != null || r.liquidityPulseX_HEX != null);
       $("strip").innerHTML =
         "Latest day <b>" +
-        latest.currentDay +
+        esc(latest.currentDay) +
         "</b> · rows <b>" +
-        ROWS.length +
+        esc(ROWS.length) +
         "</b>" +
-        (rich ? " · rich fields thru day <b>" + rich.currentDay + "</b>" : "") +
+        (rich ? " · rich fields thru day <b>" + esc(rich.currentDay) + "</b>" : "") +
         " · click a card for chart · " +
-        new Date().toLocaleTimeString();
+        esc(new Date().toLocaleTimeString());
 
       fill(
         "gSpot",
@@ -723,38 +738,38 @@
           const stakeDn = r.stakedSupplyChange != null ? Number(r.stakedSupplyChange) : null;
           return (
             "<tr><td>" +
-            r.currentDay +
+            esc(r.currentDay) +
             "</td><td>" +
-            d +
+            esc(d) +
             "</td>" +
             tdAttn(attnFromPct(chgN), fmtUsd(price)) +
             tdAttn(attnFromPct(chgN), fmtPct(chg)) +
             "<td>" +
-            fmtUsd(r.marketCap) +
+            esc(fmtUsd(r.marketCap)) +
             "</td><td>" +
-            fmtUsd(r.totalValueLocked) +
+            esc(fmtUsd(r.totalValueLocked)) +
             "</td><td>" +
-            fmtHex(r.circulatingHEX) +
+            esc(fmtHex(r.circulatingHEX)) +
             "</td>" +
             tdAttn(attnFromSpike("stakedSupplyChange", stakeDn), fmtHex(r.stakedHEX)) +
             "<td>" +
-            (r.stakedHEXPercent != null ? Number(r.stakedHEXPercent).toFixed(2) + "%" : "—") +
+            esc(r.stakedHEXPercent != null ? Number(r.stakedHEXPercent).toFixed(2) + "%" : "—") +
             "</td><td>" +
-            fmtHex(r.dailyPayoutHEX) +
+            esc(fmtHex(r.dailyPayoutHEX)) +
             "</td>" +
             tdAttn(attnFromSpike("penaltiesHEX", penN), fmtHex(r.penaltiesHEX)) +
             "<td>" +
-            (r.payoutPerTshareHEX != null ? fmt(r.payoutPerTshareHEX, 3) : "—") +
+            esc(r.payoutPerTshareHEX != null ? fmt(r.payoutPerTshareHEX, 3) : "—") +
             "</td><td>" +
-            fmt(r.tshareRateHEX, 1) +
+            esc(fmt(r.tshareRateHEX, 1)) +
             "</td><td>" +
-            (r.actualAPYRate != null ? Number(r.actualAPYRate).toFixed(2) + "%" : "—") +
+            esc(r.actualAPYRate != null ? Number(r.actualAPYRate).toFixed(2) + "%" : "—") +
             "</td><td>" +
-            fmt(r.currentHolders, 0) +
+            esc(fmt(r.currentHolders, 0)) +
             "</td><td>" +
-            fmt(r.currentStakerCount, 0) +
+            esc(fmt(r.currentStakerCount, 0)) +
             "</td><td>" +
-            fmtUsd(r.liquidityPulseX_HEX) +
+            esc(fmtUsd(r.liquidityPulseX_HEX)) +
             "</td></tr>"
           );
         })
@@ -782,7 +797,7 @@
         BURN = burnRes && burnRes.ok ? await burnRes.json() : null;
         paint(true);
       } catch (e) {
-        $("strip").innerHTML = '<span class="err">' + String(e.message || e) + "</span>";
+        $("strip").innerHTML = '<span class="err">' + esc(e.message || e) + "</span>";
       }
     }
 
