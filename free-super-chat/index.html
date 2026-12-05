@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
   <title>Free Super Chat — PulseTEXT Desk</title>
-  <meta name="description" content="0% fee Super Chat software for PulseChain streams. Download the Windows desk installer." />
+  <meta name="description" content="0% fee Super Chat software for PulseChain streams. Download the Windows desk installer. Not financial advice." />
   <link rel="canonical" href="https://ihelpmaybe.github.io/free-super-chat/" />
   <style>
     html, body { background: #000; color: #e8e4dc; margin: 0; }
@@ -66,8 +66,12 @@
       color: #fff;
     }
     .btn:hover { filter: brightness(1.08); }
+    .btn:focus-visible, a:focus-visible {
+      outline: 2px solid #c70024;
+      outline-offset: 2px;
+    }
     .note {
-      margin: 0;
+      margin: 0 0 0.65rem;
       font-size: 0.85rem;
       color: #7a7a7a;
       line-height: 1.4;
@@ -75,12 +79,13 @@
     .note code {
       font-size: 0.8em;
       color: #a8a8a8;
+      word-break: break-all;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <p class="eyebrow"><a href="/">ihelpmaybe</a> · kit</p>
+    <p class="eyebrow"><a href="https://ihelpmaybe.github.io/">ihelpmaybe</a> · kit</p>
     <h1>Free Super Chat</h1>
     <p class="lede">
       0% fee Super Chat software for PulseChain streams — PulseTEXT Desk.
@@ -89,16 +94,20 @@
     <div class="acts">
       <a
         class="btn btn-primary"
-        href="https://github.com/ihelpmaybe/Free-Super-chat/releases/latest/download/PulseTEXT-Desk-Setup.exe"
-      >Download installer</a>
+        href="https://github.com/ihelpmaybe/Free-Super-chat/releases/download/1.0.1/PulseTEXT-Desk-Setup.exe"
+      >Download installer 1.0.1</a>
       <a class="btn" href="https://github.com/ihelpmaybe/Free-Super-chat">GitHub</a>
       <a class="btn" href="https://github.com/ihelpmaybe/Free-Super-chat/releases/latest">Releases</a>
     </div>
     <p class="note">
       After install: Ops at <code>http://127.0.0.1:8787/ops</code> · OBS overlay at
       <code>…/overlay</code>. Never expose that port to the internet.
-      MIT · not financial advice.
     </p>
+    <p class="note">
+      Installer <code>PulseTEXT-Desk-Setup.exe</code> (1.0.1) · SHA-256
+      <code>3fc42919eca0e127266f9bee22936ecb3541ffa027f3eb19ef8f5f82c44d7a3c</code>
+    </p>
+    <p class="note">MIT · not financial advice.</p>
   </div>
   <div id="ihmb-footer"></div>
   <script src="https://ihelpmaybe.github.io/footer.js" defer></script>
