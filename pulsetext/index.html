@@ -87,7 +87,7 @@
             <span id="priceHint" class="meta"></span>
           </div>
           <p id="thanksLine" class="thanks" hidden></p>
-          <p id="speakStatus" class="mono small"></p>
+          <p id="speakStatus" class="mono small" role="status" aria-live="polite"></p>
           <p id="walletLine" class="mono small muted">Wallet connects when you send.</p>
         </article>
       </section>
@@ -97,7 +97,14 @@
       <span>Show wallet <code id="treasuryLine">—</code></span>
       <div id="ihmb-footer"></div>
     </footer>
-    <script src="https://ihelpmaybe.github.io/footer.js" defer></script>
+    <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=5" />
+    <script src="https://ihelpmaybe.github.io/footer.js?v=5" defer></script>
+    <script src="https://ihelpmaybe.github.io/js/visits-config.js" defer></script>
+    <script
+      src="https://ihelpmaybe.github.io/js/visit-pixel.js"
+      data-site="pulsetext"
+      defer
+    ></script>
 
     <div id="howtoModal" class="modal" hidden>
       <div class="modal-backdrop" data-howto-dismiss></div>

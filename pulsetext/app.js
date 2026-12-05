@@ -172,16 +172,31 @@ function short(addr) {
   return `${addr.slice(0, 6)}…${addr.slice(-4)}`;
 }
 
-function apiBase() {
-  const q = new URLSearchParams(location.search).get("api");
-  if (q) return String(q).replace(/\/+$/, "");
+function isLocalHost(hostname) {
+  return hostname === "127.0.0.1" || hostname === "localhost" || hostname === "[::1]";
+}
+
+function stripSlash(url) {
+  return String(url || "").replace(/\/+$/, "");
+}
+
+function configuredApiBase() {
   const meta = document.querySelector('meta[name="pulsetext-api"]');
   const fromMeta = meta?.getAttribute("content")?.trim();
-  if (fromMeta) return fromMeta.replace(/\/+$/, "");
+  if (fromMeta) return stripSlash(fromMeta);
   if (typeof window.__PULSETEXT_API__ === "string" && window.__PULSETEXT_API__.trim()) {
-    return window.__PULSETEXT_API__.trim().replace(/\/+$/, "");
+    return stripSlash(window.__PULSETEXT_API__);
   }
   return "";
+}
+
+function apiBase() {
+  const q = new URLSearchParams(location.search).get("api");
+  if (q) {
+    if (!isLocalHost(location.hostname)) return configuredApiBase();
+    return stripSlash(q);
+  }
+  return configuredApiBase();
 }
 
 function looksLikeHtml(text) {
@@ -586,6 +601,8 @@ async function sendPayment(quote, commit) {
     return { txHash: paid.txHash, creditUsd: paid.creditUsd };
   }
 
+  await ensurePulseChain();
+
   const treasury = getAddress(state.treasury);
   els.speakStatus.textContent = "Confirm payment in wallet…";
   let txHash;
@@ -711,7 +728,15 @@ async function sendToShow() {
   const commit = lineCommit(name, lineText());
   const paid = await sendPayment(quote, commit);
   if (!paid?.txHash) throw new Error("Payment did not return a tx");
-  const json = await deliverLine(paid.txHash, quote.spendId);
+  let json;
+  try {
+    json = await deliverLine(paid.txHash, quote.spendId);
+  } catch {
+    const shortTx = paid.txHash.slice(0, 10);
+    throw new Error(
+      `Tip paid (${shortTx}…) but the line did not reach the show. Hit Send again or give the host that tx.`,
+    );
+  }
   resetLineAfterSend();
   els.speakStatus.textContent = "";
   const usd =
@@ -844,20 +869,29 @@ els.revokeAllBtn?.addEventListener("click", () =>
     setRevokeStatus(e.message || "Revoke failed");
   }),
 );
-els.speakBtn.addEventListener("click", () =>
-  sendToShow().catch((e) => {
-    const msg = String(e?.message || e || "Send failed");
-    // Never leave callers thinking a timed-out receipt poll means the tip failed.
-    if (/timed out|timeout/i.test(msg)) {
-      setStatusMessage(
-        els.speakStatus,
-        "Confirmation is slow — if your wallet shows success, the tip was sent. Check the show / try refresh.",
-      );
-      return;
-    }
-    setStatusMessage(els.speakStatus, msg);
-  }),
-);
+let sendBusy = false;
+els.speakBtn.addEventListener("click", () => {
+  if (sendBusy) return;
+  sendBusy = true;
+  els.speakBtn.disabled = true;
+  sendToShow()
+    .catch((e) => {
+      const msg = String(e?.message || e || "Send failed");
+      // Never leave callers thinking a timed-out receipt poll means the tip failed.
+      if (/timed out|timeout/i.test(msg)) {
+        setStatusMessage(
+          els.speakStatus,
+          "Confirmation is slow — if your wallet shows success, the tip was sent. Check the show / try refresh.",
+        );
+        return;
+      }
+      setStatusMessage(els.speakStatus, msg);
+    })
+    .finally(() => {
+      sendBusy = false;
+      els.speakBtn.disabled = false;
+    });
+});
 els.testPlayBtn.addEventListener("click", () => {
   testPlay().catch((e) => {
     setStatusMessage(els.speakStatus, e.message);
@@ -880,59 +914,7 @@ els.depositAmount.addEventListener("input", updatePriceHint);
 els.assetSelect.addEventListener("change", updatePriceHint);
 syncNoMessage();
 
-const DONATE_FALLBACK = "0x64fB4919D9336a059cbD5F4428E319d0F232F64d";
-const DONATE_JSON_URL = "https://ihelpmaybe.github.io/donate.json";
-const ADDR_RE = /^0x[a-fA-F0-9]{40}$/;
-let donateAddr = DONATE_FALLBACK;
-
-function shortDonate(addr) {
-  return `${addr.slice(0, 6)}…${addr.slice(-4)}`;
-}
-
-function applyDonate(addr) {
-  donateAddr = addr;
-  const el = document.querySelector(".site-donate-addr");
-  if (el) {
-    el.textContent = shortDonate(addr);
-    el.setAttribute("title", addr);
-  }
-}
-
-async function resolveDonate() {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 2500);
-  try {
-    const res = await fetch(DONATE_JSON_URL, {
-      signal: ctrl.signal,
-      cache: "no-store",
-    });
-    if (!res.ok) return DONATE_FALLBACK;
-    const data = await res.json();
-    const address = data?.pulse?.address || data?.address || "";
-    return ADDR_RE.test(address) ? address : DONATE_FALLBACK;
-  } catch {
-    return DONATE_FALLBACK;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-document.getElementById("btnCopyDonate")?.addEventListener("click", async () => {
-  const btn = document.getElementById("btnCopyDonate");
-  try {
-    await navigator.clipboard.writeText(donateAddr);
-    if (btn) {
-      btn.textContent = "Copied";
-      setTimeout(() => {
-        btn.textContent = "Copy";
-      }, 1600);
-    }
-  } catch {
-    /* ignore */
-  }
-});
-
-resolveDonate().then(applyDonate);
+// Tip / Hub / Surveys / X — shared hub footer (`footer.js`), not a local donate strip.
 
 boot().catch((e) => {
   if (els.walletLine) els.walletLine.textContent = apiOfflineMessage(e.message);

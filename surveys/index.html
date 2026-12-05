@@ -183,6 +183,7 @@
     <div id="ihmb-footer"></div>
   </div>
 
+  <script src="/donate-resolve.js"></script>
   <script>
     const ranked = [
       { rank: 3, name: "Projects", desc: "Last user · pay · ONE unblock · triage", href: "https://docs.google.com/forms/d/e/1FAIpQLSdK2a4TzXWuX5rDIFjuqWnHsN8fCrLmLWAJCVUlSc8-Z2nw4A/viewform" },
@@ -262,10 +263,13 @@
       addrEl.title = a;
     }
     setAddr(fallback);
-    fetch("/donate.json", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((j) => {
-        if (j && j.pulse && j.pulse.address) setAddr(String(j.pulse.address));
+    const resolve =
+      typeof ihmbResolveDonate === "function"
+        ? ihmbResolveDonate()
+        : Promise.resolve({ address: fallback });
+    resolve
+      .then((tip) => {
+        if (tip && tip.address) setAddr(String(tip.address));
       })
       .catch(() => {});
     copyBtn.addEventListener("click", async () => {
