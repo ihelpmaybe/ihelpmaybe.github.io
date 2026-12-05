@@ -1,14 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=https://github.com/ihelpmaybe/Tip-wallet/releases">
-  <link rel="canonical" href="https://github.com/ihelpmaybe/Tip-wallet/releases">
-  <title>Tip wallet → APK</title>
-  <script>location.replace("https://github.com/ihelpmaybe/Tip-wallet/releases");</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <title>Tip wallet — PulseChain Android</title>
+  <meta name="description" content="PulseChain-first Android tip wallet. Scan EIP-681 pay QRs, send and receive, PulseX swap at 0% Tip fee. Sideload APK." />
+  <link rel="canonical" href="https://ihelpmaybe.github.io/tip-wallet/" />
+  <link rel="icon" href="/hub-icons/tip-wallet-purple.svg" type="image/svg+xml" />
+  <style>
+    html, body { background: #000; color: #e8e4dc; margin: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap {
+      flex: 1;
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 2rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 0 0 1.25rem;
+    }
+    .brand img {
+      width: 3rem;
+      height: 3rem;
+      flex-shrink: 0;
+    }
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8a8a8a;
+    }
+    .eyebrow a { color: #bdbdbd; text-decoration: none; }
+    .eyebrow a:hover { color: #fff; }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .lede {
+      margin: 0 0 1.35rem;
+      color: #b8b4ac;
+      line-height: 1.45;
+      font-size: 1.02rem;
+    }
+    .acts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 650;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid #333;
+      color: #e8e4dc;
+      background: #121212;
+    }
+    .btn-primary {
+      background: #9505fa;
+      border-color: #9505fa;
+      color: #fff;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+      gap: 0.75rem;
+      margin: 0 0 1.5rem;
+    }
+    .card {
+      border: 1px solid #222;
+      border-radius: 10px;
+      padding: 0.85rem 0.9rem;
+      background: #0a0a0a;
+    }
+    .card h2 {
+      margin: 0 0 0.4rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9a9a9a;
+      font-weight: 650;
+    }
+    .card ul {
+      margin: 0;
+      padding: 0 0 0 1.05rem;
+      color: #cfcbc3;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .warn {
+      margin: 0 0 1.25rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid #3a2a12;
+      background: #120e08;
+      color: #d8c9a8;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .note {
+      margin: 0 0 0.65rem;
+      font-size: 0.85rem;
+      color: #7a7a7a;
+      line-height: 1.45;
+    }
+    .note code {
+      font-size: 0.8em;
+      color: #a8a8a8;
+      word-break: break-all;
+    }
+    .note a { color: #c9a6ff; }
+  </style>
 </head>
-<body style="background:#0a0614;color:#cfe;font-family:system-ui;padding:2rem">
-  <p>Tip wallet is Android-only. Opening Releases…</p>
-  <p><a href="https://github.com/ihelpmaybe/Tip-wallet/releases" style="color:#00eaff">APK / Releases</a></p>
+<body>
+  <div class="wrap">
+    <p class="eyebrow"><a href="/">ihelpmaybe</a> · kit</p>
+    <div class="brand">
+      <img src="/hub-icons/tip-wallet-purple.svg" width="48" height="48" alt="" />
+      <h1>Tip wallet</h1>
+    </div>
+    <p class="lede">
+      PulseChain-first Android soft wallet for tips and short holds.
+      Scan or paste EIP-681 pay links, send and receive on chain&nbsp;369, swap on PulseX with a <strong>0%</strong> Tip fee.
+    </p>
+    <div class="acts">
+      <a
+        class="btn btn-primary"
+        href="https://github.com/ihelpmaybe/Tip-wallet/releases/download/0.1.0/Tip-Wallet.apk"
+      >Download APK 0.1.0</a>
+      <a class="btn" href="https://github.com/ihelpmaybe/Tip-wallet/releases/latest">All releases</a>
+      <a class="btn" href="https://github.com/ihelpmaybe/Tip-wallet">GitHub</a>
+    </div>
+    <p class="warn">
+      If Tip is already installed, <strong>update over it</strong> — do not uninstall first, or you can lose the wallet on that phone.
+      Sideload only (not on Google Play). English UI for now.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h2>Included</h2>
+        <ul>
+          <li>EIP-681 QR / paste</li>
+          <li>Send &amp; receive</li>
+          <li>PulseX swap (0% Tip fee)</li>
+          <li>Seed / key backup on device</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Not in v1</h2>
+        <ul>
+          <li>Hardware wallets</li>
+          <li>WalletConnect / site connect</li>
+          <li>Multi-chain portfolio clouds</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Network</h2>
+        <ul>
+          <li>PulseChain <code>369</code></li>
+          <li>Optional testnet <code>943</code></li>
+          <li>Native PLS + ERC-20 only</li>
+          <li>Contract-call pay links rejected</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">
+      Self-custody: seed stays on the phone. Check address, token, amount, and PulseChain before you confirm — sends cannot be undone.
+    </p>
+    <p class="note">
+      APK <code>Tip-Wallet.apk</code> (0.1.0) · SHA-256
+      <code>932bf3e838f15a76f0bf77b5399eed05a647cfd9e24d7011b528bc27f00a1760</code>
+    </p>
+    <p class="note">
+      This page is the public face. App source is not in the public GitHub tree yet —
+      see <a href="https://github.com/ihelpmaybe/Tip-wallet/blob/main/TIP0-source.md">TIP0</a>.
+      Lineage: Pulse-first fork of Rabby Mobile (lineage, not identity).
+    </p>
+  </div>
+  <div id="ihmb-footer"></div>
+  <script src="https://ihelpmaybe.github.io/footer.js" defer></script>
 </body>
 </html>
