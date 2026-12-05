@@ -7,7 +7,14 @@
   <meta name="theme-color" content="#000000" />
   <meta name="description" content="HEX daily stats — Pulse/ETH day history, charts, and outsized-move glow. Read-only; not financial advice." />
   <link rel="canonical" href="https://ihelpmaybe.github.io/pulse-hex-daily/" />
-  <title>HEX daily stats</title>
+  <title>HEX daily stats — PulseChain · ihelpmaybe</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ihelpmaybe.github.io/pulse-hex-daily/" />
+  <meta property="og:title" content="HEX daily stats — PulseChain · ihelpmaybe" />
+  <meta property="og:description" content="HEX daily stats — Pulse/ETH day history, charts, and outsized-move glow. Read-only; not financial advice." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="HEX daily stats — PulseChain · ihelpmaybe" />
+  <meta name="twitter:description" content="HEX daily stats — Pulse/ETH day history, charts, and outsized-move glow. Read-only; not financial advice." />
   <style>html,body{background:#000;color:#e8eaed}</style>
   <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <style>
@@ -26,6 +33,10 @@
       border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; text-decoration: none;
     }
     button:hover, a.btn:hover { border-color: #5a6570; }
+    button:focus-visible, a.btn:focus-visible, select:focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -101,33 +112,42 @@
     }
     .hist-head h2 { margin: 0; margin-right: auto; }
     .hist-head button.on { border-color: var(--acc); color: var(--acc); }
+    .card.inert { cursor: default; }
+    .card.inert:hover { border-color: var(--line); }
+    @media (prefers-reduced-motion: reduce) {
+      .card.attn-up, .card.attn-down, .card.attn-hot,
+      .card.attn-strong.attn-up, .card.attn-strong.attn-down, .card.attn-strong.attn-hot {
+        box-shadow: none;
+      }
+      td.attn-up, td.attn-down, td.attn-hot { text-shadow: none; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>HEX daily stats · Pulse</h1>
+    <h1 id="pageTitle">HEX daily stats · Pulse</h1>
     <p class="sub">Click a card for a chart. Glow = outsized move (green / red / amber penalties). Esc closes chart. Holders/liq may be last rich day.</p>
     <div class="actions">
       <a class="btn" href="https://ihelpmaybe.github.io/">ihelpmaybe hub</a>
-      <button type="button" id="btnLive">Refresh mirror</button>
+      <button type="button" id="btnLive" aria-label="Reload live feed">Reload feed</button>
       <button type="button" id="btnLocal" title="Needs local data/*.json beside this page">Load local snapshot</button>
       <label style="color:var(--muted)">Chain
-        <select id="chain">
+        <select id="chain" aria-label="Chain">
           <option value="pulse">Pulse</option>
           <option value="eth">Ethereum</option>
         </select>
       </label>
     </div>
-    <div class="strip" id="strip">Loading…</div>
+    <div class="strip" id="strip" role="status" aria-live="polite">Loading…</div>
 
-    <div class="chart-dock" id="chartDock">
+    <div class="chart-dock" id="chartDock" role="region" aria-label="Chart">
       <div class="chart-bar">
         <span class="title" id="chartTitle">Chart</span>
         <span class="meta" id="chartMeta"></span>
-        <button type="button" data-range="90">90d</button>
-        <button type="button" data-range="365">1y</button>
-        <button type="button" data-range="0">All</button>
-        <button type="button" id="btnCloseChart">Close</button>
+        <button type="button" data-range="90" aria-pressed="false">90d</button>
+        <button type="button" data-range="365" aria-pressed="false">1y</button>
+        <button type="button" data-range="0" aria-pressed="false">All</button>
+        <button type="button" id="btnCloseChart" aria-label="Close chart">Close</button>
       </div>
       <div id="chartBox"></div>
     </div>
@@ -147,11 +167,11 @@
 
     <div class="hist-head">
       <h2 id="histTitle">History</h2>
-      <button type="button" data-hist="40" class="on">40d</button>
-      <button type="button" data-hist="90">90d</button>
-      <button type="button" data-hist="365">1y</button>
-      <button type="button" data-hist="0">All</button>
-      <button type="button" id="btnHistRich" title="Only days with holders / liq fields">Rich only</button>
+      <button type="button" data-hist="40" class="on" aria-pressed="true">40d</button>
+      <button type="button" data-hist="90" aria-pressed="false">90d</button>
+      <button type="button" data-hist="365" aria-pressed="false">1y</button>
+      <button type="button" data-hist="0" aria-pressed="false">All</button>
+      <button type="button" id="btnHistRich" aria-pressed="false" title="Only days with holders / liq fields">Rich only</button>
     </div>
     <div class="scroll">
       <table>
@@ -426,21 +446,41 @@
     function card(label, value, hint, key, attn) {
       const chartable = key && key !== "_row";
       const glow = attn || "";
-      return (
-        '<button type="button" class="card' +
-        (chartable ? " chartable" : "") +
-        (activeKey === key ? " active" : "") +
-        (glow ? " " + esc(glow) : "") +
-        '"' +
-        (chartable ? ' data-key="' + esc(key) + '"' : "") +
-        (glow ? ' title="Notable vs recent days"' : "") +
-        '><div class="k">' +
+      const active = activeKey === key;
+      const cls =
+        "card" +
+        (chartable ? " chartable" : " inert") +
+        (active ? " active" : "") +
+        (glow ? " " + esc(glow) : "");
+      const body =
+        '<div class="k">' +
         esc(label) +
         (chartable ? " · chart" : "") +
         '</div><div class="v">' +
         esc(value) +
         "</div>" +
-        (hint ? '<div class="hint">' + esc(hint) + "</div>" : "") +
+        (hint ? '<div class="hint">' + esc(hint) + "</div>" : "");
+      if (!chartable) {
+        return (
+          '<div class="' +
+          cls +
+          '"' +
+          (glow ? ' title="Notable vs recent days"' : "") +
+          ">" +
+          body +
+          "</div>"
+        );
+      }
+      return (
+        '<button type="button" class="' +
+        cls +
+        '" data-key="' +
+        esc(key) +
+        '"' +
+        (active ? ' aria-pressed="true"' : ' aria-pressed="false"') +
+        (glow ? ' title="Notable vs recent days"' : "") +
+        ">" +
+        body +
         "</button>"
       );
     }
@@ -525,8 +565,18 @@
     function syncRangeButtons() {
       document.querySelectorAll("[data-range]").forEach((btn) => {
         const n = Number(btn.getAttribute("data-range")) || 0;
-        btn.classList.toggle("range-on", n === rangeDays);
+        const on = n === rangeDays;
+        btn.classList.toggle("range-on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
       });
+    }
+
+    function syncChainChrome() {
+      const eth = chain() === "eth";
+      const label = eth ? "Ethereum" : "Pulse";
+      const h = $("pageTitle");
+      if (h) h.textContent = "HEX daily stats · " + label;
+      document.title = "HEX daily stats · " + label + " — ihelpmaybe";
     }
 
     function ensureChart() {
@@ -610,7 +660,13 @@
         $("chartMeta").textContent = chartMetaLine(key, data);
       }
       paint(false);
-      $("chartDock").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const smooth =
+        !window.matchMedia ||
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("chartDock").scrollIntoView({
+        behavior: smooth ? "smooth" : "auto",
+        block: "nearest",
+      });
     }
 
     function closeChart() {
@@ -620,6 +676,7 @@
     }
 
     function paint(doTable = true) {
+      syncChainChrome();
       if (!ROWS.length) {
         $("strip").innerHTML = '<span class="err">No rows</span>';
         return;
@@ -788,12 +845,17 @@
     function syncHistButtons() {
       document.querySelectorAll("[data-hist]").forEach((btn) => {
         const n = Number(btn.getAttribute("data-hist")) || 0;
-        btn.classList.toggle("on", n === histDays);
+        const on = n === histDays;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      $("btnHistRich").classList.toggle("on", histRichOnly);
+      const richOn = histRichOnly;
+      $("btnHistRich").classList.toggle("on", richOn);
+      $("btnHistRich").setAttribute("aria-pressed", richOn ? "true" : "false");
     }
 
     async function load(feedUrl, burnUrl, label) {
+      syncChainChrome();
       $("strip").textContent = "Fetching " + label + "…";
       closeChart();
       try {
@@ -815,6 +877,10 @@
     }
 
     loadPrefs();
+    // Pages has no local JSON — hide the snapshot button there.
+    if (/ihelpmaybe\.github\.io$/i.test(location.hostname)) {
+      $("btnLocal").hidden = true;
+    }
     $("btnLocal").onclick = () => {
       savePrefs();
       load(LOCALS[chain()], LOCAL_BURN, "local " + chain());
