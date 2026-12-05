@@ -1,0 +1,4 @@
+# Offline snapshots stay local — Live uses the public mirror (FAT gate).
+data/fulldatapulsechain.json
+data/fulldataethereum.json
+data/burnvalue.json
