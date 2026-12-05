@@ -430,7 +430,7 @@
       options.push('<option value="' + esc(c.name) + '">' + esc(c.name) + "</option>");
       buttons.push(
         '<button type="button" data-chain="' + esc(c.name) + '"><span class="name">' +
-          esc(c.name) + '</span><span class="n">' + c.value + "</span></button>"
+          esc(c.name) + '</span><span class="n">' + esc(c.value) + "</span></button>"
       );
     });
     const current = chainEl.value || "All";
