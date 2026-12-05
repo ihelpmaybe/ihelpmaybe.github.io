@@ -172,7 +172,16 @@
       Feed: togosh HEXDailyStats lineage / hexstats.today / chingching Worker.
       Source: <a href="https://github.com/ihelpmaybe/pulse-hex-daily" style="color:var(--acc)">pulse-hex-daily</a>.
     </p>
+    <div id="ihmb-footer"></div>
   </div>
+  <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=5" />
+  <script src="https://ihelpmaybe.github.io/footer.js?v=5" defer></script>
+  <script src="https://ihelpmaybe.github.io/js/visits-config.js" defer></script>
+  <script
+    src="https://ihelpmaybe.github.io/js/visit-pixel.js"
+    data-site="pulse-hex-daily"
+    defer
+  ></script>
   <script>
     const MIRRORS = {
       pulse: "https://hexstats.chingching.xyz/fulldatapulsechain",
@@ -816,7 +825,8 @@
     };
     $("chain").onchange = () => {
       savePrefs();
-      load(LOCALS[chain()], LOCAL_BURN, "local " + chain());
+      // Same as boot — public mirror first (local JSON is optional / gitignored).
+      load(MIRRORS[chain()], MIRROR_BURN, "mirror " + chain());
     };
     $("btnCloseChart").onclick = closeChart;
     document.addEventListener("keydown", (e) => {
@@ -847,7 +857,8 @@
     };
     syncHistButtons();
 
-    load(LOCALS[chain()], LOCAL_BURN, "local " + chain());
+    // Pages has no data/*.json (gitignored). Live mirror is the default path.
+    load(MIRRORS[chain()], MIRROR_BURN, "mirror " + chain());
   </script>
 </body>
 </html>
