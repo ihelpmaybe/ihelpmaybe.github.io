@@ -1,0 +1,6 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Presentations">
+  <rect x="10" y="10" width="108" height="108" rx="14" fill="none" stroke="#e6b84d" stroke-width="4" stroke-dasharray="8 6"/>
+  <path d="M34 40h48l12 12v40H34V40z" fill="none" stroke="#e6b84d" stroke-width="5"/><path d="M82 40v12h12M46 68h36M46 80h24" stroke="#e6b84d" stroke-width="4" fill="none"/>
+  <rect x="70" y="14" width="40" height="18" rx="4" fill="#e6b84d"/>
+  <text x="90" y="27" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#000">KIT</text>
+</svg>

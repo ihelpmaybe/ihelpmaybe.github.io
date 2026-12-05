@@ -1,2 +1,5 @@
-:HL["/_next/static/css/299c4ba1213fc59b.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"support","param":null,"prefetchHints":4192,"slots":{"children":{"name":"about-crypto","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"1699kPjRSOCVvaY_SXleI"}
+:HL["/_next/static/css/352cb14761dd8a0c.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"about-crypto","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"support","h":96,"c":"$Q2"}]]
+0:{"b":"7snKKCPk69ZbbpRveTYlt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
