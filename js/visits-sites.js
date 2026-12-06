@@ -34,7 +34,7 @@ window.IHMB_VISIT_SITES = [
   { slug: "chats", label: "Chats (→ Socials)", path: "/chats/" },
   { slug: "lovense-emu", label: "Lovense emu", path: "/lovense-emu/" },
   { slug: "hex-com", label: "HEX.COM clone", path: "" },
-  { slug: "perch", label: "Pulse Perch Everywhere", path: "/pulse-perch-everywhere/" },
+  { slug: "perch", label: "Pulse Perch", path: "/pulse-perch/" },
   { slug: "pulse-heartbeat", label: "Pulse Heartbeats", path: "/pulse-heartbeat/" },
   { slug: "pulse-eth-heartbeat", label: "Pulse ETH Heartbeat", path: "/pulse-heartbeat/#eth" },
   { slug: "pulse-bridge-heartbeat", label: "Pulse Bridge Heartbeat", path: "/pulse-heartbeat/#bridge" },
