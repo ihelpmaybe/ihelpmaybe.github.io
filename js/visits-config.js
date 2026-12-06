@@ -7,7 +7,8 @@
  * Events = action hits (date · site · event · count) via IHMB.hit(site, event)
  * Event allowlist: project-progress/ANALYTICS.md
  *
- * Dashboard read needs Share → Anyone with the link → Viewer (anonymous gviz).
+ * Keep the sheet Restricted (private). Dashboard + pixel both go through countUrl
+ * (Apps Script web app: Execute as Me, Who has access Anyone).
  */
 window.IHMB_VISITS = {
   sheetId: "1zCwCQ2R41s0C43ueAeOK0Hw2AZteanMYWlmZTMW8lIQ",
