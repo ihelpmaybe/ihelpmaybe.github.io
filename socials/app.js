@@ -1,6 +1,6 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=13", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=14", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
@@ -9,7 +9,7 @@
   const FALLBACK_X = [
     { name: "PulseChain Garden / Memes", url: "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3", platform: "x", kind: "group", official: false },
     { name: "FreeRH", url: "https://x.com/i/chat/group_join/g2125741445747494981/r6ANZlu5sE", platform: "x", kind: "group", official: false },
-    { name: "Pulsechain Signal Boost", url: "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q", platform: "x", kind: "group", official: false },
+    { name: "Pulsechain Signal Boost", url: "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q", platform: "x", kind: "group", official: false, icon: "./assets/pulse-signal-boost.jpg" },
     { name: "PumpTires", url: "https://x.com/i/chat/group_join/g2128807271773905403/hG8NJzMRK2", platform: "x", kind: "group", official: false },
     { name: "PulseChain", url: "https://x.com/i/chat/group_join/g2128807375431950761/NxX5EdDV06", platform: "x", kind: "group", official: false },
     { name: "Hexico", url: "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu", platform: "x", kind: "group", official: false },

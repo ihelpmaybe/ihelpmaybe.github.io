@@ -26,6 +26,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/pulse-signal-boost.jpg",
       "group": "X Groups"
     },
     {
