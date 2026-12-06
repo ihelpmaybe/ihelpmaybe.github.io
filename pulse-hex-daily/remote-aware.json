@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "pulse-hex-daily",
+  "name": "Pulse HEX Daily",
+  "visit_slug": "pulse-hex-daily",
+  "public": true,
+  "repo": "https://github.com/ihelpmaybe/pulse-hex-daily",
+  "faces": [
+    { "role": "hub", "url": "https://ihelpmaybe.github.io/pulse-hex-daily/" }
+  ],
+  "health_url": null,
+  "dependabot": true,
+  "package_dirs": ["worker-src"],
+  "footer": true,
+  "analytics": true,
+  "sealed": false,
+  "notes": "Static Pages viewer. Live stats come from the public hexstats.chingching.xyz mirror (or optional local data/*.json). worker-src is an optional Cloudflare Worker you deploy yourself — not an always-on service we run for strangers."
+}
