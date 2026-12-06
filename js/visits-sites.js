@@ -33,7 +33,7 @@ window.IHMB_VISIT_SITES = [
   { slug: "about-crypto", label: "About crypto", path: "/support/about-crypto/" },
   { slug: "chats", label: "Chats (→ Socials)", path: "/chats/" },
   { slug: "lovense-emu", label: "Lovense emu", path: "/lovense-emu/" },
-  { slug: "perch", label: "Pulse Perch", path: "" },
+  { slug: "perch", label: "Pulse Perch", path: "/pulse-trezor/" },
   { slug: "pulse-heartbeat", label: "Pulse Heartbeat", path: "" },
   { slug: "pulse-eth-heartbeat", label: "Pulse ETH Heartbeat", path: "" },
   { slug: "pulse-bridge-heartbeat", label: "Pulse Bridge Heartbeat", path: "" },
