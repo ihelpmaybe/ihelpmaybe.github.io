@@ -2,9 +2,11 @@
   --bg: #000;
   --fg: #e8e8e8;
   --muted: #8a8a8a;
-  --line: #222;
-  --chip: #141414;
-  --accent: #5eead4;
+  --line: #1c2a32;
+  --chip: #0c1418;
+  --accent: #00eaff;
+  --accent-2: #3b82f6;
+  --pulse: #00eaff;
   --official: #fbbf24;
   --font: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 }
@@ -26,32 +28,104 @@ body {
 }
 
 .hero {
-  padding: 1.35rem 1.5rem 1.1rem;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 22%, #111);
   background:
-    radial-gradient(1100px 260px at 10% -40%, rgba(94, 234, 212, 0.12), transparent 60%),
-    #000;
+    radial-gradient(900px 280px at 8% -30%, rgba(0, 234, 255, 0.18), transparent 55%),
+    radial-gradient(700px 240px at 92% 0%, rgba(59, 130, 246, 0.16), transparent 50%),
+    linear-gradient(180deg, #041018 0%, #000 78%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: min(42vw, 420px);
+  aspect-ratio: 1;
+  background:
+    url("./assets/pulsechain.png") center / 62% no-repeat;
+  opacity: 0.14;
+  filter: saturate(1.2);
+  pointer-events: none;
+  transform: rotate(-8deg);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 234, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 234, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, #000 20%, transparent 90%);
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 70rem;
+}
+
+.hero-mark {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, #222);
+  box-shadow:
+    0 0 0 1px rgba(0, 234, 255, 0.12),
+    0 0 28px rgba(0, 234, 255, 0.18);
+  flex: 0 0 auto;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .brand {
   margin: 0;
-  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
-  font-weight: 700;
+  font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+  font-weight: 750;
   letter-spacing: -0.03em;
   line-height: 1.05;
+  background: linear-gradient(105deg, #fff 10%, #b8f7ff 45%, #00eaff 78%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .lede {
   margin: 0.45rem 0 0;
-  max-width: 40rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+  max-width: 42rem;
+  color: #9bb0b8;
+  font-size: 0.92rem;
   line-height: 1.4;
 }
 
 .wall {
   flex: 1;
   padding: 1.15rem 1.5rem 2rem;
+  background:
+    radial-gradient(800px 200px at 50% 0%, rgba(0, 234, 255, 0.04), transparent 60%),
+    #000;
 }
 
 .ghost {
@@ -59,22 +133,24 @@ body {
 }
 
 .section {
-  margin: 0 0 1.35rem;
+  margin: 0 0 1.45rem;
 }
 
 .section h2 {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.75rem;
+  padding-left: 0.55rem;
+  border-left: 3px solid var(--accent);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #9bb8c2;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .chat {
@@ -83,11 +159,18 @@ body {
   gap: 0.35rem;
   padding: 0.85rem 0.9rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #0a0a0a;
+  border-radius: 12px;
+  background:
+    linear-gradient(165deg, rgba(0, 234, 255, 0.04), transparent 42%),
+    #070b0d;
   color: inherit;
   text-decoration: none;
   min-height: 4.25rem;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
 }
 
 .chat.has-logo {
@@ -106,8 +189,9 @@ body {
   background: #000;
   flex: 0 0 auto;
   overflow: hidden;
-  border: 1px solid #2a2a2a;
-  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.08);
+  border: 1px solid #243038;
+  box-shadow: 0 0 0 1px rgba(0, 234, 255, 0.08);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .chat .body {
@@ -119,15 +203,36 @@ body {
 
 .chat:hover,
 .chat:focus-visible {
-  border-color: #3a3a3a;
-  background: #101010;
+  border-color: color-mix(in srgb, var(--accent) 55%, #333);
+  background:
+    linear-gradient(165deg, rgba(0, 234, 255, 0.1), transparent 48%),
+    #0a1216;
+  box-shadow:
+    0 0 0 1px rgba(0, 234, 255, 0.12),
+    0 10px 28px rgba(0, 80, 120, 0.28);
+  transform: translateY(-2px);
   outline: none;
+}
+
+.chat:hover .logo,
+.chat:focus-visible .logo {
+  border-color: color-mix(in srgb, var(--accent) 70%, #444);
+  box-shadow:
+    0 0 0 2px rgba(0, 234, 255, 0.22),
+    0 0 18px rgba(0, 234, 255, 0.25);
+  transform: scale(1.04);
+}
+
+.chat:hover .name,
+.chat:focus-visible .name {
+  color: #dffcff;
 }
 
 .chat .name {
   font-size: 1rem;
   font-weight: 650;
   line-height: 1.25;
+  transition: color 0.16s ease;
 }
 
 .chat .row {
@@ -156,14 +261,41 @@ body {
 
 .pill.telegram { color: #7dd3fc; }
 .pill.reddit { color: #fdba74; }
-.pill.x { color: var(--accent); border-color: #1a3a34; }
+.pill.x {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 28%, #1a2a30);
+}
+
 .foot {
   padding: 0.75rem 1.5rem;
   border-top: 1px solid var(--line);
   font-size: 0.75rem;
   color: var(--muted);
+  background: #000;
 }
 
 #ihmb-footer {
   margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat,
+  .chat .logo,
+  .chat .name {
+    transition: none;
+  }
+  .chat:hover,
+  .chat:focus-visible {
+    transform: none;
+  }
+  .chat:hover .logo,
+  .chat:focus-visible .logo {
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-mark { width: 52px; height: 52px; border-radius: 14px; }
+  .hero { padding: 1.2rem 1rem 1rem; }
+  .wall { padding: 1rem 1rem 1.5rem; }
 }
