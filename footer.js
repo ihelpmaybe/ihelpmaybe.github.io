@@ -244,6 +244,7 @@
     [/^\/hearts\/?/, "hearts"],
     [/^\/chain-brief\/?/, "chain-brief"],
     [/^\/sellhex\/?/, "sellhex"],
+    [/^\/Just-The-Tip\/?/, "just-the-tip"],
     [/^\/just-the-tip\/?/, "just-the-tip"],
     [/^\/pulsetape\/?/, "pulsetape"],
     [/^\/hex-sim\/?/, "hex-sim"],
