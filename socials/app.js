@@ -1,6 +1,6 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=31", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=32", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
@@ -11,8 +11,8 @@
     { name: "FreeRH", url: "https://x.com/i/chat/group_join/g2125741445747494981/r6ANZlu5sE", platform: "x", kind: "group", official: false, icon: "./assets/icon-freerh.png" },
     { name: "Pulsechain Signal Boost", url: "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q", platform: "x", kind: "group", official: false, icon: "./assets/pulse-signal-boost.jpg" },
     { name: "PumpTires", url: "https://x.com/i/chat/group_join/g2128807271773905403/hG8NJzMRK2", platform: "x", kind: "group", official: false, icon: "./assets/pumptires-mark.png" },
-    { name: "PulseChain", url: "https://x.com/i/chat/group_join/g2128807375431950761/NxX5EdDV06", platform: "x", kind: "group", official: false, icon: "./assets/pulsechain.png" },
-    { name: "Hexico", url: "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu", platform: "x", kind: "group", official: false, icon: "./assets/hex-mark.png" },
+    { name: "PulseChain", url: "https://x.com/i/chat/group_join/g2128807375431950761/NxX5EdDV06", platform: "x", kind: "group", official: false, icon: "./assets/pulsechain-chip.png" },
+    { name: "Hexico", url: "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu", platform: "x", kind: "group", official: false, icon: "./assets/hex-chip.png" },
     { name: "The Shit Storm", url: "https://x.com/i/chat/group_join/g2117310601877926139/VdVb3r354E", platform: "x", kind: "group", official: false, icon: "./assets/icon-storm.png" },
     { name: "Pulse Gaming", url: "https://x.com/i/chat/group_join/g2129401453982982628/F13zMUv3KJ", platform: "x", kind: "group", official: false, icon: "./assets/pulse-gaming.jpg" },
     { name: "Pulse Music", url: "https://x.com/i/chat/group_join/g2129401685277913402/0yPx307QcP", platform: "x", kind: "group", official: false, icon: "./assets/pulse-music.jpg" },

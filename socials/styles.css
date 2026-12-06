@@ -184,7 +184,7 @@ body {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   background: #000;
   flex: 0 0 auto;
@@ -199,6 +199,7 @@ body {
   flex-direction: column;
   gap: 0.35rem;
   min-width: 0;
+  overflow: hidden;
 }
 
 .chat:hover,
@@ -232,6 +233,9 @@ body {
   font-size: 1rem;
   font-weight: 650;
   line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   transition: color 0.16s ease;
 }
 

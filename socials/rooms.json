@@ -46,7 +46,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
-      "icon": "./assets/pulsechain.png",
+      "icon": "./assets/pulsechain-chip.png",
       "group": "X Groups"
     },
     {
@@ -55,7 +55,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-mark.png",
+      "icon": "./assets/hex-chip.png",
       "group": "X Groups"
     },
     {
@@ -128,7 +128,7 @@
       "platform": "x",
       "kind": "profile",
       "official": true,
-      "icon": "./assets/pulsechain.png",
+      "icon": "./assets/pulsechain-chip.png",
       "group": "X Accounts",
       "note": "PulseChain"
     },
@@ -138,7 +138,7 @@
       "platform": "x",
       "kind": "profile",
       "official": true,
-      "icon": "./assets/hex-mark.png",
+      "icon": "./assets/hex-chip.png",
       "group": "X Accounts",
       "note": "HEX"
     },
@@ -178,7 +178,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/pulsechain.png",
+      "icon": "./assets/pulsechain-chip.png",
       "group": "Official",
       "note": ""
     },
@@ -198,7 +198,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/pulsechain.png",
+      "icon": "./assets/pulsechain-chip.png",
       "group": "Official",
       "note": ""
     },
@@ -208,7 +208,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-mark.png",
+      "icon": "./assets/hex-chip.png",
       "group": "Official",
       "note": ""
     },
@@ -218,7 +218,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-mark.png",
+      "icon": "./assets/hex-chip.png",
       "group": "Official",
       "note": ""
     },
@@ -248,7 +248,7 @@
       "platform": "reddit",
       "kind": "community",
       "official": true,
-      "icon": "./assets/pulsechain.png",
+      "icon": "./assets/pulsechain-chip.png",
       "group": "Reddit",
       "note": "~31k members"
     },
@@ -258,7 +258,7 @@
       "platform": "reddit",
       "kind": "community",
       "official": true,
-      "icon": "./assets/hex-mark.png",
+      "icon": "./assets/hex-chip.png",
       "group": "Reddit",
       "note": "~29k members"
     },
@@ -278,7 +278,7 @@
       "platform": "reddit",
       "kind": "community",
       "official": false,
-      "icon": "./assets/pulsechain.png",
+      "icon": "./assets/pulsechain-chip.png",
       "group": "Reddit",
       "note": "PulseChain alts discussion"
     }
