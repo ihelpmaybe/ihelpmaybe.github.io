@@ -232,17 +232,20 @@ a { color: var(--green); }
 /* Header / product-foot reply links stay text — big green CTAs live in hero + offer cards. */
 .nav a.x-go,
 .foot-links a.x-go {
-  display: inline;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 0;
+  min-width: 0;
   padding: 0;
   font-size: 14px;
   font-weight: 600;
-  line-height: inherit;
+  line-height: 1.2;
   color: var(--ink);
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  filter: none;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
 }
 
 .nav a.x-go:hover,
