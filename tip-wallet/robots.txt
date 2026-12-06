@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://ihelpmaybe.github.io/tip-wallet/sitemap.xml

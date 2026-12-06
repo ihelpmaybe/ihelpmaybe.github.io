@@ -2,13 +2,71 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
   <title>Tip wallet — PulseChain Android</title>
   <meta name="description" content="PulseChain-first Android tip wallet. Scan EIP-681 pay QRs, send and receive, PulseX swap at 0% Tip fee. Sideload APK. Not financial advice. Not official PulseChain." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="ihelpmaybe" />
+  <meta name="keywords" content="Tip wallet, PulseChain, Android, EIP-681, PulseX, sideload, soft wallet" />
   <link rel="canonical" href="https://ihelpmaybe.github.io/tip-wallet/" />
+  <link rel="sitemap" type="application/xml" href="https://ihelpmaybe.github.io/tip-wallet/sitemap.xml" />
   <link rel="icon" href="/hub-icons/tip-wallet-purple.svg" type="image/svg+xml" />
+  <meta property="og:site_name" content="Tip wallet" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ihelpmaybe.github.io/tip-wallet/" />
+  <meta property="og:title" content="Tip wallet — PulseChain Android" />
+  <meta property="og:description" content="PulseChain-first Android tip wallet. EIP-681 pay links, send/receive, PulseX 0% Tip fee. Sideload APK. Not financial advice." />
+  <meta property="og:image" content="https://ihelpmaybe.github.io/tip-wallet/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tip wallet — PulseChain Android soft wallet" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tip wallet — PulseChain Android" />
+  <meta name="twitter:description" content="PulseChain-first Android tip wallet. EIP-681, send/receive, PulseX 0% Tip fee. Sideload APK. Not financial advice." />
+  <meta name="twitter:image" content="https://ihelpmaybe.github.io/tip-wallet/og.png" />
+  <meta name="twitter:image:alt" content="Tip wallet — PulseChain Android soft wallet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ihelpmaybe.github.io/tip-wallet/#website",
+        "url": "https://ihelpmaybe.github.io/tip-wallet/",
+        "name": "Tip wallet",
+        "description": "PulseChain-first Android tip wallet. Sideload APK with published checksum.",
+        "publisher": { "@id": "https://ihelpmaybe.github.io/#organization" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ihelpmaybe.github.io/tip-wallet/#app",
+        "name": "Tip wallet",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Android",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "PulseChain-first Android soft wallet for tips and short holds. EIP-681 pay links, send and receive, PulseX swap with 0% Tip fee.",
+        "url": "https://ihelpmaybe.github.io/tip-wallet/",
+        "downloadUrl": "https://github.com/ihelpmaybe/Tip-wallet/releases/latest",
+        "license": "https://github.com/ihelpmaybe/Tip-wallet/blob/main/LICENSE",
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://ihelpmaybe.github.io/#organization",
+        "name": "ihelpmaybe",
+        "url": "https://ihelpmaybe.github.io/"
+      }
+    ]
+  }
+  </script>
   <style>
     html, body { background: #000; color: #e8e4dc; margin: 0; }
     body {
@@ -134,10 +192,10 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <p class="eyebrow"><a href="/">ihelpmaybe</a> · kit</p>
+  <main class="wrap">
+    <p class="eyebrow"><a href="https://ihelpmaybe.github.io/">ihelpmaybe</a> · kit</p>
     <div class="brand">
-      <img src="/hub-icons/tip-wallet-purple.svg" width="48" height="48" alt="" />
+      <img src="/hub-icons/tip-wallet-purple.svg" width="48" height="48" alt="Tip wallet" />
       <h1>Tip wallet</h1>
     </div>
     <p class="lede">
@@ -157,35 +215,36 @@
       Sideload only (not on Google Play). English UI for now.
     </p>
     <div class="grid">
-      <div class="card">
-        <h2>Included</h2>
+      <section class="card" aria-labelledby="inc-h">
+        <h2 id="inc-h">Included</h2>
         <ul>
           <li>EIP-681 QR / paste</li>
           <li>Send &amp; receive</li>
           <li>PulseX swap (0% Tip fee)</li>
           <li>Seed / key backup on device</li>
         </ul>
-      </div>
-      <div class="card">
-        <h2>Not in v1</h2>
+      </section>
+      <section class="card" aria-labelledby="out-h">
+        <h2 id="out-h">Not in v1</h2>
         <ul>
           <li>Hardware wallets</li>
           <li>WalletConnect / site connect</li>
           <li>Multi-chain portfolio clouds</li>
         </ul>
-      </div>
-      <div class="card">
-        <h2>Network</h2>
+      </section>
+      <section class="card" aria-labelledby="net-h">
+        <h2 id="net-h">Network</h2>
         <ul>
           <li>PulseChain <code>369</code></li>
           <li>Optional testnet <code>943</code></li>
           <li>Native PLS + ERC-20 only</li>
           <li>Contract-call pay links rejected</li>
         </ul>
-      </div>
+      </section>
     </div>
     <p class="note">
       Self-custody: seed stays on the phone. Check address, token, amount, and PulseChain before you confirm — sends cannot be undone.
+      PulseChain receive addresses often look like Ethereum ones; confirm you are on PulseChain before moving funds.
       MIT · not financial advice.
     </p>
     <p class="note">
@@ -197,8 +256,9 @@
       see <a href="https://github.com/ihelpmaybe/Tip-wallet/blob/main/TIP0-source.md">TIP0</a>.
       Lineage: Pulse-first fork of Rabby Mobile (lineage, not identity).
     </p>
-  </div>
-  <div id="ihmb-footer"></div>
-  <script src="https://ihelpmaybe.github.io/footer.js" defer></script>
+  </main>
+  <div id="ihmb-footer" data-ihmb-site="tip"></div>
+  <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=7" />
+  <script src="https://ihelpmaybe.github.io/footer.js?v=7" defer></script>
 </body>
 </html>
