@@ -19,7 +19,7 @@
     { name: "Off Topic", url: "https://x.com/i/chat/group_join/g2129401849497469251/Q7CBiV60U3", platform: "x", kind: "group", official: false, icon: "./assets/icon-offtopic.png" },
     { name: "Pulse Spam", url: "https://x.com/i/chat/group_join/g2129402124023029949/hmK0oB46CH", platform: "x", kind: "group", official: false, icon: "./assets/icon-spam.png" },
     { name: "Squad Up", url: "https://x.com/i/chat/group_join/g2129402258123288817/9YNFGUjqy1", platform: "x", kind: "group", official: false, icon: "./assets/icon-squad.png" },
-    { name: "Pulse Food", url: "https://x.com/i/chat/group_join/g2129403229243126226/WRsXfY28Y5", platform: "x", kind: "group", official: false, icon: "./assets/icon-food.png" },
+    { name: "Beta Testers", url: "https://x.com/i/chat/group_join/g2129403229243126226/WRsXfY28Y5", platform: "x", kind: "group", official: false, icon: "./assets/icon-food.png" },
     { name: "Pulse Charts", url: "https://x.com/i/chat/group_join/g2129417600329523460/mhXVd72tj5", platform: "x", kind: "group", official: false, icon: "./assets/icon-charts.png" },
   ];
 
