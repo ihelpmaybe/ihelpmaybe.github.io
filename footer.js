@@ -252,7 +252,7 @@
     [/^\/pls-eth-viz\/?/, "pls-eth-viz"],
     [/^\/policy\/?/, "policy"],
     [/^\/support\/about-crypto\/?/, "about-crypto"],
-    [/^\/chats\/?/, "chats"],
+    [/^\/chats\/?/, "socials"],
     [/^\/lovense-emu\/?/, "lovense-emu"],
     [/^\/analytics\/?/, ""], // don't count the rollup page
   ];

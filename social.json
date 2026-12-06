@@ -8,7 +8,6 @@
   "hub": "https://ihelpmaybe.github.io/",
   "surveys": "https://ihelpmaybe.github.io/surveys/",
   "socials": "https://ihelpmaybe.github.io/socials/",
-  "chats": "https://ihelpmaybe.github.io/socials/",
   "donate": "https://ihelpmaybe.github.io/donate.json",
   "groupChats": [
     {
@@ -58,10 +57,6 @@
     {
       "name": "Squad Up",
       "href": "https://x.com/i/chat/group_join/g2129402258123288817/9YNFGUjqy1"
-    },
-    {
-      "name": "Beta Testers",
-      "href": "https://x.com/i/chat/group_join/g2129403229243126226/WRsXfY28Y5"
     },
     {
       "name": "Pulse Charts",
