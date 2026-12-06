@@ -120,6 +120,7 @@
       "platform": "x",
       "kind": "profile",
       "official": true,
+      "icon": "./assets/pulsechain.png",
       "group": "X Accounts",
       "note": "PulseChain"
     },
@@ -129,6 +130,7 @@
       "platform": "x",
       "kind": "profile",
       "official": true,
+      "icon": "./assets/hex.jpg",
       "group": "X Accounts",
       "note": "HEX"
     },
