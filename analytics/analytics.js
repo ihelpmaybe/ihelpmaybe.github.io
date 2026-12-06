@@ -20,6 +20,7 @@ const LABELS = {
   "just-the-tip": "Just The Tip",
   pulsetape: "PulseTape",
   surveys: "Surveys",
+  socials: "PulseChain Socials",
 };
 
 function cellText(cell) {
