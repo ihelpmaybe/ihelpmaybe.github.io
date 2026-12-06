@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "chain-brief",
+  "name": "Chain Brief",
+  "visit_slug": "chain-brief",
+  "public": true,
+  "repo": "https://github.com/ihelpmaybe/ihelpmaybe.github.io",
+  "faces": [
+    { "role": "hub", "url": "https://ihelpmaybe.github.io/chain-brief/" },
+    { "role": "terms", "url": "https://ihelpmaybe.github.io/chain-brief/terms.html" }
+  ],
+  "health_url": null,
+  "dependabot": false,
+  "package_dirs": [],
+  "footer": true,
+  "analytics": true,
+  "sealed": false,
+  "notes": "Static service face under hub Pages /chain-brief/. No npm. Fees from js/config.js. Dependabot lives on the hub repo, not a standalone product repo."
+}

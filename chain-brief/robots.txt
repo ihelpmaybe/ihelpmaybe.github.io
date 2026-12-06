@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /_archive/
+
+Sitemap: https://ihelpmaybe.github.io/chain-brief/sitemap.xml
