@@ -237,6 +237,7 @@
       "platform": "reddit",
       "kind": "community",
       "official": true,
+      "icon": "./assets/hex.jpg",
       "group": "Official",
       "note": "~29k members"
     },
