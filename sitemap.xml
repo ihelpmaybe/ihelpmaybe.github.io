@@ -66,4 +66,16 @@
 <changefreq>weekly</changefreq>
 <priority>0.9</priority>
 </url>
+<url>
+<loc>https://ihelpmaybe.github.io/pulse-delta-discounts/</loc>
+<lastmod>2026-12-06</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.9</priority>
+</url>
+<url>
+<loc>https://ihelpmaybe.github.io/thebestchart-archive/</loc>
+<lastmod>2026-12-06</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.9</priority>
+</url>
 </urlset>
