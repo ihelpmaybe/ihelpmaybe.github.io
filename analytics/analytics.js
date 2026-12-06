@@ -1,35 +1,20 @@
 /** Hub rollup — dedicated visits sheet only (IHMB_VISITS). Never the TV Guide channel sheet. */
 
-/** Pretty names for visit slugs (footer PATH_SITES + hub faces). */
-const LABELS = {
-  hub: "Hub",
-  guide: "HEX TV Guide",
-  chart: "From The Bottom",
-  garden: "PulseChain Garden",
-  "hex-watch": "HEX Watch",
-  "hsi-watch": "HSI Watch",
-  hearts: "Heart’s Archive",
-  "chain-brief": "Chain Brief",
-  sellhex: "SellHEX",
-  tip: "Tip wallet",
-  sandbox: "Pulse Sandbox",
-  "pulse-alerts": "Pulse Alerts",
-  "hex-channels": "HEX Channels",
-  "pulse-hex-daily": "Pulse HEX Daily",
-  delta: "Delta Discounts",
-  "free-super-chat": "Free Super Chat",
-  "just-the-tip": "Just The Tip",
-  pulsetape: "PulseTape",
-  surveys: "Surveys",
-  socials: "PulseChain Socials",
-  pulsetext: "PulseText",
-  "hex-sim": "HEX Sim",
-  "pulse-hexmob": "Pulse HEX Mob",
-  "pls-eth-viz": "PLS–ETH Viz",
-};
+function siteRoster() {
+  const list = Array.isArray(window.IHMB_VISIT_SITES) ? window.IHMB_VISIT_SITES : [];
+  return list.filter((row) => row && row.slug);
+}
 
-/** Always show this roster — zeros until the sheet has hits. */
-const ALL_SITES = Object.keys(LABELS);
+function label(site) {
+  for (const row of siteRoster()) {
+    if (row.slug === site) return row.label || site;
+  }
+  return site;
+}
+
+function allSlugs() {
+  return siteRoster().map((row) => row.slug);
+}
 
 function cellText(cell) {
   if (!cell || cell.v == null || cell.v === "") return "";
@@ -74,15 +59,12 @@ function visitRows(table) {
   return { rows, siteList };
 }
 
-function label(site) {
-  return LABELS[site] || site;
-}
-
 /** Full face list first; keep any surprise slugs from the sheet at the end. */
 function roster(siteList) {
-  const seen = new Set(ALL_SITES);
+  const base = allSlugs();
+  const seen = new Set(base);
   const extra = (siteList || []).filter((s) => s && s !== "unknown" && !seen.has(s));
-  return ALL_SITES.concat(extra);
+  return base.concat(extra);
 }
 
 function paint({ rows, siteList }) {
@@ -98,12 +80,13 @@ function paint({ rows, siteList }) {
   }
   const grand = sites.reduce((n, s) => n + sums[s], 0);
   if (!dayRows.length || grand === 0) {
-    totalEl.textContent = "No visits yet — all faces listed below.";
+    totalEl.textContent =
+      sites.length + " faces listed — no visits counted yet.";
   } else {
     totalEl.textContent =
       grand === 1
-        ? "1 visit across all faces."
-        : grand + " visits across all faces.";
+        ? "1 visit across " + sites.length + " faces."
+        : grand + " visits across " + sites.length + " faces.";
   }
 
   totalsEl.hidden = false;
@@ -133,7 +116,7 @@ function paint({ rows, siteList }) {
       when.textContent = row.date;
       const split = document.createElement("span");
       const active = sites.filter((s) => (row.by?.[s] || 0) > 0);
-      split.textContent = (active.length ? active : sites)
+      split.textContent = (active.length ? active : sites.slice(0, 8))
         .map((s) => label(s) + " " + (row.by?.[s] || 0))
         .join(" · ");
       card.append(when, split);
@@ -185,7 +168,10 @@ async function loadCounts() {
 
   if (!sheetId && !countUrl) {
     if (unconfigured) unconfigured.hidden = false;
-    totalEl.textContent = "Waiting on a dedicated visits sheet.";
+    // Still paint the full roster so every face is visible.
+    paint({ rows: [], siteList: [] });
+    totalEl.textContent =
+      allSlugs().length + " faces listed — visits sheet not configured yet.";
     return;
   }
   if (unconfigured) unconfigured.hidden = true;
@@ -200,8 +186,18 @@ async function loadCounts() {
     }
   }
   if (!painted) {
-    if (!sheetId) throw new Error("no-sheet");
-    paint(await loadFromSheet(sheetId, tab));
+    if (!sheetId) {
+      paint({ rows: [], siteList: [] });
+      return;
+    }
+    try {
+      paint(await loadFromSheet(sheetId, tab));
+    } catch (_) {
+      paint({ rows: [], siteList: [] });
+      totalEl.textContent =
+        allSlugs().length +
+        " faces listed — couldn’t read counts (sheet still readable later).";
+    }
   }
   if (!countUrl) {
     const note = document.createElement("p");
@@ -213,6 +209,8 @@ async function loadCounts() {
 }
 
 loadCounts().catch(() => {
+  paint({ rows: [], siteList: [] });
   document.getElementById("total").textContent =
-    "Couldn't read the counts. Check visits-config.js sheetId / countUrl.";
+    allSlugs().length +
+    " faces listed — couldn’t read counts. Check visits-config.js.";
 });

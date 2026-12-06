@@ -14,8 +14,18 @@
  * Dashboard:    GET ?action=summary
  *   JSON { rows: [{ date, by: { site: n } }], siteList: [...] }
  */
+var VISITS_SHEET_ID = "1zCwCQ2R41s0C43ueAeOK0Hw2AZteanMYWlmZTMW8lIQ";
 var VISITS_TAB = "Sheet1";
 var EVENTS_TAB = "Events";
+
+function getSs() {
+  // Standalone web apps have no "active" spreadsheet — open by id.
+  try {
+    var active = SpreadsheetApp.getActiveSpreadsheet();
+    if (active && active.getId() === VISITS_SHEET_ID) return active;
+  } catch (e0) {}
+  return SpreadsheetApp.openById(VISITS_SHEET_ID);
+}
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -26,11 +36,24 @@ function doGet(e) {
   if (action === "summary" || action === "stats" || action === "read") {
     return jsonOut(buildSummary());
   }
+  if (action === "seed") {
+    try {
+      return jsonOut(seedRoster());
+    } catch (seedErr) {
+      return jsonOut({
+        ok: false,
+        error: String(seedErr && seedErr.message ? seedErr.message : seedErr),
+      });
+    }
+  }
 
   var site = normalizeToken(p.site, 32);
-  var eventName = normalizeToken(p.event, 24);
+  // Only treat as an action-hit when ?event= is actually present.
+  // (normalizeToken("","") used to become "unknown" and steal every visit.)
+  var eventRaw = p.event != null ? String(p.event).trim() : "";
+  var eventName = eventRaw ? normalizeToken(eventRaw, 24) : "";
   try {
-    if (eventName) {
+    if (eventName && eventName !== "unknown") {
       bumpEvent(site, eventName);
     } else if (site && site !== "unknown") {
       bumpVisit(site);
@@ -48,7 +71,7 @@ function jsonOut(obj) {
 }
 
 function buildSummary() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getSs();
   var sh = ss.getSheetByName(VISITS_TAB);
   var days = {};
   var sites = {};
@@ -94,7 +117,7 @@ function todayStamp() {
 }
 
 function bumpVisit(site) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getSs();
   var sh = ss.getSheetByName(VISITS_TAB) || ss.insertSheet(VISITS_TAB);
   if (sh.getLastRow() === 0) {
     sh.appendRow(["date", "site", "visits"]);
@@ -117,7 +140,7 @@ function bumpVisit(site) {
 
 function bumpEvent(site, eventName) {
   if (!site || site === "unknown") return;
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getSs();
   var sh = ss.getSheetByName(EVENTS_TAB);
   if (!sh) {
     sh = ss.insertSheet(EVENTS_TAB);
@@ -142,6 +165,84 @@ function bumpEvent(site, eventName) {
     }
   }
   sh.appendRow([day, site, eventName, 1]);
+}
+
+/** Full face roster — slug + human label (every hub page / tile, wired or not). */
+function siteRoster() {
+  return [
+    ["hub", "Hub"],
+    ["guide", "HEX TV Guide"],
+    ["chart", "From The Bottom"],
+    ["garden", "PulseChain Garden"],
+    ["hearts", "Heart's Archive"],
+    ["sellhex", "SellHEX"],
+    ["hex-watch", "HEX Watch"],
+    ["hsi-watch", "HSI Watch"],
+    ["chain-brief", "Chain Brief"],
+    ["tip", "Tip wallet"],
+    ["sandbox", "Pulse Sandbox"],
+    ["pulse-alerts", "Pulse Alerts"],
+    ["hex-channels", "HEX Channels"],
+    ["pulse-hex-daily", "Pulse HEX Daily"],
+    ["delta", "Delta Discounts"],
+    ["free-super-chat", "Free Super Chat"],
+    ["just-the-tip", "Just The Tip"],
+    ["pulsetape", "PulseTape"],
+    ["surveys", "Surveys"],
+    ["socials", "PulseChain Socials"],
+    ["pulsetext", "PulseText"],
+    ["hex-sim", "HEX Stake Sim"],
+    ["pulse-hexmob", "Pulse HEX Mob"],
+    ["pls-eth-viz", "PLS-ETH Viz"],
+    ["questionnaires", "Questionnaires"],
+    ["policy", "Policy"],
+    ["about-crypto", "About crypto"],
+    ["chats", "Chats"],
+    ["lovense-emu", "Lovense emu"],
+    ["perch", "Pulse Perch"],
+    ["pulse-heartbeat", "Pulse Heartbeat"],
+    ["pulse-eth-heartbeat", "Pulse ETH Heartbeat"],
+    ["pulse-bridge-heartbeat", "Pulse Bridge Heartbeat"],
+    ["pulse-portfolio", "Pulse Portfolio"],
+    ["kit-decks", "Kit decks"],
+    ["kit-washer", "Kit washer jig"],
+    ["kit-pulse-parts", "Kit Pulse parts"],
+    ["analytics", "Visits board"],
+  ];
+}
+
+/** Write Sites tab (slug|label) + ensure today's Sheet1 rows exist at 0. */
+function seedRoster() {
+  var ss = getSs();
+  var roster = siteRoster();
+  var sitesSh = ss.getSheetByName("Sites");
+  if (!sitesSh) sitesSh = ss.insertSheet("Sites");
+  sitesSh.clear();
+  sitesSh.getRange(1, 1, 1, 2).setValues([["slug", "label"]]);
+  sitesSh.getRange(2, 1, roster.length + 1, 2).setValues(roster);
+
+  var sh = ss.getSheetByName(VISITS_TAB) || ss.insertSheet(VISITS_TAB);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(["date", "site", "visits"]);
+  }
+  var day = todayStamp();
+  var data = sh.getDataRange().getValues();
+  var have = {};
+  for (var i = 1; i < data.length; i++) {
+    var rowDay = formatCellDay(data[i][0]);
+    var rowSite = String(data[i][1] || "")
+      .trim()
+      .toLowerCase();
+    if (rowDay === day && rowSite) have[rowSite] = true;
+  }
+  var added = 0;
+  for (var r = 0; r < roster.length; r++) {
+    var slug = roster[r][0];
+    if (have[slug]) continue;
+    sh.appendRow([day, slug, 0]);
+    added++;
+  }
+  return { ok: true, sites: roster.length, added: added, day: day };
 }
 
 function formatCellDay(v) {

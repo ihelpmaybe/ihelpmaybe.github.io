@@ -149,7 +149,7 @@
     const link = document.createElement("link");
     link.id = "ihmb-footer-css";
     link.rel = "stylesheet";
-    link.href = HUB + "/footer.css?v=5";
+    link.href = HUB + "/footer.css?v=6";
     document.head.appendChild(link);
   }
 
@@ -223,10 +223,96 @@
     });
   }
 
+  /** Path → visit slug. data-ihmb-site on body/#ihmb-footer wins. */
+  const PATH_SITES = [
+    [/^\/socials\/?/, "socials"],
+    [/^\/pulse-hex-daily\/?/, "pulse-hex-daily"],
+    [/^\/pulsetext\/?/, "pulsetext"],
+    [/^\/surveys\/?/, "surveys"],
+    [/^\/questionnaires\/?/, "questionnaires"],
+    [/^\/tip-wallet\/?/, "tip"],
+    [/^\/tip\/?/, "tip"],
+    [/^\/free-super-chat\/?/, "free-super-chat"],
+    [/^\/hex-channels\/?/, "hex-channels"],
+    [/^\/pulse-delta-discounts\/?/, "delta"],
+    [/^\/hex-watch\/?/, "hex-watch"],
+    [/^\/HSI-watch\/?/i, "hsi-watch"],
+    [/^\/pulse-alerts\/?/, "pulse-alerts"],
+    [/^\/pulse-sandbox\/?/, "sandbox"],
+    [/^\/hearts\/?/, "hearts"],
+    [/^\/chain-brief\/?/, "chain-brief"],
+    [/^\/sellhex\/?/, "sellhex"],
+    [/^\/just-the-tip\/?/, "just-the-tip"],
+    [/^\/pulsetape\/?/, "pulsetape"],
+    [/^\/hex-sim\/?/, "hex-sim"],
+    [/^\/pulse-hexmob\/?/, "pulse-hexmob"],
+    [/^\/pls-eth-viz\/?/, "pls-eth-viz"],
+    [/^\/policy\/?/, "policy"],
+    [/^\/support\/about-crypto\/?/, "about-crypto"],
+    [/^\/chats\/?/, "chats"],
+    [/^\/lovense-emu\/?/, "lovense-emu"],
+    [/^\/analytics\/?/, ""], // don't count the rollup page
+  ];
+
+  function siteSlug() {
+    const el =
+      document.body ||
+      document.documentElement ||
+      document.getElementById("ihmb-footer");
+    const attr =
+      (document.body && document.body.getAttribute("data-ihmb-site")) ||
+      (document.getElementById("ihmb-footer") &&
+        document.getElementById("ihmb-footer").getAttribute("data-ihmb-site")) ||
+      "";
+    if (attr) return String(attr).trim().toLowerCase().slice(0, 32);
+    const path = (location.pathname || "/").replace(/\/index\.html$/i, "/");
+    if (path === "/" || path === "") return "hub";
+    for (let i = 0; i < PATH_SITES.length; i++) {
+      if (PATH_SITES[i][0].test(path)) return PATH_SITES[i][1];
+    }
+    const chunk = path
+      .replace(/^\/+|\/+$/g, "")
+      .split("/")[0]
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, "-")
+      .slice(0, 32);
+    return chunk || "hub";
+  }
+
+  function ensureVisitPixel() {
+    if (window.__ihmbVisitPixel) return;
+    const site = siteSlug();
+    if (!site) return;
+    window.__ihmbVisitPixel = true;
+    function load(src, attrs) {
+      const s = document.createElement("script");
+      s.src = src;
+      s.defer = true;
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          s.setAttribute(k, attrs[k]);
+        });
+      }
+      document.head.appendChild(s);
+      return s;
+    }
+    function loadPixel() {
+      load(HUB + "/js/visit-pixel.js", { "data-site": site });
+    }
+    if (window.IHMB_VISITS) {
+      loadPixel();
+      return;
+    }
+    const cfg = load(HUB + "/js/visits-config.js");
+    cfg.onload = loadPixel;
+    cfg.onerror = loadPixel;
+  }
+
   function boot() {
     const root = mountEl();
     if (!root) return;
     paint(root);
+    ensureVisitPixel();
   }
 
   if (document.readyState === "loading") {
