@@ -228,7 +228,8 @@
       "platform": "reddit",
       "kind": "community",
       "official": true,
-      "group": "Official",
+      "icon": "./assets/pulsechain.png",
+      "group": "Reddit",
       "note": "~31k members"
     },
     {
@@ -238,7 +239,7 @@
       "kind": "community",
       "official": true,
       "icon": "./assets/hex.jpg",
-      "group": "Official",
+      "group": "Reddit",
       "note": "~29k members"
     },
     {

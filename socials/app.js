@@ -1,6 +1,6 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=17", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=18", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
@@ -39,8 +39,8 @@
   function sectionTitle(room) {
     if (room.platform === "x" && room.kind === "group") return "X Group Chats";
     if (room.platform === "x" && room.kind === "profile") return "X Accounts";
-    if (room.official) return "Official";
     if (room.platform === "reddit") return "Reddit";
+    if (room.official) return "Official";
     return "Community";
   }
 
