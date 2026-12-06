@@ -66,6 +66,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/pulse-gaming.jpg",
       "group": "X Groups"
     },
     {

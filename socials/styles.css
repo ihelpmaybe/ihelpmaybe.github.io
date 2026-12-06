@@ -90,6 +90,28 @@ body {
   min-height: 4rem;
 }
 
+.chat.has-logo {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.chat .logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #111;
+  flex: 0 0 auto;
+}
+
+.chat .body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
 .chat:hover,
 .chat:focus-visible {
   border-color: #3a3a3a;
