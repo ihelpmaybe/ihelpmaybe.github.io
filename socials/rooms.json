@@ -10,7 +10,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
-      "icon": "./assets/garden-memes.png",
+      "icon": "./assets/icon-garden.png",
       "group": "X Groups"
     },
     {
@@ -19,7 +19,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
-      "icon": "./assets/freerh.png",
+      "icon": "./assets/icon-freerh.png",
       "group": "X Groups"
     },
     {
@@ -64,7 +64,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
-      "icon": "./assets/shit-storm.png",
+      "icon": "./assets/icon-storm.png",
       "group": "X Groups"
     },
     {
@@ -91,7 +91,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
-      "icon": "./assets/off-topic.png",
+      "icon": "./assets/icon-offtopic.png",
       "group": "X Groups"
     },
     {
@@ -100,7 +100,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
-      "icon": "./assets/squad-up.png",
+      "icon": "./assets/icon-squad.png",
       "group": "X Groups"
     },
     {
@@ -109,7 +109,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
-      "icon": "./assets/pulse-food.png",
+      "icon": "./assets/icon-food.png",
       "group": "X Groups"
     },
     {
@@ -278,7 +278,7 @@
       "platform": "reddit",
       "kind": "community",
       "official": false,
-      "icon": "./assets/pulse-alts-mark.png",
+      "icon": "./assets/pulsechain.png",
       "group": "Reddit",
       "note": "PulseChain alts discussion"
     }

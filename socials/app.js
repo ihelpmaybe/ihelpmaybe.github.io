@@ -1,24 +1,24 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=29", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=30", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
   ];
 
   const FALLBACK_X = [
-    { name: "PulseChain Garden / Memes", url: "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3", platform: "x", kind: "group", official: false, icon: "./assets/garden-memes.png" },
-    { name: "FreeRH", url: "https://x.com/i/chat/group_join/g2125741445747494981/r6ANZlu5sE", platform: "x", kind: "group", official: false, icon: "./assets/freerh.png" },
+    { name: "PulseChain Garden / Memes", url: "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3", platform: "x", kind: "group", official: false, icon: "./assets/icon-garden.png" },
+    { name: "FreeRH", url: "https://x.com/i/chat/group_join/g2125741445747494981/r6ANZlu5sE", platform: "x", kind: "group", official: false, icon: "./assets/icon-freerh.png" },
     { name: "Pulsechain Signal Boost", url: "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q", platform: "x", kind: "group", official: false, icon: "./assets/pulse-signal-boost.jpg" },
     { name: "PumpTires", url: "https://x.com/i/chat/group_join/g2128807271773905403/hG8NJzMRK2", platform: "x", kind: "group", official: false, icon: "./assets/pumptires-mark.png" },
     { name: "PulseChain", url: "https://x.com/i/chat/group_join/g2128807375431950761/NxX5EdDV06", platform: "x", kind: "group", official: false, icon: "./assets/pulsechain.png" },
     { name: "Hexico", url: "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu", platform: "x", kind: "group", official: false, icon: "./assets/hex-mark.png" },
-    { name: "The Shit Storm", url: "https://x.com/i/chat/group_join/g2117310601877926139/VdVb3r354E", platform: "x", kind: "group", official: false, icon: "./assets/shit-storm.png" },
+    { name: "The Shit Storm", url: "https://x.com/i/chat/group_join/g2117310601877926139/VdVb3r354E", platform: "x", kind: "group", official: false, icon: "./assets/icon-storm.png" },
     { name: "Pulse Gaming", url: "https://x.com/i/chat/group_join/g2129401453982982628/F13zMUv3KJ", platform: "x", kind: "group", official: false, icon: "./assets/pulse-gaming.jpg" },
     { name: "Pulse Music", url: "https://x.com/i/chat/group_join/g2129401685277913402/0yPx307QcP", platform: "x", kind: "group", official: false, icon: "./assets/pulse-music.jpg" },
-    { name: "Off Topic", url: "https://x.com/i/chat/group_join/g2129401849497469251/Q7CBiV60U3", platform: "x", kind: "group", official: false, icon: "./assets/off-topic.png" },
-    { name: "Squad Up", url: "https://x.com/i/chat/group_join/g2129402258123288817/9YNFGUjqy1", platform: "x", kind: "group", official: false, icon: "./assets/squad-up.png" },
-    { name: "Pulse Food", url: "https://x.com/i/chat/group_join/g2129403229243126226/WRsXfY28Y5", platform: "x", kind: "group", official: false, icon: "./assets/pulse-food.png" },
+    { name: "Off Topic", url: "https://x.com/i/chat/group_join/g2129401849497469251/Q7CBiV60U3", platform: "x", kind: "group", official: false, icon: "./assets/icon-offtopic.png" },
+    { name: "Squad Up", url: "https://x.com/i/chat/group_join/g2129402258123288817/9YNFGUjqy1", platform: "x", kind: "group", official: false, icon: "./assets/icon-squad.png" },
+    { name: "Pulse Food", url: "https://x.com/i/chat/group_join/g2129403229243126226/WRsXfY28Y5", platform: "x", kind: "group", official: false, icon: "./assets/icon-food.png" },
   ];
 
   function platformLabel(p) {
