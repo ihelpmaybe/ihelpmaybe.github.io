@@ -6,6 +6,8 @@
   justify-content: center;
   gap: 0.35rem 0.55rem;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   margin: 0;
   padding: 0.55rem 0.75rem 0.65rem;
@@ -27,6 +29,10 @@
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-size: 0.7rem;
   color: #e8e8e8;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-all;
 }
 
 .ihmb-footer-copy {

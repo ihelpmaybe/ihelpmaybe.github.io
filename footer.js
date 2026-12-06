@@ -149,7 +149,7 @@
     const link = document.createElement("link");
     link.id = "ihmb-footer-css";
     link.rel = "stylesheet";
-    link.href = HUB + "/footer.css?v=6";
+    link.href = HUB + "/footer.css?v=7";
     document.head.appendChild(link);
   }
 
