@@ -10,6 +10,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/garden-memes.png",
       "group": "X Groups"
     },
     {
@@ -18,6 +19,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/freerh.png",
       "group": "X Groups"
     },
     {
@@ -62,6 +64,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/shit-storm.png",
       "group": "X Groups"
     },
     {
@@ -88,6 +91,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/off-topic.png",
       "group": "X Groups"
     },
     {
@@ -96,6 +100,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/squad-up.png",
       "group": "X Groups"
     },
     {
@@ -104,6 +109,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/pulse-food.png",
       "group": "X Groups"
     },
     {
@@ -112,6 +118,7 @@
       "platform": "x",
       "kind": "profile",
       "official": true,
+      "icon": "./assets/richardheart.png",
       "group": "X Accounts",
       "note": "Richard Heart"
     },
@@ -141,6 +148,7 @@
       "platform": "x",
       "kind": "profile",
       "official": false,
+      "icon": "./assets/stakehex5555.png",
       "group": "X Accounts",
       "note": "Hexlena · HEX / Pulse art"
     },
@@ -160,6 +168,7 @@
       "platform": "x",
       "kind": "profile",
       "official": false,
+      "icon": "./assets/heartsarc.png",
       "group": "X Accounts",
       "note": "Hearts Archive"
     },
@@ -209,6 +218,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
+      "icon": "./assets/hex.jpg",
       "group": "Official",
       "note": ""
     },
@@ -218,6 +228,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
+      "icon": "./assets/hedron.png",
       "group": "Official",
       "note": ""
     },
@@ -227,6 +238,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
+      "icon": "./assets/icosa.png",
       "group": "Official",
       "note": ""
     },
@@ -256,6 +268,7 @@
       "platform": "reddit",
       "kind": "community",
       "official": false,
+      "icon": "./assets/pulsex.png",
       "group": "Reddit",
       "note": "~9.6k members · PulseX DEX"
     },
@@ -265,6 +278,7 @@
       "platform": "reddit",
       "kind": "community",
       "official": false,
+      "icon": "./assets/pulse-alts.png",
       "group": "Reddit",
       "note": "PulseChain alts discussion"
     }
