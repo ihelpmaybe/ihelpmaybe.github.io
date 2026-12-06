@@ -1,17 +1,18 @@
 /** Hub rollup — dedicated visits sheet only (IHMB_VISITS). Never the TV Guide channel sheet. */
 
+/** Pretty names for visit slugs (footer PATH_SITES + hub faces). */
 const LABELS = {
+  hub: "Hub",
   guide: "HEX TV Guide",
   chart: "From The Bottom",
+  garden: "PulseChain Garden",
   "hex-watch": "HEX Watch",
   "hsi-watch": "HSI Watch",
-  hub: "Hub",
   hearts: "Heart’s Archive",
   "chain-brief": "Chain Brief",
   sellhex: "SellHEX",
-  tip: "Tip",
+  tip: "Tip wallet",
   sandbox: "Pulse Sandbox",
-  garden: "PulseChain Garden",
   "pulse-alerts": "Pulse Alerts",
   "hex-channels": "HEX Channels",
   "pulse-hex-daily": "Pulse HEX Daily",
@@ -21,7 +22,14 @@ const LABELS = {
   pulsetape: "PulseTape",
   surveys: "Surveys",
   socials: "PulseChain Socials",
+  pulsetext: "PulseText",
+  "hex-sim": "HEX Sim",
+  "pulse-hexmob": "Pulse HEX Mob",
+  "pls-eth-viz": "PLS–ETH Viz",
 };
+
+/** Always show this roster — zeros until the sheet has hits. */
+const ALL_SITES = Object.keys(LABELS);
 
 function cellText(cell) {
   if (!cell || cell.v == null || cell.v === "") return "";
@@ -70,29 +78,37 @@ function label(site) {
   return LABELS[site] || site;
 }
 
+/** Full face list first; keep any surprise slugs from the sheet at the end. */
+function roster(siteList) {
+  const seen = new Set(ALL_SITES);
+  const extra = (siteList || []).filter((s) => s && s !== "unknown" && !seen.has(s));
+  return ALL_SITES.concat(extra);
+}
+
 function paint({ rows, siteList }) {
   const totalEl = document.getElementById("total");
   const totalsEl = document.getElementById("totals");
   const daysEl = document.getElementById("days");
+  const sites = roster(siteList);
+  const dayRows = Array.isArray(rows) ? rows : [];
 
-  if (!rows.length) {
-    totalEl.textContent = "No visits yet.";
-    totalsEl.hidden = true;
-    daysEl.replaceChildren();
-    return;
+  const sums = Object.fromEntries(sites.map((s) => [s, 0]));
+  for (const row of dayRows) {
+    for (const s of sites) sums[s] += Number(row.by?.[s]) || 0;
   }
-
-  const sums = Object.fromEntries(siteList.map((s) => [s, 0]));
-  for (const row of rows) {
-    for (const s of siteList) sums[s] += row.by[s] || 0;
+  const grand = sites.reduce((n, s) => n + sums[s], 0);
+  if (!dayRows.length || grand === 0) {
+    totalEl.textContent = "No visits yet — all faces listed below.";
+  } else {
+    totalEl.textContent =
+      grand === 1
+        ? "1 visit across all faces."
+        : grand + " visits across all faces.";
   }
-  const grand = siteList.reduce((n, s) => n + sums[s], 0);
-  totalEl.textContent =
-    grand === 1 ? "1 visit across all faces." : grand + " visits across all faces.";
 
   totalsEl.hidden = false;
   totalsEl.replaceChildren(
-    ...siteList.map((s) => {
+    ...sites.map((s) => {
       const card = document.createElement("div");
       card.className = "tot";
       const b = document.createElement("b");
@@ -104,15 +120,21 @@ function paint({ rows, siteList }) {
     }),
   );
 
+  if (!dayRows.length) {
+    daysEl.replaceChildren();
+    return;
+  }
+
   daysEl.replaceChildren(
-    ...rows.map((row) => {
+    ...dayRows.map((row) => {
       const card = document.createElement("article");
       card.className = "day";
       const when = document.createElement("b");
       when.textContent = row.date;
       const split = document.createElement("span");
-      split.textContent = siteList
-        .map((s) => label(s) + " " + (row.by[s] || 0))
+      const active = sites.filter((s) => (row.by?.[s] || 0) > 0);
+      split.textContent = (active.length ? active : sites)
+        .map((s) => label(s) + " " + (row.by?.[s] || 0))
         .join(" · ");
       card.append(when, split);
       return card;
