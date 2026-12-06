@@ -227,6 +227,7 @@
   const PATH_SITES = [
     [/^\/socials\/?/, "socials"],
     [/^\/pulse-hex-daily\/?/, "pulse-hex-daily"],
+    [/^\/pulse-heartbeat\/?/, "pulse-heartbeat"],
     [/^\/pulsetext\/?/, "pulsetext"],
     [/^\/surveys\/?/, "surveys"],
     [/^\/questionnaires\/?/, "questionnaires"],
