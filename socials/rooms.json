@@ -55,7 +55,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex.jpg",
+      "icon": "./assets/hex-mark.png",
       "group": "X Groups"
     },
     {
@@ -138,7 +138,7 @@
       "platform": "x",
       "kind": "profile",
       "official": true,
-      "icon": "./assets/hex.jpg",
+      "icon": "./assets/hex-mark.png",
       "group": "X Accounts",
       "note": "HEX"
     },
@@ -208,7 +208,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex.jpg",
+      "icon": "./assets/hex-mark.png",
       "group": "Official",
       "note": ""
     },
@@ -218,7 +218,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex.jpg",
+      "icon": "./assets/hex-mark.png",
       "group": "Official",
       "note": ""
     },
@@ -258,7 +258,7 @@
       "platform": "reddit",
       "kind": "community",
       "official": true,
-      "icon": "./assets/hex.jpg",
+      "icon": "./assets/hex-mark.png",
       "group": "Reddit",
       "note": "~29k members"
     },
