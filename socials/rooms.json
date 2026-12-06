@@ -122,6 +122,15 @@
       "group": "X Groups"
     },
     {
+      "name": "Pulse Charts",
+      "url": "https://x.com/i/chat/group_join/g2129417600329523460/mhXVd72tj5",
+      "platform": "x",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/icon-charts.png",
+      "group": "X Groups"
+    },
+    {
       "name": "@RichardHeartWin",
       "url": "https://x.com/RichardHeartWin",
       "platform": "x",
