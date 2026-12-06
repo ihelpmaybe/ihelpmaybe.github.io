@@ -42,17 +42,20 @@
 <body data-ihmb-site="pulse-hex-daily">
   <div class="wrap">
     <h1 id="pageTitle">Pulse HEX Daily · Pulse</h1>
-    <p class="sub">Click a card for a chart. Glow = outsized move (green / red / amber penalties). Esc closes chart. Holders/liq may be last rich day.</p>
+    <p class="sub">Click a card for a chart. Glow = outsized move (green / red / amber). Esc closes chart.</p>
     <div class="actions">
       <a class="btn" href="https://ihelpmaybe.github.io/">ihelpmaybe hub</a>
       <button type="button" id="btnLive" aria-label="Reload live feed">Reload feed</button>
-      <button type="button" id="btnLocal" title="Needs local data/*.json beside this page">Load local snapshot</button>
       <label style="color:var(--muted)">Chain
         <select id="chain" aria-label="Chain">
           <option value="pulse">Pulse</option>
           <option value="eth">Ethereum</option>
         </select>
       </label>
+      <details class="dev-local" style="margin:0">
+        <summary style="cursor:pointer;color:var(--muted);font-size:0.85rem">Advanced</summary>
+        <button type="button" id="btnLocal" title="Needs local data/*.json beside this page" style="margin-top:0.4rem">Load local snapshot</button>
+      </details>
     </div>
     <div class="strip" id="strip" role="status" aria-live="polite">Loading…</div>
 
