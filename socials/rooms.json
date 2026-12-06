@@ -43,6 +43,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/pulsechain.png",
       "group": "X Groups"
     },
     {
