@@ -1,6 +1,6 @@
 /**
  * Paste into Apps Script bound to the dedicated VISITS spreadsheet
- * (1I6rVpSgT9oKUyhotHKYEV4qkUnUrElaoY3MQuB-E7yg) — not the TV Guide sheet.
+ * (1zCwCQ2R41s0C43ueAeOK0Hw2AZteanMYWlmZTMW8lIQ) — not the TV Guide sheet.
  *
  * Deploy → New deployment → Web app
  *   Execute as: Me
