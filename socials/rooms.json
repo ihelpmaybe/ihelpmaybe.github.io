@@ -51,6 +51,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/hex.jpg",
       "group": "X Groups"
     },
     {

@@ -1,6 +1,6 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=14", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=15", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
@@ -12,7 +12,7 @@
     { name: "Pulsechain Signal Boost", url: "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q", platform: "x", kind: "group", official: false, icon: "./assets/pulse-signal-boost.jpg" },
     { name: "PumpTires", url: "https://x.com/i/chat/group_join/g2128807271773905403/hG8NJzMRK2", platform: "x", kind: "group", official: false },
     { name: "PulseChain", url: "https://x.com/i/chat/group_join/g2128807375431950761/NxX5EdDV06", platform: "x", kind: "group", official: false },
-    { name: "Hexico", url: "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu", platform: "x", kind: "group", official: false },
+    { name: "Hexico", url: "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu", platform: "x", kind: "group", official: false, icon: "./assets/hex.jpg" },
     { name: "The Shit Storm", url: "https://x.com/i/chat/group_join/g2117310601877926139/VdVb3r354E", platform: "x", kind: "group", official: false },
     { name: "Pulse Gaming", url: "https://x.com/i/chat/group_join/g2129401453982982628/F13zMUv3KJ", platform: "x", kind: "group", official: false, icon: "./assets/pulse-gaming.jpg" },
     { name: "Pulse Music", url: "https://x.com/i/chat/group_join/g2129401685277913402/0yPx307QcP", platform: "x", kind: "group", official: false, icon: "./assets/pulse-music.jpg" },
