@@ -37,7 +37,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
-      "icon": "./assets/pumptires-symbol.png?v=26",
+      "icon": "./assets/pumptires-mark.png",
       "group": "X Groups"
     },
     {
@@ -158,7 +158,7 @@
       "platform": "x",
       "kind": "profile",
       "official": false,
-      "icon": "./assets/pumptires-symbol.png?v=26",
+      "icon": "./assets/pumptires-mark.png",
       "group": "X Accounts",
       "note": "PUMP.tires"
     },
