@@ -5,7 +5,7 @@
  */
 window.IHMB_VISIT_SITES = [
   { slug: "hub", label: "Hub", path: "/" },
-  { slug: "guide", label: "HEX TV Guide", path: "" },
+  { slug: "guide", label: "HEX TV Guide", path: "/hex-tv-guide/" },
   { slug: "chart", label: "From The Bottom", path: "" },
   { slug: "garden", label: "PulseChain Garden", path: "" },
   { slug: "hearts", label: "Heart’s Archive", path: "/hearts/" },
