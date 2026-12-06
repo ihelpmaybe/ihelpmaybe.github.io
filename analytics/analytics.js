@@ -120,21 +120,22 @@ function paint({ rows, siteList }) {
   );
 }
 
-async function loadCounts() {
-  const cfg = window.IHMB_VISITS || {};
-  const sheetId = String(cfg.sheetId || "").trim();
-  const tab = String(cfg.tab || "Sheet1").trim() || "Sheet1";
-  const countUrl = String(cfg.countUrl || "").trim();
-  const unconfigured = document.getElementById("unconfigured");
-  const totalEl = document.getElementById("total");
+async function loadFromCountUrl(countUrl) {
+  const url =
+    countUrl.replace(/\?.*$/, "") +
+    "?action=summary&ts=" +
+    Date.now();
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error("summary");
+  const data = await res.json();
+  if (!data || !Array.isArray(data.rows)) throw new Error("summary-shape");
+  return {
+    rows: data.rows,
+    siteList: Array.isArray(data.siteList) ? data.siteList : [],
+  };
+}
 
-  if (!sheetId) {
-    if (unconfigured) unconfigured.hidden = false;
-    totalEl.textContent = "Waiting on a dedicated visits sheet.";
-    return;
-  }
-  if (unconfigured) unconfigured.hidden = true;
-
+async function loadFromSheet(sheetId, tab) {
   const url =
     "https://docs.google.com/spreadsheets/d/" +
     sheetId +
@@ -143,30 +144,53 @@ async function loadCounts() {
     "&ts=" +
     Date.now();
   const res = await fetch(url, { cache: "no-store" });
-  if (!res.ok) {
-    const hint = !countUrl
-      ? " Sheet is private (or blocked), and counting is off until countUrl is set."
-      : " Sheet is private — Share → Anyone with the link → Viewer.";
-    totalEl.textContent = "Couldn't read the counts." + hint;
-    return;
-  }
+  if (!res.ok) throw new Error("sheet " + res.status);
   const text = await res.text();
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");
-  if (start < 0 || end < 0) {
-    totalEl.textContent =
-      "Couldn't read the counts. Sheet did not return data — Share → Anyone with the link → Viewer.";
+  if (start < 0 || end < 0) throw new Error("sheet-parse");
+  const json = JSON.parse(text.slice(start, end + 1));
+  return visitRows(json.table);
+}
+
+async function loadCounts() {
+  const cfg = window.IHMB_VISITS || {};
+  const sheetId = String(cfg.sheetId || "").trim();
+  const tab = String(cfg.tab || "Sheet1").trim() || "Sheet1";
+  const countUrl = String(cfg.countUrl || "").trim();
+  const unconfigured = document.getElementById("unconfigured");
+  const totalEl = document.getElementById("total");
+
+  if (!sheetId && !countUrl) {
+    if (unconfigured) unconfigured.hidden = false;
+    totalEl.textContent = "Waiting on a dedicated visits sheet.";
     return;
   }
-  const json = JSON.parse(text.slice(start, end + 1));
-  paint(visitRows(json.table));
+  if (unconfigured) unconfigured.hidden = true;
+
+  let painted = false;
+  if (countUrl) {
+    try {
+      paint(await loadFromCountUrl(countUrl));
+      painted = true;
+    } catch (_) {
+      /* fall through to sheet */
+    }
+  }
+  if (!painted) {
+    if (!sheetId) throw new Error("no-sheet");
+    paint(await loadFromSheet(sheetId, tab));
+  }
   if (!countUrl) {
-    totalEl.textContent +=
-      " Counting is still off until the Apps Script countUrl is set.";
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent =
+      "Sheet is readable. Counting is still off until Apps Script countUrl is set — visits will stay at zero until then.";
+    totalEl.after(note);
   }
 }
 
 loadCounts().catch(() => {
   document.getElementById("total").textContent =
-    "Couldn't read the counts. Sheet is private — Share → Anyone with the link → Viewer.";
+    "Couldn't read the counts. Check visits-config.js sheetId / countUrl.";
 });

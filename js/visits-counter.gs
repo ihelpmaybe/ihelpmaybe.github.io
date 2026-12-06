@@ -11,13 +11,24 @@
  *   Sheet1: date | site | visits
  * Action hit:   GET ?site=hex-watch&event=lookup&ts=…
  *   Events:  date | site | event | count
+ * Dashboard:    GET ?action=summary
+ *   JSON { rows: [{ date, by: { site: n } }], siteList: [...] }
  */
 var VISITS_TAB = "Sheet1";
 var EVENTS_TAB = "Events";
 
 function doGet(e) {
-  var site = normalizeToken(e && e.parameter && e.parameter.site, 32);
-  var eventName = normalizeToken(e && e.parameter && e.parameter.event, 24);
+  var p = (e && e.parameter) || {};
+  var action = String(p.action || "")
+    .trim()
+    .toLowerCase();
+
+  if (action === "summary" || action === "stats" || action === "read") {
+    return jsonOut(buildSummary());
+  }
+
+  var site = normalizeToken(p.site, 32);
+  var eventName = normalizeToken(p.event, 24);
   try {
     if (eventName) {
       bumpEvent(site, eventName);
@@ -28,6 +39,44 @@ function doGet(e) {
     // Still return ok so the image beacon does not error in the browser.
   }
   return ContentService.createTextOutput("ok").setMimeType(ContentService.MimeType.TEXT);
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
+    ContentService.MimeType.JSON
+  );
+}
+
+function buildSummary() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(VISITS_TAB);
+  var days = {};
+  var sites = {};
+  if (!sh || sh.getLastRow() < 2) {
+    return { rows: [], siteList: [] };
+  }
+  var data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    var day = formatCellDay(data[i][0]);
+    var site = String(data[i][1] || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, "-")
+      .slice(0, 32);
+    var n = Number(data[i][2]);
+    if (!day || !site || !isFinite(n)) continue;
+    if (!days[day]) days[day] = { date: day, by: {} };
+    days[day].by[site] = (days[day].by[site] || 0) + n;
+    sites[site] = true;
+  }
+  var siteList = Object.keys(sites).sort();
+  var rows = Object.keys(days)
+    .sort()
+    .reverse()
+    .map(function (d) {
+      return days[d];
+    });
+  return { rows: rows, siteList: siteList };
 }
 
 function normalizeToken(raw, max) {
