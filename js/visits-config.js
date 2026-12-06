@@ -7,7 +7,7 @@
  * Events = action hits (date · site · event · count) via IHMB.hit(site, event)
  * Event allowlist: project-progress/ANALYTICS.md
  *
- * Keep the sheet Restricted (private). Dashboard + pixel both go through countUrl
+ * Dashboard + pixel both go through countUrl
  * (Apps Script web app: Execute as Me, Who has access Anyone).
  */
 window.IHMB_VISITS = {
@@ -15,5 +15,6 @@ window.IHMB_VISITS = {
   /** Tab name for daily session counts. */
   tab: "Sheet1",
   /** Apps Script /exec URL bound to sheetId above. Empty = pixel is a no-op. */
-  countUrl: "",
+  countUrl:
+    "https://script.google.com/macros/s/AKfycbz9u_CWngJGMMiN-iZrjlhbu0h3QWaF_MgNSbo0QyME9EmrEFqwNgfG3nHPr7Spmm8x/exec",
 };
