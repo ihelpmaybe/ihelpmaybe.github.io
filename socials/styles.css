@@ -130,6 +130,9 @@ body {
 .pill.telegram { color: #7dd3fc; }
 .pill.reddit { color: #fdba74; }
 .pill.x { color: var(--accent); border-color: #1a3a34; }
+.pill.topic.music { color: #f0abfc; border-color: #3b2040; }
+.pill.topic.gaming { color: #86efac; border-color: #1a3a28; }
+.pill.topic.food { color: #fdba74; border-color: #3a2810; }
 
 .foot {
   padding: 0.75rem 1.5rem;
