@@ -124,6 +124,7 @@ async function loadCounts() {
   const cfg = window.IHMB_VISITS || {};
   const sheetId = String(cfg.sheetId || "").trim();
   const tab = String(cfg.tab || "Sheet1").trim() || "Sheet1";
+  const countUrl = String(cfg.countUrl || "").trim();
   const unconfigured = document.getElementById("unconfigured");
   const totalEl = document.getElementById("total");
 
@@ -142,14 +143,30 @@ async function loadCounts() {
     "&ts=" +
     Date.now();
   const res = await fetch(url, { cache: "no-store" });
-  if (!res.ok) throw new Error("sheet");
+  if (!res.ok) {
+    const hint = !countUrl
+      ? " Sheet is private (or blocked), and counting is off until countUrl is set."
+      : " Sheet is private — Share → Anyone with the link → Viewer.";
+    totalEl.textContent = "Couldn't read the counts." + hint;
+    return;
+  }
   const text = await res.text();
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");
+  if (start < 0 || end < 0) {
+    totalEl.textContent =
+      "Couldn't read the counts. Sheet did not return data — Share → Anyone with the link → Viewer.";
+    return;
+  }
   const json = JSON.parse(text.slice(start, end + 1));
   paint(visitRows(json.table));
+  if (!countUrl) {
+    totalEl.textContent +=
+      " Counting is still off until the Apps Script countUrl is set.";
+  }
 }
 
 loadCounts().catch(() => {
-  document.getElementById("total").textContent = "Couldn't read the counts.";
+  document.getElementById("total").textContent =
+    "Couldn't read the counts. Sheet is private — Share → Anyone with the link → Viewer.";
 });
