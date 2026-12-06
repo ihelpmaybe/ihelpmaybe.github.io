@@ -1,6 +1,6 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=28", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=29", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
@@ -78,7 +78,7 @@
               ? `<span class="pill">Group</span>`
               : "";
         const icon = c.icon
-          ? `<img class="logo" src="${escapeHtml(c.icon)}" alt="" width="56" height="56" loading="lazy" decoding="async" />`
+          ? `<img class="logo" src="${escapeHtml(c.icon)}" alt="" width="48" height="48" loading="lazy" decoding="async" />`
           : "";
         parts.push(
           `<a class="chat${c.icon ? " has-logo" : ""}" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">` +

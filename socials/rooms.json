@@ -278,7 +278,7 @@
       "platform": "reddit",
       "kind": "community",
       "official": false,
-      "icon": "./assets/pulse-alts.png",
+      "icon": "./assets/pulse-alts-mark.png",
       "group": "Reddit",
       "note": "PulseChain alts discussion"
     }
