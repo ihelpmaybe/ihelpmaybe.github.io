@@ -1,24 +1,24 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=10", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=11", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
   ];
 
   const FALLBACK_X = [
-    { name: "PulseChain Garden / Memes", url: "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3", platform: "x", kind: "group", official: false, topic: "memes" },
+    { name: "PulseChain Garden / Memes", url: "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3", platform: "x", kind: "group", official: false },
     { name: "FreeRH", url: "https://x.com/i/chat/group_join/g2125741445747494981/r6ANZlu5sE", platform: "x", kind: "group", official: false },
     { name: "Pulsechain Signal Boost", url: "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q", platform: "x", kind: "group", official: false },
     { name: "PumpTires", url: "https://x.com/i/chat/group_join/g2128807271773905403/hG8NJzMRK2", platform: "x", kind: "group", official: false },
     { name: "PulseChain", url: "https://x.com/i/chat/group_join/g2128807375431950761/NxX5EdDV06", platform: "x", kind: "group", official: false },
     { name: "Hexico", url: "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu", platform: "x", kind: "group", official: false },
     { name: "The Shit Storm", url: "https://x.com/i/chat/group_join/g2117310601877926139/VdVb3r354E", platform: "x", kind: "group", official: false },
-    { name: "Pulse Gaming", url: "https://x.com/i/chat/group_join/g2129401453982982628/F13zMUv3KJ", platform: "x", kind: "group", official: false, topic: "gaming" },
-    { name: "Pulse Music", url: "https://x.com/i/chat/group_join/g2129401685277913402/0yPx307QcP", platform: "x", kind: "group", official: false, topic: "music" },
-    { name: "Pulse Gamers", url: "https://x.com/i/chat/group_join/g2129401849497469251/Q7CBiV60U3", platform: "x", kind: "group", official: false, topic: "offtopic" },
-    { name: "Squad Up", url: "https://x.com/i/chat/group_join/g2129402258123288817/9YNFGUjqy1", platform: "x", kind: "group", official: false, topic: "gaming" },
-    { name: "Pulse Food", url: "https://x.com/i/chat/group_join/g2129403229243126226/WRsXfY28Y5", platform: "x", kind: "group", official: false, topic: "food" },
+    { name: "Pulse Gaming", url: "https://x.com/i/chat/group_join/g2129401453982982628/F13zMUv3KJ", platform: "x", kind: "group", official: false },
+    { name: "Pulse Music", url: "https://x.com/i/chat/group_join/g2129401685277913402/0yPx307QcP", platform: "x", kind: "group", official: false },
+    { name: "Pulse Gamers", url: "https://x.com/i/chat/group_join/g2129401849497469251/Q7CBiV60U3", platform: "x", kind: "group", official: false },
+    { name: "Squad Up", url: "https://x.com/i/chat/group_join/g2129402258123288817/9YNFGUjqy1", platform: "x", kind: "group", official: false },
+    { name: "Pulse Food", url: "https://x.com/i/chat/group_join/g2129403229243126226/WRsXfY28Y5", platform: "x", kind: "group", official: false },
   ];
 
   function platformLabel(p) {
@@ -26,15 +26,6 @@
     if (p === "reddit") return "Reddit";
     if (p === "x") return "X";
     return p || "link";
-  }
-
-  function topicLabel(t) {
-    if (t === "music") return "Music";
-    if (t === "gaming") return "Gaming";
-    if (t === "food") return "Food";
-    if (t === "memes") return "Memes";
-    if (t === "offtopic") return "Off Topic";
-    return "";
   }
 
   function escapeHtml(s) {
@@ -80,8 +71,6 @@
       parts.push(`<section class="section"><h2>${escapeHtml(title)}</h2><div class="grid">`);
       for (const c of items) {
         const off = c.official ? `<span class="pill official">Official</span>` : "";
-        const topic = topicLabel(c.topic);
-        const topicPill = topic ? `<span class="pill topic ${escapeHtml(c.topic)}">${escapeHtml(topic)}</span>` : "";
         const kind =
           c.platform === "x" && c.kind === "profile"
             ? `<span class="pill">Account</span>`
@@ -93,7 +82,7 @@
             `<span class="name">${escapeHtml(c.name)}</span>` +
             `<span class="row"><span class="pill ${escapeHtml(c.platform)}">${platformLabel(
               c.platform
-            )}</span>${kind}${topicPill}${off}</span>` +
+            )}</span>${kind}${off}</span>` +
             `</a>`
         );
       }
