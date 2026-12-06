@@ -108,16 +108,50 @@
       letter-spacing: -0.02em;
     }
     .lede {
-      margin: 0 0 1.35rem;
+      margin: 0 0 1.1rem;
       color: #b8b4ac;
       line-height: 1.45;
       font-size: 1.02rem;
+    }
+    .steps {
+      margin: 0 0 1.15rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      counter-reset: tipstep;
+    }
+    .steps li {
+      counter-increment: tipstep;
+      display: grid;
+      grid-template-columns: 1.5rem 1fr;
+      gap: 0.55rem;
+      align-items: start;
+      color: #cfcbc3;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+    .steps li::before {
+      content: counter(tipstep);
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 999px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #c9a6ff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      margin-top: 0.1rem;
     }
     .acts {
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.85rem;
     }
     .btn {
       display: inline-block;
@@ -129,6 +163,8 @@
       border: 1px solid #333;
       color: #e8e4dc;
       background: #121212;
+      cursor: pointer;
+      font-family: inherit;
     }
     .btn-primary {
       background: #9505fa;
@@ -136,9 +172,59 @@
       color: #fff;
     }
     .btn:hover { filter: brightness(1.08); }
-    .btn:focus-visible, a:focus-visible {
+    .btn:focus-visible, a:focus-visible, button:focus-visible {
       outline: 2px solid #9505fa;
       outline-offset: 2px;
+    }
+    .verify {
+      margin: 0 0 1.15rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid #2a2a2a;
+      background: #0a0a0a;
+    }
+    .verify h2 {
+      margin: 0 0 0.45rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9a9a9a;
+      font-weight: 650;
+    }
+    .verify p {
+      margin: 0 0 0.55rem;
+      font-size: 0.88rem;
+      color: #b8b4ac;
+      line-height: 1.4;
+    }
+    .hash-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: flex-start;
+    }
+    .hash-row code {
+      flex: 1 1 14rem;
+      font-size: 0.72rem;
+      color: #d2c4ef;
+      word-break: break-all;
+      line-height: 1.35;
+    }
+    .copy-status {
+      margin: 0.45rem 0 0;
+      min-height: 1.1em;
+      font-size: 0.8rem;
+      color: #8a8a8a;
+    }
+    .warn {
+      margin: 0 0 1.25rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid #3a2a12;
+      background: #120e08;
+      color: #d8c9a8;
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
     .grid {
       display: grid;
@@ -167,26 +253,11 @@
       font-size: 0.9rem;
       line-height: 1.4;
     }
-    .warn {
-      margin: 0 0 1.25rem;
-      padding: 0.85rem 0.95rem;
-      border-radius: 10px;
-      border: 1px solid #3a2a12;
-      background: #120e08;
-      color: #d8c9a8;
-      font-size: 0.9rem;
-      line-height: 1.45;
-    }
     .note {
       margin: 0 0 0.65rem;
       font-size: 0.85rem;
       color: #7a7a7a;
       line-height: 1.45;
-    }
-    .note code {
-      font-size: 0.8em;
-      color: #a8a8a8;
-      word-break: break-all;
     }
     .note a { color: #c9a6ff; }
   </style>
@@ -199,9 +270,17 @@
       <h1>Tip wallet</h1>
     </div>
     <p class="lede">
-      PulseChain-first Android soft wallet for tips and short holds.
-      Scan or paste EIP-681 pay links, send and receive on chain&nbsp;369, swap on PulseX with a <strong>0%</strong> Tip fee.
+      Android soft wallet for PulseChain tips and short holds — unofficial, not on Play Store.
+      Pay links, send and receive on chain&nbsp;369, PulseX swap with a <strong>0%</strong> Tip fee.
+      Not financial advice.
     </p>
+
+    <ol class="steps" aria-label="Install path">
+      <li>Download the APK from this page (GitHub Releases only).</li>
+      <li>Match the SHA-256 below to your file before you install.</li>
+      <li>Sideload — or <strong>update over</strong> Tip if it’s already on the phone.</li>
+    </ol>
+
     <div class="acts">
       <a
         class="btn btn-primary"
@@ -210,15 +289,29 @@
       <a class="btn" href="https://github.com/ihelpmaybe/Tip-wallet/releases/latest">All releases</a>
       <a class="btn" href="https://github.com/ihelpmaybe/Tip-wallet">GitHub</a>
     </div>
+
+    <section class="verify" aria-labelledby="verify-h">
+      <h2 id="verify-h">Verify before install</h2>
+      <p>
+        File <code>Tip-Wallet.apk</code> (0.1.0). Prefer Obtainium or Graphene for updates — still check the hash on each release.
+      </p>
+      <div class="hash-row">
+        <code id="apk-sha">932bf3e838f15a76f0bf77b5399eed05a647cfd9e24d7011b528bc27f00a1760</code>
+        <button type="button" class="btn" id="copy-sha">Copy SHA-256</button>
+      </div>
+      <p class="copy-status" id="copy-status" aria-live="polite"></p>
+    </section>
+
     <p class="warn">
       If Tip is already installed, <strong>update over it</strong> — do not uninstall first, or you can lose the wallet on that phone.
-      Sideload only (not on Google Play). English UI for now.
+      Sideload only. English UI for now.
     </p>
+
     <div class="grid">
       <section class="card" aria-labelledby="inc-h">
         <h2 id="inc-h">Included</h2>
         <ul>
-          <li>EIP-681 QR / paste</li>
+          <li>Payment QR / paste (EIP-681)</li>
           <li>Send &amp; receive</li>
           <li>PulseX swap (0% Tip fee)</li>
           <li>Seed / key backup on device</li>
@@ -242,23 +335,42 @@
         </ul>
       </section>
     </div>
+
     <p class="note">
       Self-custody: seed stays on the phone. Check address, token, amount, and PulseChain before you confirm — sends cannot be undone.
       PulseChain receive addresses often look like Ethereum ones; confirm you are on PulseChain before moving funds.
-      MIT · not financial advice.
-    </p>
-    <p class="note">
-      APK <code>Tip-Wallet.apk</code> (0.1.0) · SHA-256
-      <code>932bf3e838f15a76f0bf77b5399eed05a647cfd9e24d7011b528bc27f00a1760</code>
+      MIT.
     </p>
     <p class="note">
       This page is the public face. App source is not in the public GitHub tree yet —
-      see <a href="https://github.com/ihelpmaybe/Tip-wallet/blob/main/TIP0-source.md">TIP0</a>.
+      see <a href="https://github.com/ihelpmaybe/Tip-wallet/blob/main/TIP0-source.md">why source isn’t public yet</a>.
       Lineage: Pulse-first fork of Rabby Mobile (lineage, not identity).
     </p>
   </main>
   <div id="ihmb-footer" data-ihmb-site="tip"></div>
   <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=7" />
   <script src="https://ihelpmaybe.github.io/footer.js?v=7" defer></script>
+  <script>
+    (function () {
+      var btn = document.getElementById("copy-sha");
+      var hash = document.getElementById("apk-sha");
+      var status = document.getElementById("copy-status");
+      if (!btn || !hash || !status) return;
+      btn.addEventListener("click", function () {
+        var text = hash.textContent.trim();
+        function ok() {
+          status.textContent = "Copied — paste into your checksum tool.";
+        }
+        function fail() {
+          status.textContent = "Copy failed — select the hash and copy manually.";
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok, fail);
+        } else {
+          fail();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
