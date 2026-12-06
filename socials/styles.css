@@ -134,6 +134,7 @@ body {
 .pill.topic.gaming { color: #86efac; border-color: #1a3a28; }
 .pill.topic.food { color: #fdba74; border-color: #3a2810; }
 .pill.topic.memes { color: #fde047; border-color: #3a3510; }
+.pill.topic.offtopic { color: #a5b4fc; border-color: #252a45; }
 
 .foot {
   padding: 0.75rem 1.5rem;

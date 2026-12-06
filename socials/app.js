@@ -1,6 +1,6 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=7", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=8", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
@@ -16,7 +16,7 @@
     { name: "The Shit Storm", url: "https://x.com/i/chat/group_join/g2117310601877926139/VdVb3r354E", platform: "x", kind: "group", official: false },
     { name: "Pulse Beats", url: "https://x.com/i/chat/group_join/g2129401453982982628/F13zMUv3KJ", platform: "x", kind: "group", official: false, topic: "gaming" },
     { name: "Producer Desk", url: "https://x.com/i/chat/group_join/g2129401685277913402/0yPx307QcP", platform: "x", kind: "group", official: false, topic: "music" },
-    { name: "Pulse Gamers", url: "https://x.com/i/chat/group_join/g2129401849497469251/Q7CBiV60U3", platform: "x", kind: "group", official: false, topic: "gaming" },
+    { name: "Pulse Gamers", url: "https://x.com/i/chat/group_join/g2129401849497469251/Q7CBiV60U3", platform: "x", kind: "group", official: false, topic: "offtopic" },
     { name: "Squad Up", url: "https://x.com/i/chat/group_join/g2129402258123288817/9YNFGUjqy1", platform: "x", kind: "group", official: false, topic: "gaming" },
     { name: "Pulse Food", url: "https://x.com/i/chat/group_join/g2129403229243126226/WRsXfY28Y5", platform: "x", kind: "group", official: false, topic: "food" },
   ];
@@ -33,6 +33,7 @@
     if (t === "gaming") return "Gaming";
     if (t === "food") return "Food";
     if (t === "memes") return "Memes";
+    if (t === "offtopic") return "Off Topic";
     return "";
   }
 
