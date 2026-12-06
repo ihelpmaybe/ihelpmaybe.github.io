@@ -2,14 +2,15 @@
  * Full ihelpmaybe face roster for visits / analytics.
  * Includes pages that are Live, Peek, kit, or not visit-wired yet.
  * slug = what the pixel writes · label = what the board shows.
+ * One public name per product — legacy redirect stubs are not listed.
  */
 window.IHMB_VISIT_SITES = [
   { slug: "hub", label: "Hub", path: "/" },
   { slug: "guide", label: "HEX TV Guide", path: "/hex-tv-guide/" },
-  { slug: "chart", label: "From The Bottom", path: "" },
-  { slug: "garden", label: "PulseChain Garden", path: "" },
-  { slug: "hearts", label: "Heart’s Archive", path: "/hearts/" },
-  { slug: "sellhex", label: "SellHEX", path: "/sellhex/" },
+  { slug: "chart", label: "From The Bottom", path: "/thebestchart-archive/" },
+  { slug: "garden", label: "PulseChain Garden", path: "/pulsechain-garden/" },
+  { slug: "hearts", label: "Heart’s Archive", path: "/hearts-archive/" },
+  { slug: "sellhex", label: "SellHEX", path: "/SellHEX/" },
   { slug: "hex-watch", label: "HEX Watch", path: "/hex-watch/" },
   { slug: "hsi-watch", label: "HSI Watch", path: "/HSI-watch/" },
   { slug: "chain-brief", label: "Chain Brief", path: "/chain-brief/" },
@@ -24,21 +25,15 @@ window.IHMB_VISIT_SITES = [
   { slug: "pulsetape", label: "PulseTape", path: "" },
   { slug: "surveys", label: "Surveys", path: "/surveys/" },
   { slug: "socials", label: "PulseChain Socials", path: "/socials/" },
-  { slug: "pulsetext", label: "PulseText", path: "/pulsetext/" },
   { slug: "hex-sim", label: "HEX Stake Sim", path: "" },
-  { slug: "pulse-hexmob", label: "Pulse HEX Mob", path: "/pulse-hexmob/" },
-  { slug: "pls-eth-viz", label: "PLS–ETH Viz", path: "/pls-eth-viz/" },
   { slug: "questionnaires", label: "Questionnaires", path: "/questionnaires/" },
   { slug: "policy", label: "Policy", path: "/policy/" },
   { slug: "about-crypto", label: "About crypto", path: "/support/about-crypto/" },
-  { slug: "lovense-emu", label: "Lovense emu", path: "/lovense-emu/" },
   { slug: "hex-com", label: "HEX.COM clone", path: "" },
   { slug: "pulsechain-com", label: "PulseChain.com clone", path: "" },
   { slug: "cursor-usage", label: "Cursor weekly usage", path: "" },
   { slug: "perch", label: "Pulse Perch", path: "/pulse-perch/" },
-  { slug: "pulse-heartbeat", label: "Pulse Heartbeats", path: "/pulse-heartbeat/" },
-  { slug: "pulse-eth-heartbeat", label: "Pulse ETH Heartbeat", path: "/pulse-heartbeat/#eth" },
-  { slug: "pulse-bridge-heartbeat", label: "Pulse Bridge Heartbeat", path: "/pulse-heartbeat/#bridge" },
+  { slug: "pulse-heartbeat", label: "Pulse Heartbeat", path: "/pulse-heartbeat/" },
   { slug: "pulse-portfolio", label: "Pulse Portfolio", path: "" },
   { slug: "kit-decks", label: "Kit · decks", path: "" },
   { slug: "kit-washer", label: "Kit · washer jig", path: "" },
