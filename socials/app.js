@@ -1,6 +1,6 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=4", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=5", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
@@ -44,8 +44,6 @@
   }
 
   function sectionTitle(room) {
-    const topic = topicLabel(room.topic);
-    if (topic) return topic;
     if (room.platform === "x" && room.kind === "group") return "X Group Chats";
     if (room.platform === "x" && room.kind === "profile") return "X Accounts";
     if (room.official) return "Official";
@@ -54,7 +52,7 @@
   }
 
   function sectionOrder(title) {
-    const order = ["X Group Chats", "Music", "Gaming", "Food", "X Accounts", "Official", "Reddit", "Community"];
+    const order = ["X Group Chats", "X Accounts", "Official", "Reddit", "Community"];
     const i = order.indexOf(title);
     return i === -1 ? 99 : i;
   }
