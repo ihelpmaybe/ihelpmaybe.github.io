@@ -75,6 +75,7 @@
       "platform": "x",
       "kind": "group",
       "official": false,
+      "icon": "./assets/pulse-music.jpg",
       "group": "X Groups"
     },
     {
