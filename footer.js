@@ -239,6 +239,7 @@
     [/^\/HSI-watch\/?/i, "hsi-watch"],
     [/^\/pulse-alerts\/?/, "pulse-alerts"],
     [/^\/pulse-sandbox\/?/, "sandbox"],
+    [/^\/hearts-archive\/?/, "hearts"],
     [/^\/hearts\/?/, "hearts"],
     [/^\/chain-brief\/?/, "chain-brief"],
     [/^\/sellhex\/?/, "sellhex"],
