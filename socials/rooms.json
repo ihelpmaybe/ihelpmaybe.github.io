@@ -5,11 +5,12 @@
   "updated": "2026-12-05",
   "rooms": [
     {
-      "name": "PulseChain Garden",
+      "name": "PulseChain Garden / Memes",
       "url": "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3",
       "platform": "x",
       "kind": "group",
       "official": false,
+      "topic": "memes",
       "group": "X Groups"
     },
     {

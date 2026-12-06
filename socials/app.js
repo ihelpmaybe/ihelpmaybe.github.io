@@ -1,13 +1,13 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=6", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=7", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
   ];
 
   const FALLBACK_X = [
-    { name: "PulseChain Garden", url: "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3", platform: "x", kind: "group", official: false },
+    { name: "PulseChain Garden / Memes", url: "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3", platform: "x", kind: "group", official: false, topic: "memes" },
     { name: "FreeRH", url: "https://x.com/i/chat/group_join/g2125741445747494981/r6ANZlu5sE", platform: "x", kind: "group", official: false },
     { name: "Pulsechain Signal Boost", url: "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q", platform: "x", kind: "group", official: false },
     { name: "PumpTires", url: "https://x.com/i/chat/group_join/g2128807271773905403/hG8NJzMRK2", platform: "x", kind: "group", official: false },
@@ -32,6 +32,7 @@
     if (t === "music") return "Music";
     if (t === "gaming") return "Gaming";
     if (t === "food") return "Food";
+    if (t === "memes") return "Memes";
     return "";
   }
 
