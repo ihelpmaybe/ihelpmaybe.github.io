@@ -386,7 +386,7 @@
       "url": "https://t.me/Kryptosparbuch",
       "platform": "telegram",
       "kind": "group",
-      "official": false,
+      "official": true,
       "icon": "./assets/tg/tg-kryptosparbuch.jpg",
       "group": "Languages",
       "note": "German"
@@ -396,7 +396,7 @@
       "url": "https://t.me/HEXnetherlands",
       "platform": "telegram",
       "kind": "group",
-      "official": false,
+      "official": true,
       "icon": "./assets/tg/tg-hexnetherlands.jpg",
       "group": "Languages",
       "note": "Dutch"
@@ -406,7 +406,7 @@
       "url": "https://t.me/HEX_France",
       "platform": "telegram",
       "kind": "group",
-      "official": false,
+      "official": true,
       "icon": "./assets/tg/tg-hex_france.jpg",
       "group": "Languages",
       "note": "French"
@@ -416,7 +416,7 @@
       "url": "https://t.me/hexcryptoguese",
       "platform": "telegram",
       "kind": "group",
-      "official": false,
+      "official": true,
       "icon": "./assets/tg/tg-hexcryptoguese.jpg",
       "group": "Languages",
       "note": "Portuguese"
@@ -426,7 +426,7 @@
       "url": "https://t.me/HEXfinland",
       "platform": "telegram",
       "kind": "group",
-      "official": false,
+      "official": true,
       "icon": "./assets/tg/tg-hexfinland.jpg",
       "group": "Languages",
       "note": "Finnish"
@@ -436,7 +436,7 @@
       "url": "https://t.me/HEXrussia",
       "platform": "telegram",
       "kind": "group",
-      "official": false,
+      "official": true,
       "icon": "./assets/tg/tg-hexrussia.jpg",
       "group": "Languages",
       "note": "Russian"
@@ -446,7 +446,7 @@
       "url": "https://t.me/joinchat/iEV3NlcS1bEzMjZk",
       "platform": "telegram",
       "kind": "group",
-      "official": false,
+      "official": true,
       "icon": "./assets/tg/tg-hexpolish.jpg",
       "group": "Languages",
       "note": "Polish"
@@ -456,27 +456,17 @@
       "url": "https://t.me/HEXChina",
       "platform": "telegram",
       "kind": "group",
-      "official": false,
+      "official": true,
       "icon": "./assets/tg/tg-hexchina.jpg",
       "group": "Languages",
       "note": "Chinese"
-    },
-    {
-      "name": "HEX Korea",
-      "url": "https://t.me/koreahex",
-      "platform": "telegram",
-      "kind": "group",
-      "official": false,
-      "icon": "./assets/hex-chip.png",
-      "group": "Languages",
-      "note": "Korean"
     },
     {
       "name": "HEX Vietnam",
       "url": "https://t.me/hexvietnam",
       "platform": "telegram",
       "kind": "group",
-      "official": false,
+      "official": true,
       "icon": "./assets/tg/tg-hexvietnam.jpg",
       "group": "Languages",
       "note": "Vietnamese"
@@ -486,7 +476,7 @@
       "url": "https://t.me/hexarabia",
       "platform": "telegram",
       "kind": "group",
-      "official": false,
+      "official": true,
       "icon": "./assets/tg/tg-hexarabia.jpg",
       "group": "Languages",
       "note": "Arabic"
