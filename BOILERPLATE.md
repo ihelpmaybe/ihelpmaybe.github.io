@@ -42,9 +42,11 @@ Also: one clear `<h1>`, add the URL to hub `sitemap.xml` + `llms.txt`, hub tile 
 
 Tip → `donate.json` (sign + deploy). Hub / Surveys / X → `social.json`. Details → [FOOTER.md](./FOOTER.md).
 
-## 3. Visit pixel
+## 3. Visit pixel (write-only · private board)
 
 Pick a short `site=` slug (letters, digits, `-` / `_`). Register it in `project-progress/ANALYTICS.md` before lighting the board chip.
+
+Anonymous hits still write to the private visits sheet. **Do not** link a public analytics page — the operator desk owns the chart.
 
 ```html
 <script src="https://ihelpmaybe.github.io/js/visits-config.js"></script>
@@ -61,7 +63,9 @@ Optional action hit (allowlisted names only — see ANALYTICS.md):
 IHMB.hit("SLUG", "lookup"); // or connect | quote | tip | share | update
 ```
 
-Config lives in `js/visits-config.js` (dedicated visits sheet only — never the TV Guide spreadsheet). Pixel is a no-op until `countUrl` is set.
+Omit this browser: open once with `?ihmb_omit=1`, or `IHMB.omit(true)`.
+
+Public `js/visits-config.js` is write-only (`countUrl`). Sheet id + read key stay in `tts/secrets/visits.json`.
 
 ## Ship checklist
 

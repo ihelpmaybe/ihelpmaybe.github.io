@@ -16,7 +16,7 @@ window.IHMB_VISIT_SITES = [
   { slug: "chain-brief", label: "Chain Brief", path: "/chain-brief/" },
   { slug: "tip", label: "Tip wallet", path: "/tip-wallet/" },
   { slug: "sandbox", label: "Pulse Sandbox", path: "/pulse-sandbox/" },
-  { slug: "pulse-alerts", label: "Pulse Alerts", path: "" },
+  { slug: "pulse-alerts", label: "Pulse Automation", path: "/pulse-alerts/" },
   { slug: "hex-channels", label: "HEX Channels", path: "/hex-channels/" },
   { slug: "pulse-hex-daily", label: "Pulse HEX Daily", path: "/pulse-hex-daily/" },
   { slug: "delta", label: "Delta Discounts", path: "/pulse-delta-discounts/" },
@@ -38,5 +38,4 @@ window.IHMB_VISIT_SITES = [
   { slug: "kit-decks", label: "Kit · decks", path: "" },
   { slug: "kit-washer", label: "Kit · washer jig", path: "" },
   { slug: "kit-pulse-parts", label: "Kit · Pulse parts", path: "" },
-  { slug: "analytics", label: "Visits board", path: "/analytics/" },
 ];

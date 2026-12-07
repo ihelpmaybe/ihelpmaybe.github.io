@@ -5,93 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
-  <meta name="robots" content="noindex" />
-  <title>Visits · ihelpmaybe</title>
-  <meta name="description" content="Anonymous session visits. Dedicated visits sheet only — not the TV Guide spreadsheet. Not financial advice." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Visits · private</title>
+  <meta name="description" content="Visit counts are private. Not financial advice." />
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #000;
-      --ink: #e8e8e8;
-      --mute: #8a8a8a;
-      --line: #2a2a2a;
-      --card: #121014;
-    }
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
       min-height: 100vh;
-      background: var(--bg);
-      color: var(--ink);
+      margin: 0;
+      background: #000;
+      color: #e8e8e8;
       font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
-      padding: 1.25rem 1rem 2.5rem;
+      padding: 1.5rem 1.25rem;
     }
-    h1 {
-      margin: 0 0 0.35rem;
-      font-size: 1.25rem;
-      font-weight: 650;
-    }
-    .lede, .note, .back {
-      color: var(--mute);
-      font-size: 0.9rem;
-    }
-    .back { display: inline-block; margin-bottom: 1rem; color: #a5b4fc; }
-    .warn {
-      margin: 1rem 0;
-      padding: 0.75rem 0.9rem;
-      border: 1px solid #7f1d1d;
-      background: #1a0a0a;
-      border-radius: 10px;
-      color: #fecaca;
-      font-size: 0.9rem;
-      line-height: 1.4;
-    }
-    .totals {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-      gap: 0.5rem;
-      margin: 1rem 0 1.25rem;
-    }
-    .tot {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 0.65rem 0.75rem;
-    }
-    .tot b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
-    .tot span { color: var(--mute); font-size: 0.78rem; }
-    .days {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-      gap: 0.45rem;
-    }
-    .day {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 0.55rem 0.7rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-    .day b { font-variant-numeric: tabular-nums; }
-    .day span { color: var(--mute); font-size: 0.82rem; }
+    a { color: #a5b4fc; }
+    p { color: #8a8a8a; max-width: 36rem; }
   </style>
 </head>
 <body>
-  <a class="back" href="/">← Hub</a>
-  <h1>Visits</h1>
-  <p class="lede">One count per browser session. No names. Dedicated visits spreadsheet only — never the HEX TV Guide channel sheet.</p>
-  <div class="warn" id="unconfigured" hidden>
-    Visits sheet not configured yet. Create a blank Google Sheet + Apps Script, then set
-    <code>sheetId</code> and <code>countUrl</code> in <code>/js/visits-config.js</code>.
-    Do not reuse the TV Guide spreadsheet.
-  </div>
-  <p class="note" id="total">Loading…</p>
-  <div class="totals" id="totals" hidden></div>
-  <div class="days" id="days"></div>
-  <script src="/js/visits-sites.js?v=1"></script>
-  <script src="/js/visits-config.js"></script>
-  <script src="./analytics.js?v=6"></script>
+  <a href="/">← Hub</a>
+  <h1>Visits are private</h1>
+  <p>Public visit charts are gone. Counts stay on the operator desk only.</p>
 </body>
 </html>

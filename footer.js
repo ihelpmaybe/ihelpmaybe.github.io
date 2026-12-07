@@ -302,13 +302,13 @@
       return s;
     }
     function loadPixel() {
-      load(HUB + "/js/visit-pixel.js", { "data-site": site });
+      load(HUB + "/js/visit-pixel.js?v=4", { "data-site": site });
     }
     if (window.IHMB_VISITS) {
       loadPixel();
       return;
     }
-    const cfg = load(HUB + "/js/visits-config.js");
+    const cfg = load(HUB + "/js/visits-config.js?v=4");
     cfg.onload = loadPixel;
     cfg.onerror = loadPixel;
   }
