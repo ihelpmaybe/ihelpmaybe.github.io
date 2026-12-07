@@ -10,15 +10,17 @@
   <link rel="icon" href="./assets/favicon.png" type="image/png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <title>PulseChain Socials — ihelpmaybe</title>
-  <link rel="stylesheet" href="./styles.css?v=34" />
+  <link rel="stylesheet" href="./styles.css?v=46" />
   <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=5" />
 </head>
 <body style="background:#000;color:#e8e8e8;margin:0">
   <header class="hero">
     <div class="hero-inner">
-      <img class="hero-mark" src="./assets/pulsechain.png" width="64" height="64" alt="" />
+      <button type="button" class="hero-mark-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to HEX theme" title="Switch theme">
+        <img class="hero-mark" id="theme-mark" src="./assets/pulsechain.png" width="64" height="64" alt="" />
+      </button>
       <div class="hero-copy">
-        <p class="eyebrow">PulseChain</p>
+        <p class="eyebrow" id="theme-eyebrow">PulseChain</p>
         <p class="brand">Socials</p>
         <p class="lede">X groups, accounts, Telegram, and Reddit — links only. Verify before you click.</p>
       </div>
@@ -41,6 +43,6 @@
     data-site="socials"
     defer
   ></script>
-  <script src="./app.js?v=41" defer></script>
+  <script src="./app.js?v=46" defer></script>
 </body>
 </html>

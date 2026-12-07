@@ -1,6 +1,19 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=41", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=46", location.href).href];
+  const THEME_KEY = "socials-theme";
+  const THEMES = {
+    pulse: {
+      mark: "./assets/pulsechain.png",
+      eyebrow: "PulseChain",
+      label: "Switch to HEX theme",
+    },
+    hex: {
+      mark: "./assets/hex-mark.png",
+      eyebrow: "HEX",
+      label: "Switch to PulseChain theme",
+    },
+  };
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
@@ -72,7 +85,9 @@
       const items = buckets.get(title);
       parts.push(`<section class="section"><h2>${escapeHtml(title)}</h2><div class="grid">`);
       for (const c of items) {
-        const off = c.official ? `<span class="pill official">Official</span>` : "";
+        const star = c.official
+          ? `<span class="star" title="Official" aria-label="Official">★</span>`
+          : "";
         const kind =
           c.platform === "x" && c.kind === "profile"
             ? `<span class="pill">Account</span>`
@@ -83,13 +98,16 @@
           ? `<img class="logo" src="${escapeHtml(c.icon)}" alt="" width="48" height="48" loading="lazy" decoding="async" />`
           : "";
         parts.push(
-          `<a class="chat${c.icon ? " has-logo" : ""}" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">` +
+          `<a class="chat${c.icon ? " has-logo" : ""}${c.official ? " is-official" : ""}" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">` +
+            `<span class="chat-fill" aria-hidden="true"><span class="chat-fill-wave"></span></span>` +
+            star +
+            `<span class="chat-face">` +
             icon +
             `<span class="body"><span class="name">${escapeHtml(c.name)}</span>` +
             `<span class="row"><span class="pill ${escapeHtml(c.platform)}">${platformLabel(
               c.platform
-            )}</span>${kind}${off}</span></span>` +
-            `</a>`
+            )}</span>${kind}</span></span>` +
+            `</span></a>`
         );
       }
       parts.push(`</div></section>`);
@@ -129,5 +147,39 @@
     render(fromSocial.length ? fromSocial : FALLBACK_X.slice());
   }
 
+  function applyTheme(theme) {
+    const next = theme === "hex" ? "hex" : "pulse";
+    const cfg = THEMES[next];
+    document.documentElement.setAttribute("data-theme", next);
+    const mark = document.getElementById("theme-mark");
+    const btn = document.getElementById("theme-toggle");
+    const eyebrow = document.getElementById("theme-eyebrow");
+    if (mark) mark.src = cfg.mark;
+    if (eyebrow) eyebrow.textContent = cfg.eyebrow;
+    if (btn) {
+      btn.setAttribute("aria-pressed", next === "hex" ? "true" : "false");
+      btn.setAttribute("aria-label", cfg.label);
+      btn.title = cfg.label;
+    }
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (_) {}
+  }
+
+  function initTheme() {
+    let saved = "pulse";
+    try {
+      saved = localStorage.getItem(THEME_KEY) || "pulse";
+    } catch (_) {}
+    applyTheme(saved);
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "hex" ? "hex" : "pulse";
+      applyTheme(cur === "hex" ? "pulse" : "hex");
+    });
+  }
+
+  initTheme();
   load().catch(() => render(FALLBACK_X.slice()));
 })();
