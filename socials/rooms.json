@@ -2,7 +2,7 @@
   "title": "PulseChain Socials",
   "tagline": "X groups, X accounts, official + community Telegram, and Reddit — links only.",
   "source": "social.json groupChats + Garden links social + official Telegram/Reddit",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "rooms": [
     {
       "name": "PulseChain Garden / Memes",
@@ -110,15 +110,6 @@
       "kind": "group",
       "official": false,
       "icon": "./assets/icon-squad.png",
-      "group": "X Groups"
-    },
-    {
-      "name": "Beta Testers",
-      "url": "https://x.com/i/chat/group_join/g2129403229243126226/WRsXfY28Y5",
-      "platform": "x",
-      "kind": "group",
-      "official": false,
-      "icon": "./assets/icon-food.png",
       "group": "X Groups"
     },
     {
