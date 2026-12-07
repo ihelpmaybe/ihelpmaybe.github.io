@@ -187,7 +187,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexcrypto.jpg",
       "group": "Official",
       "note": "All about hex.com"
     },
@@ -197,7 +197,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/pulsechain-chip.png",
+      "icon": "./assets/tg/tg-pulsechaincom.jpg",
       "group": "Official",
       "note": "All about pulsechain.com"
     },
@@ -207,7 +207,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/pulsex.png",
+      "icon": "./assets/tg/tg-pulsexcom.jpg",
       "group": "Official",
       "note": "All about pulsex.com"
     },
@@ -217,7 +217,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/pulsechain-chip.png",
+      "icon": "./assets/tg/tg-provexinfo.jpg",
       "group": "Official",
       "note": "All about ProveX"
     },
@@ -227,7 +227,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/pulsechain-chip.png",
+      "icon": "./assets/tg/tg-pulsedev.jpg",
       "group": "Official",
       "note": "Validator and Dev only"
     },
@@ -237,7 +237,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/pulsechain-chip.png",
+      "icon": "./assets/tg/tg-pulsechainbridgeactivity.jpg",
       "group": "Official",
       "note": "Bridge activity"
     },
@@ -247,7 +247,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/hex-security.png",
       "group": "Official",
       "note": "Security best practices & help"
     },
@@ -257,7 +257,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexmemes.jpg",
       "group": "Official",
       "note": "HEX memes"
     },
@@ -267,7 +267,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/hex-design.png",
       "group": "Official",
       "note": "Design, art, logos"
     },
@@ -277,7 +277,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexpro.jpg",
       "group": "Official",
       "note": ""
     },
@@ -287,7 +287,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexpostcards.jpg",
       "group": "Official",
       "note": "Marketing mails"
     },
@@ -297,7 +297,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-filter4mail.jpg",
       "group": "Official",
       "note": ""
     },
@@ -307,7 +307,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/pulsechain-chip.png",
+      "icon": "./assets/tg/tg-pulsememes.jpg",
       "group": "Official",
       "note": "PulseChain memes"
     },
@@ -317,7 +317,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/pulsechain-chip.png",
+      "icon": "./assets/tg/tg-plstrading.jpg",
       "group": "Official",
       "note": "Trading & chain analysis"
     },
@@ -327,7 +327,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-scivive.jpg",
       "group": "Official",
       "note": "Survive through science — free book"
     },
@@ -337,7 +337,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/richardheart.png",
+      "icon": "./assets/tg/tg-strape.jpg",
       "group": "Official",
       "note": "Richard's original Telegram chat"
     },
@@ -347,7 +347,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexsettings.jpg",
       "group": "Official",
       "note": "Info channel"
     },
@@ -357,7 +357,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexcryptodev.jpg",
       "group": "Official",
       "note": ""
     },
@@ -367,7 +367,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/hedron.png",
+      "icon": "./assets/tg/tg-hedroncrypto.jpg",
       "group": "Official",
       "note": ""
     },
@@ -377,7 +377,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": true,
-      "icon": "./assets/icosa.png",
+      "icon": "./assets/tg/tg-icosacrypto.jpg",
       "group": "Official",
       "note": ""
     },
@@ -387,7 +387,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-kryptosparbuch.jpg",
       "group": "Languages",
       "note": "German"
     },
@@ -397,7 +397,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexnetherlands.jpg",
       "group": "Languages",
       "note": "Dutch"
     },
@@ -407,7 +407,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hex_france.jpg",
       "group": "Languages",
       "note": "French"
     },
@@ -417,7 +417,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexcryptoguese.jpg",
       "group": "Languages",
       "note": "Portuguese"
     },
@@ -427,7 +427,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexfinland.jpg",
       "group": "Languages",
       "note": "Finnish"
     },
@@ -437,7 +437,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexrussia.jpg",
       "group": "Languages",
       "note": "Russian"
     },
@@ -447,7 +447,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexpolish.jpg",
       "group": "Languages",
       "note": "Polish"
     },
@@ -457,7 +457,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexchina.jpg",
       "group": "Languages",
       "note": "Chinese"
     },
@@ -477,7 +477,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexvietnam.jpg",
       "group": "Languages",
       "note": "Vietnamese"
     },
@@ -487,7 +487,7 @@
       "platform": "telegram",
       "kind": "group",
       "official": false,
-      "icon": "./assets/hex-chip.png",
+      "icon": "./assets/tg/tg-hexarabia.jpg",
       "group": "Languages",
       "note": "Arabic"
     },
