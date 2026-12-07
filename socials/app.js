@@ -1,6 +1,6 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=34", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=38", location.href).href];
   const SOCIAL_URLS = [
     new URL("../social.json", location.href).href,
     "https://ihelpmaybe.github.io/social.json",
@@ -19,7 +19,6 @@
     { name: "Off Topic", url: "https://x.com/i/chat/group_join/g2129401849497469251/Q7CBiV60U3", platform: "x", kind: "group", official: false, icon: "./assets/icon-offtopic.png" },
     { name: "Pulse Spam", url: "https://x.com/i/chat/group_join/g2129402124023029949/hmK0oB46CH", platform: "x", kind: "group", official: false, icon: "./assets/icon-spam.png" },
     { name: "Squad Up", url: "https://x.com/i/chat/group_join/g2129402258123288817/9YNFGUjqy1", platform: "x", kind: "group", official: false, icon: "./assets/icon-squad.png" },
-    { name: "Beta Testers", url: "https://x.com/i/chat/group_join/g2129403229243126226/WRsXfY28Y5", platform: "x", kind: "group", official: false, icon: "./assets/icon-food.png" },
     { name: "Pulse Charts", url: "https://x.com/i/chat/group_join/g2129417600329523460/mhXVd72tj5", platform: "x", kind: "group", official: false, icon: "./assets/icon-charts.png" },
   ];
 
@@ -42,12 +41,13 @@
     if (room.platform === "x" && room.kind === "group") return "X Group Chats";
     if (room.platform === "x" && room.kind === "profile") return "X Accounts";
     if (room.platform === "reddit") return "Reddit";
+    if (room.group === "Languages") return "Languages";
     if (room.official) return "Official";
     return "Community";
   }
 
   function sectionOrder(title) {
-    const order = ["X Group Chats", "X Accounts", "Official", "Reddit", "Community"];
+    const order = ["X Group Chats", "X Accounts", "Official", "Languages", "Reddit", "Community"];
     const i = order.indexOf(title);
     return i === -1 ? 99 : i;
   }

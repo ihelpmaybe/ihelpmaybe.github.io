@@ -2,7 +2,7 @@
   "title": "PulseChain Socials",
   "tagline": "X groups, X accounts, official + community Telegram, and Reddit — links only.",
   "source": "social.json groupChats + Garden links social + official Telegram/Reddit",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "rooms": [
     {
       "name": "PulseChain Garden / Memes",
@@ -182,6 +182,16 @@
       "note": "Hearts Archive"
     },
     {
+      "name": "HEX",
+      "url": "https://t.me/HEXcrypto",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/hex-chip.png",
+      "group": "Official",
+      "note": "All about hex.com"
+    },
+    {
       "name": "PulseChain",
       "url": "https://t.me/PulsechainCom",
       "platform": "telegram",
@@ -189,7 +199,7 @@
       "official": true,
       "icon": "./assets/pulsechain-chip.png",
       "group": "Official",
-      "note": ""
+      "note": "All about pulsechain.com"
     },
     {
       "name": "PulseX",
@@ -199,7 +209,17 @@
       "official": true,
       "icon": "./assets/pulsex.png",
       "group": "Official",
-      "note": ""
+      "note": "All about pulsex.com"
+    },
+    {
+      "name": "ProveX Info",
+      "url": "https://t.me/ProveXinfo",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/pulsechain-chip.png",
+      "group": "Official",
+      "note": "All about ProveX"
     },
     {
       "name": "PulseDEV",
@@ -209,11 +229,51 @@
       "official": true,
       "icon": "./assets/pulsechain-chip.png",
       "group": "Official",
-      "note": ""
+      "note": "Validator and Dev only"
     },
     {
-      "name": "HEX",
-      "url": "https://t.me/HEXcrypto",
+      "name": "PulseChain Bridge Activity",
+      "url": "https://t.me/PulseChainBridgeActivity",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/pulsechain-chip.png",
+      "group": "Official",
+      "note": "Bridge activity"
+    },
+    {
+      "name": "HEX Security",
+      "url": "https://t.me/HEXsecurity",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/hex-chip.png",
+      "group": "Official",
+      "note": "Security best practices & help"
+    },
+    {
+      "name": "HEX Memes",
+      "url": "https://t.me/HEXmemes",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/hex-chip.png",
+      "group": "Official",
+      "note": "HEX memes"
+    },
+    {
+      "name": "HEX Design",
+      "url": "https://t.me/HEXdesign",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/hex-chip.png",
+      "group": "Official",
+      "note": "Design, art, logos"
+    },
+    {
+      "name": "HEX Pro",
+      "url": "https://t.me/HEXpro",
       "platform": "telegram",
       "kind": "group",
       "official": true,
@@ -222,8 +282,78 @@
       "note": ""
     },
     {
+      "name": "HEX Postcards",
+      "url": "https://t.me/HEXpostcards",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/hex-chip.png",
+      "group": "Official",
+      "note": "Marketing mails"
+    },
+    {
+      "name": "Filter4Mail",
+      "url": "https://t.me/Filter4Mail",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/hex-chip.png",
+      "group": "Official",
+      "note": ""
+    },
+    {
+      "name": "Pulse Memes",
+      "url": "https://t.me/PulseMemes",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/pulsechain-chip.png",
+      "group": "Official",
+      "note": "PulseChain memes"
+    },
+    {
+      "name": "PLS Trading",
+      "url": "https://t.me/PLStrading",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/pulsechain-chip.png",
+      "group": "Official",
+      "note": "Trading & chain analysis"
+    },
+    {
+      "name": "SciVive",
+      "url": "https://t.me/SciVive",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/hex-chip.png",
+      "group": "Official",
+      "note": "Survive through science — free book"
+    },
+    {
+      "name": "Strape",
+      "url": "https://t.me/Strape",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/richardheart.png",
+      "group": "Official",
+      "note": "Richard's original Telegram chat"
+    },
+    {
+      "name": "HEX Settings",
+      "url": "https://t.me/HEXsettings",
+      "platform": "telegram",
+      "kind": "group",
+      "official": true,
+      "icon": "./assets/hex-chip.png",
+      "group": "Official",
+      "note": "Info channel"
+    },
+    {
       "name": "HEX Dev",
-      "url": "https://t.me/HEXcryptoDev",
+      "url": "https://t.me/HexCryptoDev",
       "platform": "telegram",
       "kind": "group",
       "official": true,
@@ -250,6 +380,116 @@
       "icon": "./assets/icosa.png",
       "group": "Official",
       "note": ""
+    },
+    {
+      "name": "HEX German",
+      "url": "https://t.me/Kryptosparbuch",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "German"
+    },
+    {
+      "name": "HEX Netherlands",
+      "url": "https://t.me/HEXnetherlands",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "Dutch"
+    },
+    {
+      "name": "HEX France",
+      "url": "https://t.me/HEX_France",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "French"
+    },
+    {
+      "name": "HEX Portuguese",
+      "url": "https://t.me/hexcryptoguese",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "Portuguese"
+    },
+    {
+      "name": "HEX Finland",
+      "url": "https://t.me/HEXfinland",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "Finnish"
+    },
+    {
+      "name": "HEX Russia",
+      "url": "https://t.me/HEXrussia",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "Russian"
+    },
+    {
+      "name": "HEX Polish",
+      "url": "https://t.me/joinchat/iEV3NlcS1bEzMjZk",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "Polish"
+    },
+    {
+      "name": "HEX China",
+      "url": "https://t.me/HEXChina",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "Chinese"
+    },
+    {
+      "name": "HEX Korea",
+      "url": "https://t.me/koreahex",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "Korean"
+    },
+    {
+      "name": "HEX Vietnam",
+      "url": "https://t.me/hexvietnam",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "Vietnamese"
+    },
+    {
+      "name": "HEX Arabia",
+      "url": "https://t.me/hexarabia",
+      "platform": "telegram",
+      "kind": "group",
+      "official": false,
+      "icon": "./assets/hex-chip.png",
+      "group": "Languages",
+      "note": "Arabic"
     },
     {
       "name": "r/Pulsechain",
