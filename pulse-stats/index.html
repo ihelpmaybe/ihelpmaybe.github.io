@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <title>PulseChain Statistics | Real-Time Analytics &amp; Portfolio</title>
+  <meta name="description" content="Open-source PulseChain command center: live token data, PulseX, HEX, gas, validators, leagues, bridge proxies. Self-hostable. Public data only. Not financial advice." />
+  <link rel="canonical" href="https://ihelpmaybe.github.io/pulse-stats/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PulseChain Statistics" />
+  <meta property="og:description" content="Open-source PulseChain command center — markets, PulseX, HEX, gas, validators. Public data only. Not financial advice." />
+  <meta property="og:url" content="https://ihelpmaybe.github.io/pulse-stats/" />
+  <meta property="og:image" content="https://ihelpmaybe.github.io/pulse-stats/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PulseChain Statistics" />
+  <meta name="twitter:description" content="Open-source PulseChain command center — public data only. Not financial advice." />
+  <meta name="twitter:image" content="https://ihelpmaybe.github.io/pulse-stats/og.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"PulseChain Statistics","url":"https://ihelpmaybe.github.io/pulse-stats/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Open-source PulseChain analytics command center using public RPC, DexScreener, Blockscout, DefiLlama, and PulseX subgraph."}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./brand/pulse-stats-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>html,body{background:#000;color:#fff;margin:0}</style>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-ihmb-site="pulse-stats">
+  <header class="tab-navigation" id="topnav">
+    <div class="nav-container">
+      <a
+        class="home-brand"
+        href="https://ihelpmaybe.github.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="ihelpmaybe hub"
+        aria-label="ihelpmaybe hub"
+      >
+        <img src="./brand/HEXagon.svg" alt="" width="28" height="28" />
+      </a>
+      <button type="button" class="nav-tab home-tab" data-tab="overview" id="homeTab">
+        <span class="home-tab-full">PulseChain Statistics</span>
+        <span class="home-tab-short">Statistics</span>
+      </button>
+
+      <div class="nav-dropdown" data-menu="markets">
+        <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Markets</button>
+        <div class="nav-drop-panel" role="menu">
+          <button type="button" data-tab="overview">Token Markets <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="hex-stats">HEX Stats <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="hex-stakes-ending">HEX Stakes Ending <span class="tag-gap">Gap</span></button>
+          <button type="button" data-tab="hex-stake">Stake HEX <span class="tag-live">Link</span></button>
+          <button type="button" data-tab="plsx-stats">PLSX Supply <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="pls-supply-stats">PLS Supply <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="token-rankings">Token Rankings <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="bubbles">Bubbles <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="pulsex-stats">PulseX Stats <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="liquidity-stats">Liquidity <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="pumptires-stats">PumpTires <span class="tag-gap">Gap</span></button>
+          <button type="button" data-tab="provex-stats">ProveX <span class="tag-gap">Link</span></button>
+        </div>
+      </div>
+
+      <div class="nav-dropdown" data-menu="network">
+        <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Network</button>
+        <div class="nav-drop-panel" role="menu">
+          <button type="button" data-tab="pulse-stats">PulseChain Stats <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="validators">Validators <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="gas-stats">Gas Stats <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="bridge-stats">Bridge Stats <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="rankings">Rankings <span class="tag-live">Live</span></button>
+        </div>
+      </div>
+
+      <div class="nav-dropdown" data-menu="research">
+        <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Research</button>
+        <div class="nav-drop-panel" role="menu">
+          <button type="button" data-tab="leagues">Holder Leagues <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="ecosystem">Ecosystem <span class="tag-live">Live</span></button>
+          <button type="button" data-tab="intel">Wallet Intel <span class="tag-gap">Lite</span></button>
+          <button type="button" data-tab="token-intel">Token Intel <span class="tag-gap">Lite</span></button>
+          <button type="button" data-tab="getting-started">Getting Started <span class="tag-live">Live</span></button>
+        </div>
+      </div>
+
+      <button type="button" class="nav-tab portfolio-cta" data-tab="portfolio">Portfolio</button>
+
+      <div class="nav-spacer"></div>
+      <button type="button" class="nav-rpc-btn" id="btn-rpc" title="Custom RPC">
+        Custom RPC
+        <span class="nav-rpc-chip" id="rpc-chip">public</span>
+      </button>
+      <button type="button" class="nav-icon-btn" id="btn-refresh" title="Refresh">↻</button>
+      <a class="nav-icon-link" href="https://github.com/ihelpmaybe/pulse-stats" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <dialog class="rpc-dialog" id="rpc-dialog">
+    <div class="rpc-form">
+      <header class="rpc-form-head">
+        <h2>Custom RPC</h2>
+        <p>Your node is tried first. Public Pulse RPCs stay as fallback. Saved only in local <code>rpc.json</code> (not committed).</p>
+      </header>
+      <label class="rpc-label" for="rpc-url">RPC URL</label>
+      <input
+        id="rpc-url"
+        name="rpc"
+        type="url"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="http://127.0.0.1:8545"
+      />
+      <p class="rpc-status" id="rpc-status">Loading…</p>
+      <div class="rpc-actions">
+        <button type="button" class="rpc-btn rpc-btn-ghost" id="rpc-ping">Test</button>
+        <button type="button" class="rpc-btn rpc-btn-ghost" id="rpc-clear">Use public</button>
+        <button type="button" class="rpc-btn rpc-btn-primary" id="rpc-save">Save</button>
+        <button type="button" class="rpc-btn rpc-btn-ghost" id="rpc-close">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="view"></main>
+
+  <div class="site-foot" role="note">
+    <p><strong>PulseChain Statistics</strong> v0.2.0 — open-source community software. Unofficial. Not affiliated with PulseChain Stats or the PulseChain foundation. No custody. Not financial advice. MIT — anyone can run it on public RPC, DexScreener, Blockscout, and the PulseX subgraph.</p>
+  </div>
+
+  <div id="ihmb-footer" data-ihmb-site="pulse-stats"></div>
+  <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=7" />
+  <script src="https://ihelpmaybe.github.io/footer.js?v=7" defer></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Pulse Stats">
+  <defs>
+    <linearGradient id="hexg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FE01FA"/>
+      <stop offset="35%" stop-color="#FF3D3D"/>
+      <stop offset="70%" stop-color="#FF851F"/>
+      <stop offset="100%" stop-color="#FFDB01"/>
+    </linearGradient>
+  </defs>
+  <path
+    fill="url(#hexg)"
+    d="M64 10 L108 36 L108 92 L64 118 L20 92 L20 36 Z"
+    opacity="0.95"
+  />
+  <path
+    fill="#050508"
+    d="M64 26 L96 44 L96 84 L64 102 L32 84 L32 44 Z"
+  />
+  <rect x="42" y="70" width="10" height="18" rx="2" fill="#00eaff"/>
+  <rect x="56" y="54" width="10" height="34" rx="2" fill="#8000ff"/>
+  <rect x="70" y="46" width="10" height="42" rx="2" fill="#e619e6"/>
+</svg>
