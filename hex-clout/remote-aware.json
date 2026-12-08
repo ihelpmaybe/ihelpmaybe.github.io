@@ -4,7 +4,7 @@
   "name": "Hex Clout",
   "visit_slug": "hex-clout",
   "public": true,
-  "repo": null,
+  "repo": "https://github.com/ihelpmaybe/hex-clout",
   "faces": [
     { "role": "hub", "url": "https://ihelpmaybe.github.io/hex-clout/" },
     { "role": "local", "url": "http://127.0.0.1:5179/" }
