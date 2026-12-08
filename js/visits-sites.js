@@ -36,7 +36,7 @@ window.IHMB_VISIT_SITES = [
   { slug: "pulsechain-com", label: "PulseChain.com clone", path: "" },
   { slug: "hex-calculator", label: "hex calculator", path: "/hex-calculator/" },
   { slug: "cursor-usage", label: "Cursor weekly usage", path: "" },
-  { slug: "hex-clout", label: "Hex Clout", path: "" },
+  { slug: "hex-clout", label: "Hex Clout", path: "/hex-clout/" },
   { slug: "perch", label: "Pulse Perch", path: "/pulse-perch/" },
   { slug: "pulse-heartbeat", label: "Pulse Heartbeat", path: "/pulse-heartbeat/" },
   { slug: "pulse-portfolio", label: "Pulse Portfolio", path: "" },
@@ -47,3 +47,4 @@ window.IHMB_VISIT_SITES = [
   { slug: "pulse-stats", label: "PulseChain Statistics", path: "/pulse-stats/" },
   { slug: "bropulse", label: "BroPulse", path: "/bropulse/" },
 ];
+

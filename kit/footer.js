@@ -46,16 +46,91 @@
     return true;
   }
 
-  function cleanSocialsUrl(raw) {
+  function cleanHubUrl(raw, fallback) {
     const href = String(raw || "").trim();
-    if (!href) return FALLBACK_SOCIALS;
+    if (!href) return fallback;
     try {
       const u = new URL(href);
-      if (u.protocol !== "https:") return FALLBACK_SOCIALS;
-      if (u.hostname !== "ihelpmaybe.github.io") return FALLBACK_SOCIALS;
+      if (u.protocol !== "https:") return fallback;
+      if (u.hostname !== "ihelpmaybe.github.io") return fallback;
       return u.href;
     } catch (_) {
-      return FALLBACK_SOCIALS;
+      return fallback;
+    }
+  }
+
+  function cleanSocialsUrl(raw) {
+    return cleanHubUrl(raw, FALLBACK_SOCIALS);
+  }
+
+  function cleanXUrl(raw) {
+    const href = String(raw || "").trim();
+    if (!href) return FALLBACK_X;
+    try {
+      const u = new URL(href);
+      if (u.protocol !== "https:") return FALLBACK_X;
+      if (u.hostname !== "x.com" && u.hostname !== "twitter.com") return FALLBACK_X;
+      return u.href;
+    } catch (_) {
+      return FALLBACK_X;
+    }
+  }
+
+  function cleanDownloadHref(raw, kind) {
+    const href = String(raw || "").trim();
+    if (!href) return null;
+    try {
+      const u = new URL(href);
+      if (u.protocol !== "https:") return null;
+      if (kind === "github" || kind === "apk" || kind === "releases") {
+        if (u.hostname !== "github.com" && u.hostname !== "ihelpmaybe.github.io") {
+          return null;
+        }
+        return u.href;
+      }
+      if (u.hostname !== "ihelpmaybe.github.io" && u.hostname !== "github.com") {
+        return null;
+      }
+      return u.href;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function resolveHubNavTile() {
+    const ctrl = new AbortController();
+    const timer = setTimeout(function () {
+      ctrl.abort();
+    }, 2500);
+    try {
+      const res = await fetch(HUB + "/hub-nav.json", {
+        signal: ctrl.signal,
+        cache: "no-store",
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || data.v !== 1 || !Array.isArray(data.sections)) return null;
+      const slug = siteSlug();
+      const path = (location.pathname || "/").replace(/\/index\.html$/i, "/");
+      for (let s = 0; s < data.sections.length; s++) {
+        const tiles = data.sections[s].tiles || [];
+        for (let i = 0; i < tiles.length; i++) {
+          const t = tiles[i];
+          if (!t) continue;
+          if (slug && t.visitSlug === slug) return t;
+          const paths = Array.isArray(t.paths) ? t.paths : [];
+          for (let p = 0; p < paths.length; p++) {
+            const cand = String(paths[p] || "");
+            if (!cand) continue;
+            if (path === cand || path.indexOf(cand) === 0) return t;
+          }
+        }
+      }
+      return null;
+    } catch (_) {
+      return null;
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -127,10 +202,10 @@
       if (!res.ok) throw new Error("social");
       const data = await res.json();
       return {
-        hub: (data && data.hub) || HUB + "/",
-        surveys: (data && data.surveys) || FALLBACK_SURVEYS,
+        hub: cleanHubUrl((data && data.hub) || HUB + "/", HUB + "/"),
+        surveys: cleanHubUrl((data && data.surveys) || FALLBACK_SURVEYS, FALLBACK_SURVEYS),
         socials: cleanSocialsUrl((data && data.socials) || (data && data.chats)),
-        xUrl: (data && data.x && data.x.url) || FALLBACK_X,
+        xUrl: cleanXUrl((data && data.x && data.x.url) || FALLBACK_X),
         xHandle: (data && data.x && data.x.handle) || "@StakeHEX5555",
       };
     } catch (_) {
@@ -149,7 +224,7 @@
     const link = document.createElement("link");
     link.id = "ihmb-footer-css";
     link.rel = "stylesheet";
-    link.href = HUB + "/footer.css?v=5";
+    link.href = HUB + "/footer.css?v=8";
     document.head.appendChild(link);
   }
 
@@ -177,6 +252,7 @@
     const showDonate = wantsDonate(root);
     const social = await resolveSocial();
     const tip = showDonate ? await resolveDonate() : null;
+    const tile = await resolveHubNavTile();
     root.className = "ihmb-footer";
     root.setAttribute("role", "contentinfo");
     root.innerHTML =
@@ -188,12 +264,14 @@
       '<a class="ihmb-footer-link ihmb-footer-hub" rel="noopener">Hub</a>' +
       '<a class="ihmb-footer-link ihmb-footer-surveys" rel="noopener">Surveys</a>' +
       '<a class="ihmb-footer-link ihmb-footer-socials" rel="noopener">Socials</a>' +
-      '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>';
+      '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>' +
+      '<span class="ihmb-footer-downloads" hidden></span>';
 
     const hubA = root.querySelector(".ihmb-footer-hub");
     const surveysA = root.querySelector(".ihmb-footer-surveys");
     const socialsA = root.querySelector(".ihmb-footer-socials");
     const xA = root.querySelector(".ihmb-footer-x");
+    const downloads = root.querySelector(".ihmb-footer-downloads");
 
     hubA.href = (social && social.hub) || HUB + "/";
     surveysA.href = social.surveys;
@@ -201,6 +279,29 @@
     xA.href = social.xUrl;
     xA.textContent = "X";
     xA.setAttribute("title", social.xHandle);
+
+    if (tile && Array.isArray(tile.links) && downloads) {
+      const kinds = ["github", "apk", "releases", "peek"];
+      let any = false;
+      for (let k = 0; k < kinds.length; k++) {
+        const kind = kinds[k];
+        const link = tile.links.find(function (L) {
+          return L && L.kind === kind;
+        });
+        if (!link) continue;
+        const href = cleanDownloadHref(link.href, kind);
+        if (!href) continue;
+        const a = document.createElement("a");
+        a.className = "ihmb-footer-link";
+        a.rel = "noopener noreferrer";
+        a.target = "_blank";
+        a.href = href;
+        a.textContent = link.label || kind;
+        downloads.appendChild(a);
+        any = true;
+      }
+      if (any) downloads.hidden = false;
+    }
 
     if (!showDonate || !tip) return;
 
@@ -223,10 +324,102 @@
     });
   }
 
+  /** Path → visit slug. data-ihmb-site on body/#ihmb-footer wins. */
+  const PATH_SITES = [
+    [/^\/socials\/?/, "socials"],
+    [/^\/pulse-hex-daily\/?/, "pulse-hex-daily"],
+    [/^\/pulse-heartbeat\/?/, "pulse-heartbeat"],
+    [/^\/pulsetext\/?/, "free-super-chat"],
+    [/^\/surveys\/?/, "surveys"],
+    [/^\/questionnaires\/?/, "questionnaires"],
+    [/^\/tip-wallet\/?/, "tip"],
+    [/^\/tip\/?/, "tip"],
+    [/^\/free-super-chat\/?/, "free-super-chat"],
+    [/^\/hex-channels\/?/, "hex-channels"],
+    [/^\/pulse-delta-discounts\/?/, "delta"],
+    [/^\/hex-watch\/?/, "hex-watch"],
+    [/^\/HSI-watch\/?/i, "hsi-watch"],
+    [/^\/pulse-alerts\/?/, "pulse-alerts"],
+    [/^\/start\/?/, "ihmb-start"],
+    [/^\/pulse-sandbox\/?/, "sandbox"],
+    [/^\/hearts-archive\/?/, "hearts"],
+    [/^\/hearts\/?/, "hearts"],
+    [/^\/chain-brief\/?/, "chain-brief"],
+    [/^\/SellHEX\/?/i, "sellhex"],
+    [/^\/Just-The-Tip\/?/, "just-the-tip"],
+    [/^\/just-the-tip\/?/, "just-the-tip"],
+    [/^\/pulsetape\/?/, "pulsetape"],
+    [/^\/hex-sim\/?/, "hex-sim"],
+    [/^\/pls-eth-viz\/?/, "pulse-heartbeat"],
+    [/^\/policy\/?/, "policy"],
+    [/^\/support\/about-crypto\/?/, "about-crypto"],
+    [/^\/chats\/?/, "socials"],
+    [/^\/lovense-emu\/?/, "just-the-tip"],
+    [/^\/pulse-trezor\/?/, "perch"],
+    [/^\/pulse-perch-everywhere\/?/, "perch"],
+    [/^\/pulse-perch\/?/, "perch"],
+    [/^\/analytics\/?/, ""], // don't count the rollup page
+  ];
+
+  function siteSlug() {
+    const el =
+      document.body ||
+      document.documentElement ||
+      document.getElementById("ihmb-footer");
+    const attr =
+      (document.body && document.body.getAttribute("data-ihmb-site")) ||
+      (document.getElementById("ihmb-footer") &&
+        document.getElementById("ihmb-footer").getAttribute("data-ihmb-site")) ||
+      "";
+    if (attr) return String(attr).trim().toLowerCase().slice(0, 32);
+    const path = (location.pathname || "/").replace(/\/index\.html$/i, "/");
+    if (path === "/" || path === "") return "hub";
+    for (let i = 0; i < PATH_SITES.length; i++) {
+      if (PATH_SITES[i][0].test(path)) return PATH_SITES[i][1];
+    }
+    const chunk = path
+      .replace(/^\/+|\/+$/g, "")
+      .split("/")[0]
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, "-")
+      .slice(0, 32);
+    return chunk || "hub";
+  }
+
+  function ensureVisitPixel() {
+    if (window.__ihmbVisitPixel) return;
+    const site = siteSlug();
+    if (!site) return;
+    window.__ihmbVisitPixel = true;
+    function load(src, attrs) {
+      const s = document.createElement("script");
+      s.src = src;
+      s.defer = true;
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          s.setAttribute(k, attrs[k]);
+        });
+      }
+      document.head.appendChild(s);
+      return s;
+    }
+    function loadPixel() {
+      load(HUB + "/js/visit-pixel.js?v=4", { "data-site": site });
+    }
+    if (window.IHMB_VISITS) {
+      loadPixel();
+      return;
+    }
+    const cfg = load(HUB + "/js/visits-config.js?v=4");
+    cfg.onload = loadPixel;
+    cfg.onerror = loadPixel;
+  }
+
   function boot() {
     const root = mountEl();
     if (!root) return;
     paint(root);
+    ensureVisitPixel();
   }
 
   if (document.readyState === "loading") {

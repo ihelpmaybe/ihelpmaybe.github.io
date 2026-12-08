@@ -30,7 +30,7 @@
             <button type="button" class="btn" id="cta-demo-bag">Load demo bag</button>
           </div>
         </div>
-        <details class="card tour-details" ${tourIndex > 0 ? "open" : ""}>
+        <details class="card tour-details" open>
           <summary class="section-title" style="margin:0;cursor:pointer;">New here? 5-step tour</summary>
           <div class="step-row" id="tour-steps" style="margin-top:0.75rem;">
           ${tour
