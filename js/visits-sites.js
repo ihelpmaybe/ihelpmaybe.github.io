@@ -32,6 +32,7 @@ window.IHMB_VISIT_SITES = [
   { slug: "about-crypto", label: "About crypto", path: "/support/about-crypto/" },
   { slug: "hex-com", label: "HEX.COM clone", path: "" },
   { slug: "pulsechain-com", label: "PulseChain.com clone", path: "" },
+  { slug: "hex-calculator", label: "hex calculator", path: "/hex-calculator/" },
   { slug: "cursor-usage", label: "Cursor weekly usage", path: "" },
   { slug: "hex-clout", label: "Hex Clout", path: "" },
   { slug: "perch", label: "Pulse Perch", path: "/pulse-perch/" },
