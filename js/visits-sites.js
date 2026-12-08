@@ -13,6 +13,8 @@ window.IHMB_VISIT_SITES = [
   { slug: "sellhex", label: "SellHEX", path: "/SellHEX/" },
   { slug: "hex-watch", label: "HEX Watch", path: "/hex-watch/" },
   { slug: "hsi-watch", label: "HSI Watch", path: "/HSI-watch/" },
+  { slug: "bake-hex-today", label: "Bake HEX Today", path: "/bake-hex-today/" },
+  { slug: "hsi-today", label: "HSI Today", path: "/hsi-today/" },
   { slug: "chain-brief", label: "Chain Brief", path: "/chain-brief/" },
   { slug: "tip", label: "Tip wallet", path: "/tip-wallet/" },
   { slug: "sandbox", label: "Pulse Sandbox", path: "/pulse-sandbox/" },

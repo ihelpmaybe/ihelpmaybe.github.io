@@ -2,7 +2,7 @@
   "v": 1,
   "hub": "https://ihelpmaybe.github.io/",
   "allApps": "https://ihelpmaybe.github.io/#work",
-  "generatedAt": "2026-12-08T16:53:08.456Z",
+  "generatedAt": "2026-12-08T19:39:26.978Z",
   "sections": [
     {
       "id": "work",
@@ -503,6 +503,52 @@
               "kind": "github",
               "label": "GitHub",
               "href": "https://github.com/ihelpmaybe/ihelpmaybe.github.io/tree/main/hex-channels"
+            }
+          ]
+        },
+        {
+          "id": "bake-hex-today",
+          "visitSlug": "bake-hex-today",
+          "paths": [
+            "/bake-hex-today/"
+          ],
+          "name": "Bake HEX Today",
+          "desc": "View HEX stakes and estimate future income — Ethereum and PulseChain, read-only",
+          "href": "https://ihelpmaybe.github.io/bake-hex-today/",
+          "icon": "/hub-icons/bake-hex-today.svg",
+          "links": [
+            {
+              "kind": "live",
+              "label": "Live",
+              "href": "https://ihelpmaybe.github.io/bake-hex-today/"
+            },
+            {
+              "kind": "github",
+              "label": "GitHub",
+              "href": "https://github.com/ihelpmaybe/bake-hex-today"
+            }
+          ]
+        },
+        {
+          "id": "hsi-today",
+          "visitSlug": "hsi-today",
+          "paths": [
+            "/hsi-today/"
+          ],
+          "name": "HSI Today",
+          "desc": "Read-only HSI viewer and Hedron liquidation auctions — not HSI Watch",
+          "href": "https://ihelpmaybe.github.io/hsi-today/",
+          "icon": "/hub-icons/hsi-today.svg",
+          "links": [
+            {
+              "kind": "live",
+              "label": "Live",
+              "href": "https://ihelpmaybe.github.io/hsi-today/"
+            },
+            {
+              "kind": "github",
+              "label": "GitHub",
+              "href": "https://github.com/ihelpmaybe/hsi-today"
             }
           ]
         }
