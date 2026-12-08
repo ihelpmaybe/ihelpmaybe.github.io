@@ -158,7 +158,18 @@ header {
 }
 .ring { pointer-events: none; }
 @media (max-width: 720px) {
-  #q { position: static; transform: none; width: auto; flex: 1; }
+  header { overflow: hidden; }
+  #q { position: static; transform: none; width: auto; min-width: 0; flex: 1 1 auto; }
+  #chain {
+    min-width: 0;
+    max-width: 42vw;
+    flex: 0 1 auto;
+  }
+  .chain { min-width: 0; flex: 0 1 auto; }
+}
+@media (max-width: 360px) {
+  #chain { max-width: 38vw; padding-left: 22px; font-size: 13px; }
+  #menu { width: 40px; height: 40px; flex: 0 0 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ring animateTransform { display: none; }
