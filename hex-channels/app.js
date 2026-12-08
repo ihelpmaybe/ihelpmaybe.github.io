@@ -143,9 +143,12 @@
 
   function baseStatus() {
     const network = chainEl.value || "All";
-    if (query.trim()) return "Found " + shown.length;
+    if (query.trim()) {
+      if (!shown.length) return "No channels match · try another search";
+      return shown.length + " match" + (shown.length === 1 ? "" : "es");
+    }
     const name = network === "All" ? "All chains" : network;
-    return "Hex Channels · " + name;
+    return "Hex Channels · " + name + " · read-only";
   }
 
   function showStatus() {
@@ -430,7 +433,7 @@
       options.push('<option value="' + esc(c.name) + '">' + esc(c.name) + "</option>");
       buttons.push(
         '<button type="button" data-chain="' + esc(c.name) + '"><span class="name">' +
-          esc(c.name) + '</span><span class="n">' + esc(c.value) + "</span></button>"
+          esc(c.name) + '</span><span class="n">' + c.value + "</span></button>"
       );
     });
     const current = chainEl.value || "All";

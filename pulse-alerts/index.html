@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <style>html,body{background:#000;color:#e8eaed;margin:0;overflow-x:clip;max-width:100%}</style>
+  <title>Pulse Automation — self-host PulseChain alerts</title>
+  <meta name="description" content="PulseChain alerts and automation kits you run yourself. Telegram swap pings, MIT, no hosted bots. Not financial advice." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ihelpmaybe.github.io/pulse-alerts/" />
+  <link rel="sitemap" type="application/xml" href="https://ihelpmaybe.github.io/pulse-alerts/sitemap.xml" />
+  <link rel="icon" href="https://ihelpmaybe.github.io/hub-icons/kit-pulse-alerts.svg" type="image/svg+xml" />
+  <meta property="og:site_name" content="Pulse Automation" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ihelpmaybe.github.io/pulse-alerts/" />
+  <meta property="og:title" content="Pulse Automation — self-host PulseChain alerts" />
+  <meta property="og:description" content="Clone-and-run PulseChain alerts and bots. Telegram swap pings. MIT. Not financial advice." />
+  <meta property="og:image" content="https://ihelpmaybe.github.io/pulse-alerts/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pulse Automation — self-host PulseChain alerts" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pulse Automation — self-host PulseChain alerts" />
+  <meta name="twitter:description" content="Clone-and-run PulseChain alerts and bots. Telegram swap pings. MIT. Not financial advice." />
+  <meta name="twitter:image" content="https://ihelpmaybe.github.io/pulse-alerts/og.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Pulse Automation",
+    "alternateName": "pulse-alerts",
+    "url": "https://ihelpmaybe.github.io/pulse-alerts/",
+    "description": "Self-host PulseChain alerts and automation kits. Telegram swap pings. MIT.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, Linux, macOS",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <style>
+    :root { color-scheme: dark; --bg:#000; --fg:#e8eaed; --muted:#9aa0a6; --acc:#6dcf8a; --line:#2a2f36; --panel:#0c0f13; }
+    body { margin: 0; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); overflow-x: clip; }
+    main {
+      max-width: 52rem;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 1.5rem;
+      display: grid;
+      gap: 1.25rem 2rem;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .brand { grid-column: 1 / -1; }
+    .tag { color: var(--acc); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 0.4rem; }
+    h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+    .lede { color: var(--muted); margin: 0; max-width: 42rem; }
+    p, li { color: var(--muted); }
+    strong { color: var(--fg); }
+    code, pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+    code { padding: 0.1em 0.35em; font-size: 0.9em; word-break: break-word; }
+    pre { margin: 0; padding: 0.9rem 1rem; overflow-x: auto; max-width: 100%; color: var(--fg); white-space: pre-wrap; word-break: break-word; }
+    a { color: var(--acc); overflow-wrap: anywhere; }
+    .panel { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 1rem 1.1rem; }
+    ol { margin: 0; padding-left: 1.2rem; }
+    .panel h2 { margin: 0 0 0.65rem; font-size: 0.95rem; color: var(--fg); font-weight: 600; }
+    .foot { grid-column: 1 / -1; margin: 0; font-size: 0.92rem; }
+    #ihmb-footer { margin-top: 0.5rem; }
+    @media (max-width: 720px) {
+      main { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 0.85rem 1rem; }
+    }
+    @media (max-width: 300px) {
+      main { padding: 1rem 0.6rem 0.75rem; }
+      h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body data-ihmb-site="pulse-alerts">
+  <main>
+    <header class="brand">
+      <p class="tag">MIT · alerts · bots · your machine</p>
+      <h1>Pulse Automation</h1>
+      <p class="lede">Self-host PulseChain alerts and bots. Start with swap pings, grow the kit. No account with us. Not financial advice.</p>
+    </header>
+    <section class="panel" aria-labelledby="run-h">
+      <h2 id="run-h">First bot — swap alerts</h2>
+      <ol>
+        <li>Clone <a href="https://github.com/ihelpmaybe/pulse-alerts">Pulse Automation</a></li>
+        <li>Windows: double-click <strong>SETUP.cmd</strong></li>
+        <li>Put BotFather token + chat id in <code>config.env</code></li>
+        <li>Double-click <strong>START.cmd</strong></li>
+      </ol>
+    </section>
+    <section class="panel" aria-labelledby="prove-h">
+      <h2 id="prove-h">Prove the feed (no Telegram)</h2>
+      <pre>python alert.py --dry-run --once</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.9rem">Also: <code>catalog/</code> · <code>bots/</code> · <code>ideas/</code> · <code>teach/</code></p>
+    </section>
+    <p class="foot"><a href="https://github.com/ihelpmaybe/pulse-alerts">github.com/ihelpmaybe/pulse-alerts</a> · <a href="https://ihelpmaybe.github.io/">hub</a> · you run the bots</p>
+  </main>
+  <div id="ihmb-footer"></div>
+  <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=4" />
+  <script src="https://ihelpmaybe.github.io/footer.js?v=4" defer></script>
+  <script src="https://ihelpmaybe.github.io/js/visits-config.js"></script>
+  <script src="https://ihelpmaybe.github.io/js/visit-pixel.js" data-site="pulse-alerts" defer></script>
+</body>
+</html>
