@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; form-action 'self'; script-src 'self' https://ihelpmaybe.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://ihelpmaybe.github.io; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; img-src 'self' data: https://ihelpmaybe.github.io https://script.google.com; upgrade-insecure-requests"
+    />
+    <title>Hex Clout — HEX starter desk</title>
+    <meta
+      name="description"
+      content="Hex Clout — unofficial HEX starter desk. Desktop-first read-only portfolio and lessons. Not financial advice."
+    />
+    <!--
+      Pages toggle: this repository stays noindex until the hub mirror is published.
+      scripts/sync-to-hub.ps1 rewrites this robots meta on the hub copy only to index, follow.
+      404.html stays noindex. Canonical is already the planned public URL.
+    -->
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ihelpmaybe.github.io/hex-clout/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hex Clout" />
+    <meta property="og:title" content="Hex Clout — HEX starter desk" />
+    <meta
+      property="og:description"
+      content="Unofficial HEX starter desk. Tour, read-only portfolio, honest demo shells. Not financial advice."
+    />
+    <meta property="og:url" content="https://ihelpmaybe.github.io/hex-clout/" />
+    <meta property="og:image" content="https://ihelpmaybe.github.io/hex-clout/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hex Clout — HEX starter desk" />
+    <meta
+      name="twitter:description"
+      content="Unofficial HEX starter desk. Tour, read-only portfolio, honest demo shells."
+    />
+    <meta name="twitter:image" content="https://ihelpmaybe.github.io/hex-clout/og.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Hex Clout",
+        "url": "https://ihelpmaybe.github.io/hex-clout/",
+        "alternateName": "Hex Clout HEX desk",
+        "description": "Unofficial HEX starter desk with read-only portfolio RPC and honest demo shells.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "Requires JavaScript. Network for public RPC and fonts.",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <style>
+      html,
+      body {
+        background: #000;
+        color: #fff;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts: rotating CSS — no practical SRI pin; disclosed in SECURITY.md -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Russo+One&display=swap"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/app.css?v=14" />
+    <link rel="stylesheet" href="css/desktop.css?v=14" />
+  </head>
+  <body data-ihmb-site="hex-clout">
+    <div class="shell desktop-nav-dense">
+      <header class="topbar" role="banner">
+        <div class="brand">
+          <div class="logo">Hex <span class="mark">Clout</span></div>
+          <span class="sub">unofficial desk</span>
+        </div>
+        <nav class="primary-nav" aria-label="Primary">
+          <button type="button" data-nav="start">Start</button>
+          <button type="button" data-nav="portfolio">Portfolio</button>
+          <button type="button" data-nav="market">Market</button>
+          <button type="button" data-nav="buy" data-nav-advanced>Buy</button>
+          <button type="button" data-nav="stake">Stake</button>
+          <button type="button" data-nav="learn">Learn</button>
+          <button type="button" data-nav="ladder" data-nav-advanced>Ladder</button>
+          <button type="button" data-nav="support">Support</button>
+        </nav>
+        <div class="top-actions">
+          <span class="chip dot" id="mode-chip" title="Guide mode hides advanced nav">Guide mode</span>
+          <button type="button" class="icon-btn" data-nav="settings" title="Settings" aria-label="Settings">⚙</button>
+          <button
+            type="button"
+            class="icon-btn menu-btn"
+            id="menu-btn"
+            title="Menu"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="drawer"
+          >
+            ☰
+          </button>
+        </div>
+      </header>
+
+      <main role="main">
+        <section class="page" data-view="start"></section>
+        <section class="page hidden" data-view="portfolio"></section>
+        <section class="page hidden" data-view="market"></section>
+        <section class="page hidden" data-view="buy"></section>
+        <section class="page hidden" data-view="stake"></section>
+        <section class="page hidden" data-view="swap"></section>
+        <section class="page hidden" data-view="news"></section>
+        <section class="page hidden" data-view="learn"></section>
+        <section class="page hidden" data-view="ladder"></section>
+        <section class="page hidden" data-view="leagues"></section>
+        <section class="page hidden" data-view="support"></section>
+        <section class="page hidden" data-view="settings"></section>
+        <p class="foot" role="note">
+          Hex Clout · desktop-first HEX starter desk · demo or live read-only data · not financial advice
+        </p>
+      </main>
+    </div>
+
+    <div id="ihmb-footer" role="contentinfo"></div>
+    <script
+      src="https://ihelpmaybe.github.io/footer.js"
+      defer
+      crossorigin="anonymous"
+      integrity="sha384-RGxrVItPTfFQ42Fr0MC2WV9MbM6XeSizD6/Mm0MQeMQRLXsLPlUY7DcnW7LRPdFM"
+    ></script>
+
+    <nav class="mobile-nav" aria-label="Mobile">
+      <button type="button" data-nav="start"><span class="ic">★</span>Start</button>
+      <button type="button" data-nav="portfolio"><span class="ic">◎</span>Bag</button>
+      <button type="button" data-nav="market"><span class="ic">▤</span>Market</button>
+      <button type="button" data-nav="learn"><span class="ic">📚</span>Learn</button>
+      <button type="button" data-nav="settings"><span class="ic">⚙</span>Settings</button>
+    </nav>
+
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-panel">
+        <strong style="margin-bottom: 0.5rem">More</strong>
+        <button type="button" data-nav="buy" data-nav-advanced>Buy</button>
+        <button type="button" data-nav="stake">Stake</button>
+        <button type="button" data-nav="learn">Learn</button>
+        <button type="button" data-nav="ladder" data-nav-advanced>Ladder</button>
+        <button type="button" data-nav="support">Support</button>
+        <button type="button" data-nav="settings">Settings</button>
+      </div>
+    </div>
+
+    <script src="js/format.js?v=14"></script>
+    <script src="js/data.js?v=14"></script>
+    <script src="js/chain.js?v=14"></script>
+    <script src="js/stakeIo.js?v=14"></script>
+    <script src="js/prices.js?v=14"></script>
+    <script src="js/stakeMath.js?v=14"></script>
+    <script src="js/wallet.js?v=14"></script>
+    <script src="js/hexDays.js?v=14"></script>
+    <script src="js/learnContent.js?v=14"></script>
+    <script src="js/chartSeries.js?v=14"></script>
+    <script src="js/supportContent.js?v=14"></script>
+    <script src="js/views/portfolioPaint.js?v=14"></script>
+    <script src="js/views/startView.js?v=14"></script>
+    <script src="js/views/portfolioView.js?v=14"></script>
+    <script src="js/views/marketView.js?v=14"></script>
+    <script src="js/views/stakeViews.js?v=14"></script>
+    <script src="js/views/shellViews.js?v=14"></script>
+    <script src="js/views/infoViews.js?v=14"></script>
+    <script src="js/app.js?v=14"></script>
+  </body>
+</html>

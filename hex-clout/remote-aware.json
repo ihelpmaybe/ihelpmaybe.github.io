@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "hex-clout",
+  "name": "Hex Clout",
+  "visit_slug": "hex-clout",
+  "public": false,
+  "repo": null,
+  "faces": [
+    { "role": "local", "url": "http://127.0.0.1:5179/" },
+    { "role": "hub", "url": "https://ihelpmaybe.github.io/hex-clout/" }
+  ],
+  "health_url": null,
+  "dependabot": false,
+  "dependabot_reason": "Static HTML, CSS, and vanilla JavaScript. No package.json and no GitHub Actions workflow in this tree. Updates are manual file edits.",
+  "package_dirs": [],
+  "footer": true,
+  "analytics": false,
+  "sealed": false,
+  "notes": "Static desk. Footer is mounted with visit slug hex-clout. The hub face is the planned public URL and returns 404 until the mirror is pushed. Keep public false until that URL returns 200, then set public true. Keep analytics false until the visit pixel is confirmed on the live face. health_url is null because there is no server. The local face is loopback only. The folder on disk may be named primer. No npm package roots."
+}

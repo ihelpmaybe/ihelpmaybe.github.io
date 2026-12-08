@@ -1,0 +1,5 @@
+# Hex Clout — public Pages mirror
+# 404.html stays noindex via its own meta tag.
+# There is no private /ops path on this static face.
+User-agent: *
+Allow: /

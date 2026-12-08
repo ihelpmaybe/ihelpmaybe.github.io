@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Planned public URL. Not served until the hub mirror is published.
+       Product-tree robots.txt disallows crawling until scripts/sync-to-hub.ps1
+       writes the Pages robots file on the hub copy. -->
+  <url>
+    <loc>https://ihelpmaybe.github.io/hex-clout/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

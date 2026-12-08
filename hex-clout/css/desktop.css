@@ -1,0 +1,354 @@
+/* Hex Clout HEX desk — desktop / ultrawide helpers (load after app.css) */
+
+/* —— Shell width tokens (additive) —— */
+@media (min-width: 1200px) {
+  :root {
+    --shell: min(1560px, calc(100% - 2.75rem));
+    --desktop-nav-gap: 0.12rem;
+    --desktop-card-hover-bg: var(--bg-card-2);
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --shell: min(1720px, calc(100% - 3.25rem));
+    --desktop-nav-gap: 0.08rem;
+  }
+}
+
+@media (min-width: 2000px) {
+  :root {
+    --shell: min(1840px, calc(100% - 3.5rem));
+  }
+}
+
+/* —— Denser top nav (ultrawide) —— */
+@media (min-width: 1200px) {
+  .topbar {
+    padding: 0.65rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .topbar.nav-dense,
+  .shell.desktop-nav-dense .topbar {
+    padding: 0.55rem 0.9rem;
+  }
+
+  .primary-nav {
+    gap: var(--desktop-nav-gap, 0.12rem);
+  }
+
+  .primary-nav button {
+    padding: 0.42rem 0.62rem;
+    font-size: 0.86rem;
+    border-radius: 8px;
+  }
+
+  .top-actions {
+    gap: 0.35rem;
+  }
+
+  .brand {
+    min-width: 8.5rem;
+    gap: 0.45rem;
+  }
+
+  .brand .sub {
+    font-size: 0.72rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .primary-nav button {
+    padding: 0.4rem 0.58rem;
+    font-size: 0.84rem;
+    letter-spacing: 0.01em;
+  }
+
+  .chip {
+    padding: 0.3rem 0.62rem;
+    font-size: 0.74rem;
+  }
+}
+
+/* —— Subtle card hover (desktop only; no glow stacks) —— */
+@media (min-width: 1200px) {
+  .card,
+  .list-row,
+  .stat {
+    transition:
+      border-color 0.16s ease,
+      background-color 0.16s ease,
+      transform 0.16s ease;
+  }
+
+  .card:hover,
+  .card-interactive:hover,
+  .list-row:hover,
+  .stat:hover {
+    border-color: rgba(255, 255, 255, 0.13);
+    background: var(--desktop-card-hover-bg, var(--bg-card-2));
+    transform: translateY(-1px);
+  }
+
+  .card.gradient:hover {
+    border-color: rgba(255, 90, 54, 0.38);
+    background: linear-gradient(135deg, rgba(255, 90, 54, 0.2), rgba(217, 44, 176, 0.14));
+  }
+
+  .card:active,
+  .list-row:active {
+    transform: translateY(0);
+  }
+
+  button.card:hover {
+    cursor: pointer;
+  }
+}
+
+/* —— Portfolio: stakes multi-column grid —— */
+.stakes-grid {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1200px) {
+  .stakes-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.7rem;
+  }
+
+  .stakes-grid .list-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+    padding: 0.85rem 0.9rem;
+  }
+
+  .stakes-grid .list-row .meta {
+    width: 100%;
+  }
+
+  .stakes-grid .list-row .v {
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+    padding-top: 0.15rem;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (min-width: 1600px) {
+  .stakes-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .stakes-grid--dense {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.62rem;
+  }
+}
+
+/* Portfolio page: widen summary + stakes band when desktop.css is linked */
+@media (min-width: 1200px) {
+  [data-view="portfolio"] > .grid-2 {
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  [data-view="portfolio"] > .grid-4 {
+    gap: 0.75rem;
+  }
+
+  [data-view="portfolio"] .stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  [data-view="portfolio"] > .grid-2 {
+    grid-template-columns: minmax(0, 1.2fr) minmax(360px, 1fr);
+  }
+}
+
+/* —— Market: two-pane board helpers —— */
+.market-board {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+}
+
+.market-board__chart {
+  min-width: 0;
+}
+
+.market-board__side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.market-board__tickers {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+@media (min-width: 1200px) {
+  .market-board {
+    grid-template-columns: minmax(0, 1.42fr) minmax(280px, 0.88fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .market-board__tickers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .market-board .chart-box.tall {
+    height: min(320px, 42vh);
+  }
+
+  /* Existing market markup (grid-2) — same split without wrapper */
+  [data-view="market"] > .grid-2 {
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  [data-view="market"] .grid-auto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .market-board {
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 0.92fr);
+  }
+
+  .market-board__tickers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-view="market"] > .grid-2 {
+    grid-template-columns: minmax(0, 1.58fr) minmax(340px, 0.9fr);
+  }
+
+  [data-view="market"] .chart-box.tall {
+    height: min(360px, 46vh);
+  }
+}
+
+/* —— Page head breathing room on wide panels —— */
+@media (min-width: 1200px) {
+  .page-head {
+    margin-bottom: 1.15rem;
+  }
+
+  .section-title {
+    margin: 1.25rem 0 0.7rem;
+  }
+}
+
+/* —— Learn: cards beside the open article —— */
+@media (min-width: 1100px) {
+  .learn-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: 1rem;
+  }
+
+  .learn-detail {
+    position: sticky;
+    top: 5.1rem;
+    max-height: calc(100vh - 6.4rem);
+    overflow: auto;
+  }
+
+  .learn-cards {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+/* —— Ultrawide: shell + peer grids + hub footer —— */
+@media (min-width: 1200px) {
+  .shell {
+    padding-bottom: 1.85rem;
+  }
+
+  .page {
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 0.85rem;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .grid-auto {
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 0.92rem 0.95rem;
+  }
+
+  #ihmb-footer {
+    margin-top: 0.65rem;
+    padding-top: 1.15rem;
+    padding-bottom: 1.35rem;
+  }
+
+  body:has(#ihmb-footer:not(:empty)) .shell {
+    padding-bottom: 0.45rem;
+  }
+
+  body:has(#ihmb-footer:not(:empty)) #ihmb-footer {
+    margin-top: 0;
+    padding-top: 0.4rem;
+  }
+
+  .mode-strip {
+    margin-bottom: 1rem;
+  }
+
+  #ihmb-footer .ihmb-footer,
+  #ihmb-footer [class*="ihmb"] {
+    background: transparent;
+    color: var(--ihmb-footer-fg);
+  }
+}
+
+@media (min-width: 1600px) {
+  .grid-auto {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.7rem;
+  }
+
+  .grid-4 {
+    gap: 0.7rem;
+  }
+
+  .stat-grid {
+    gap: 0.55rem;
+  }
+
+  .list-row {
+    padding: 0.7rem 0.8rem;
+  }
+}
+
+@media (min-width: 2000px) {
+  .grid-auto {
+    grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
+    gap: 0.65rem;
+  }
+}
