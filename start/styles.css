@@ -2,7 +2,7 @@
   color-scheme: dark;
   --bg: #000;
   --ink: #e8e8e8;
-  --mute: #8a8a96;
+  --mute: #b6b6c2;
   --line: rgba(255, 255, 255, 0.12);
   --chip: #1a1a22;
   --accent: #ff3d8a;
@@ -208,7 +208,7 @@ a {
   flex: 0 0 auto;
   font-size: 0.62rem;
   letter-spacing: 0.03em;
-  color: var(--mute);
+  color: #c8c8d4;
   text-decoration: none;
   padding: 0.35rem 0.4rem;
   min-height: 40px;
@@ -217,12 +217,10 @@ a {
   align-items: center;
   justify-content: center;
   border-radius: 3px;
-  opacity: 0.55;
 }
 
 .lane .row:hover a.gh,
 .lane a.gh:focus {
-  opacity: 1;
   color: var(--ink);
   background: rgba(255, 255, 255, 0.06);
 }

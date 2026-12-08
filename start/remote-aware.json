@@ -3,10 +3,10 @@
   "name": "ihelpmaybe Start",
   "public": true,
   "summary": "Dense directory of ihelpmaybe product faces. Not the brand hub splash.",
-  "repo": "https://github.com/ihelpmaybe/ihmb-start",
+  "repo": null,
   "faces": [
     "https://ihelpmaybe.github.io/start/"
   ],
   "health_url": null,
-  "notes": "Static Pages face under /start/. Catalog JSON beside the face. No always-on service."
+  "notes": "Canonical face lives on hub Pages /start/. No separate public GitHub product remote yet."
 }
