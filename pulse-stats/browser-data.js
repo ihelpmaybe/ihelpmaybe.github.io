@@ -309,7 +309,7 @@ export async function browserGas() {
 }
 
 export async function browserHex() {
-  const daySel = "0x5487dc18"; // currentDay()
+  const daySel = "0x5c9302c9"; // currentDay()
   const supplySel = "0x18160ddd"; // totalSupply()
   const [dayHit, supplyHit, dex] = await Promise.all([
     rpc("eth_call", [{ to: HEX, data: daySel }, "latest"]),
@@ -416,13 +416,15 @@ export async function browserValidators() {
       finalizedEpoch: fin?.data?.finalized?.epoch ?? snap?.finalizedEpoch ?? null,
     },
     activeValidators: snap?.activeValidators ?? null,
+    totalStakedPlsApprox: snap?.totalStakedPlsApprox ?? null,
+    stakingAprPct: snap?.stakingAprPct ?? null,
+    aprMethod: snap?.aprMethod || null,
     snapshotAt: snap?.fetchedAt || null,
-    stakingAprPct: null,
     launchpadUrl: "https://launchpad.pulsechain.com/",
     fetchedAt: new Date().toISOString(),
     limitations: [
-      "Active count from committed snapshot (full validator list is too large for the browser).",
-      "Staking APR null until a public rewards series exists.",
+      "Active count + APR estimate from committed snapshot (full validator list is too large for the browser).",
+      "APR uses Ethereum consensus base-reward math on Pulse effective balances.",
     ],
   };
 }
@@ -508,14 +510,83 @@ export async function browserLeagues({ symbol = "HEX" } = {}) {
   };
 }
 
+async function browserGlobalUnlock({ daysAhead = 90 } = {}) {
+  const HEX_G = "https://graph.pulsechain.com/subgraphs/name/pulsechain/hex";
+  const dayHit = await rpc("eth_call", [{ to: HEX, data: "0x5c9302c9" }, "latest"]);
+  const currentDay = Number(BigInt(dayHit.result));
+  const endCap = currentDay + Math.max(14, Math.min(daysAhead, 180));
+  const buckets = new Map();
+  let openRows = 0;
+  let scanned = 0;
+  let cursor = currentDay;
+  while (cursor <= endCap) {
+    const winEnd = Math.min(cursor + 10, endCap);
+    let skip = 0;
+    for (;;) {
+      const q = `{ stakeStarts(first:1000, skip:${skip}, where:{endDay_gte:${cursor}, endDay_lte:${winEnd}}, orderBy:endDay) { endDay stakedHearts stakeEnd { id } } }`;
+      let graph;
+      try {
+        graph = await jpost(HEX_G, { query: q });
+      } catch {
+        break;
+      }
+      if (graph.errors?.length) break;
+      const rows = graph.data?.stakeStarts || [];
+      scanned += rows.length;
+      for (const r of rows) {
+        if (r.stakeEnd) continue;
+        openRows += 1;
+        const d = Number(r.endDay);
+        buckets.set(d, (buckets.get(d) || 0) + Number(r.stakedHearts) / 1e8);
+      }
+      if (rows.length < 1000) break;
+      skip += 1000;
+      if (skip > 8000) break;
+    }
+    cursor = winEnd + 1;
+  }
+  const series = [...buckets.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([endDay, hexAmount]) => ({
+      endDay,
+      daysLeft: Math.max(0, endDay - currentDay),
+      hexAmount,
+    }));
+  let priceUsd = null;
+  try {
+    const dex = await jget(`${DEX}/tokens/${HEX}`);
+    const top = pickPulse(dex.pairs);
+    priceUsd = top?.priceUsd != null ? Number(top.priceUsd) : null;
+  } catch {
+    /* optional */
+  }
+  return {
+    ok: true,
+    mode: "global",
+    source: "browser-hex-subgraph",
+    currentDay,
+    daysAhead: endCap - currentDay,
+    openStakeSamples: openRows,
+    scannedRows: scanned,
+    priceUsd,
+    series,
+    totalHexEnding: series.reduce((s, r) => s + r.hexAmount, 0),
+    totalUsdEnding:
+      priceUsd != null ? series.reduce((s, r) => s + r.hexAmount * priceUsd, 0) : null,
+    fetchedAt: new Date().toISOString(),
+    limitations: ["Global open-stake buckets from public pulsechain/hex subgraph."],
+  };
+}
+
 export async function browserHexStakesEnding({ address } = {}) {
+  if (!address) return browserGlobalUnlock();
   if (!/^0x[a-fA-F0-9]{40}$/.test(String(address || ""))) {
-    return { ok: false, error: "Pass ?address=0x…", fetchedAt: new Date().toISOString() };
+    return { ok: false, error: "Pass ?address=0x… or omit for global", fetchedAt: new Date().toISOString() };
   }
   const addr = address.toLowerCase();
   const pad = (a) => a.replace(/^0x/, "").padStart(64, "0");
   const padU = (n) => BigInt(n).toString(16).padStart(64, "0");
-  const dayHit = await rpc("eth_call", [{ to: HEX, data: "0x5487dc18" }, "latest"]);
+  const dayHit = await rpc("eth_call", [{ to: HEX, data: "0x5c9302c9" }, "latest"]);
   const currentDay = Number(BigInt(dayHit.result));
   const countHit = await rpc("eth_call", [
     { to: HEX, data: `0x33060d90${pad(addr)}` },
@@ -552,6 +623,7 @@ export async function browserHexStakesEnding({ address } = {}) {
   stakes.sort((a, b) => a.daysLeft - b.daysLeft || a.endDay - b.endDay);
   return {
     ok: true,
+    mode: "address",
     source: "browser-hex-stakeLists",
     address: addr,
     currentDay,
@@ -559,7 +631,7 @@ export async function browserHexStakesEnding({ address } = {}) {
     shown: stakes.length,
     stakes,
     fetchedAt: new Date().toISOString(),
-    limitations: ["Per-address on-chain calendar — not a global unlock heat-map."],
+    limitations: ["Per-address on-chain calendar."],
   };
 }
 

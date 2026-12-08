@@ -1,5 +1,5 @@
 /** Page painters — original UI, peer IA */
-import { money, compact, priceFmt, pct, num, esc, sparkline } from "./fmt.js";
+import { money, compact, priceFmt, pct, num, esc, sparkline, barSpark } from "./fmt.js";
 
 let go = (tab) => {
   location.hash = tab;
@@ -455,13 +455,15 @@ export function paintValidators(root, data) {
       ["Head slot", b.headSlot != null ? esc(String(b.headSlot)) : "—"],
       ["Finalized epoch", b.finalizedEpoch != null ? esc(String(b.finalizedEpoch)) : "—"],
       ["Syncing", b.syncing == null ? "—" : b.syncing ? "yes" : "no"],
-      ["Staking APR", data.stakingAprPct == null ? "null" : pct(data.stakingAprPct)],
+      ["Staking APR (est.)", data.stakingAprPct == null ? "—" : pct(data.stakingAprPct)],
+      ["Staked PLS (approx)", data.totalStakedPlsApprox != null ? compact(data.totalStakedPlsApprox) : "—"],
       ["Deposit (PLS)", data.depositBalancePls != null ? compact(data.depositBalancePls) : "—"],
       ["Snapshot", data.snapshotAt ? esc(String(data.snapshotAt).slice(0, 19)) : "—"],
     ])}
     <div class="panel"><h3>Node</h3>
       <div class="row"><span>Version</span><strong>${esc(b.version || "—")}</strong></div>
       <div class="row"><span>Endpoint</span><strong>${esc(b.base || "—")}</strong></div>
+      <div class="row"><span>APR method</span><strong>${esc(data.aprMethod || "—")}</strong></div>
     </div>
     <div class="cta-row" style="margin-top:1rem">
       <a class="hero-cta-btn hero-cta-btn--primary" href="${esc(data.launchpadUrl || "https://launchpad.pulsechain.com/")}" target="_blank" rel="noopener noreferrer">Open Launchpad</a>
@@ -472,38 +474,70 @@ export function paintValidators(root, data) {
 
 export function paintHexStakesEnding(root, data, { onLookup } = {}) {
   const addr = data.address || "";
-  const rows = (data.stakes || [])
+  const isGlobal = data.mode === "global" || (!!data.series && !data.stakes);
+  const stakeRows = (data.stakes || [])
     .map(
       (s) =>
         `<tr><td class="num">${s.stakeId}</td><td class="num">${compact(s.stakedHex)}</td><td class="num">${num(s.lockedDay, 0)}</td><td class="num">${num(s.endDay, 0)}</td><td class="num">${num(s.daysLeft, 0)}</td><td>${esc(s.status)}</td></tr>`,
     )
     .join("");
+  const seriesRows = (data.series || [])
+    .slice(0, 60)
+    .map(
+      (s) =>
+        `<tr><td class="num">${num(s.endDay, 0)}</td><td class="num">${num(s.daysLeft, 0)}</td><td class="num">${compact(s.hexAmount)}</td><td class="num">${data.priceUsd != null ? money(s.hexAmount * data.priceUsd, 0) : "—"}</td></tr>`,
+    )
+    .join("");
+  const bars = barSpark((data.series || []).map((s) => s.hexAmount), { fill: "#ffcc00" });
+
+  let body = "";
+  if (data.ok && isGlobal) {
+    body = `${kpiGrid([
+      ["Current HEX day", num(data.currentDay, 0)],
+      ["Days ahead", num(data.daysAhead, 0)],
+      ["Open samples", compact(data.openStakeSamples)],
+      ["HEX ending", compact(data.totalHexEnding)],
+      ["USD ending", money(data.totalUsdEnding, 0)],
+      ["Spot", priceFmt(data.priceUsd)],
+    ])}
+    <div class="panel"><h3>Unlock heat (HEX / end day)</h3>${bars || "<p class='meta'>No series</p>"}</div>
+    <div class="panel table-wrap"><h3>Buckets</h3>
+      <table><thead><tr><th class="num">End day</th><th class="num">Days left</th><th class="num">HEX</th><th class="num">USD</th></tr></thead>
+      <tbody>${seriesRows || "<tr><td colspan=4>Empty window</td></tr>"}</tbody></table>
+    </div>
+    ${limitationsBox(data.limitations)}`;
+  } else if (data.ok) {
+    body = `${kpiGrid([
+      ["Current HEX day", num(data.currentDay, 0)],
+      ["Stake count", num(data.stakeCount, 0)],
+      ["Shown", num(data.shown, 0)],
+      ["Spot", priceFmt(data.priceUsd)],
+    ])}
+    <div class="panel table-wrap"><h3>Unlock calendar</h3>
+      <table><thead><tr><th class="num">ID</th><th class="num">HEX</th><th class="num">Locked</th><th class="num">End day</th><th class="num">Days left</th><th>Status</th></tr></thead>
+      <tbody>${stakeRows || "<tr><td colspan=6>No open stakes</td></tr>"}</tbody></table>
+    </div>
+    ${limitationsBox(data.limitations)}`;
+  } else {
+    body = `<div class="soon-box"><h3>${esc(data.error || "Loading…")}</h3></div>`;
+  }
+
   root.innerHTML = pageShell(
     "HEX Stakes Ending",
     data.ok ? "live" : "gap",
-    data.ok ? `Day ${num(data.currentDay, 0)} · ${num(data.stakeCount, 0)} stakes` : "Lookup a staker",
+    isGlobal
+      ? `Global unlock · day ${num(data.currentDay, 0)}`
+      : data.ok
+        ? `Address · day ${num(data.currentDay, 0)}`
+        : "Global + address lookup",
     `<form class="addr-form" id="hex-end-form">
-      <label class="rpc-label" for="hex-end-addr">Staker address</label>
+      <label class="rpc-label" for="hex-end-addr">Optional staker (blank = global)</label>
       <div class="addr-row">
-        <input id="hex-end-addr" type="text" spellcheck="false" placeholder="0x…" value="${esc(addr)}" />
-        <button type="submit" class="rpc-btn rpc-btn-primary">Load stakes</button>
+        <input id="hex-end-addr" type="text" spellcheck="false" placeholder="0x… or leave blank" value="${esc(addr)}" />
+        <button type="submit" class="rpc-btn rpc-btn-primary">Load</button>
       </div>
     </form>
-    ${
-      data.ok
-        ? `${kpiGrid([
-            ["Current HEX day", num(data.currentDay, 0)],
-            ["Stake count", num(data.stakeCount, 0)],
-            ["Shown", num(data.shown, 0)],
-            ["Spot", priceFmt(data.priceUsd)],
-          ])}
-          <div class="panel table-wrap"><h3>Unlock calendar</h3>
-            <table><thead><tr><th class="num">ID</th><th class="num">HEX</th><th class="num">Locked</th><th class="num">End day</th><th class="num">Days left</th><th>Status</th></tr></thead>
-            <tbody>${rows || "<tr><td colspan=6>No open stakes</td></tr>"}</tbody></table>
-          </div>
-          ${limitationsBox(data.limitations)}`
-        : `<div class="soon-box"><h3>${esc(data.error || "Enter an address")}</h3><p>On-chain stakeLists only — no closed unlock indexer.</p></div>`
-    }`,
+    ${body}`,
   );
   root.querySelector("#hex-end-form")?.addEventListener("submit", (e) => {
     e.preventDefault();

@@ -74,9 +74,10 @@ async function render() {
     if (id === "token-intel") return paint.paintTokenIntel(root);
     if (id === "hex-stakes-ending") {
       const address = params.get("address");
-      const data = address
-        ? await getJson(`/api/hex-stakes-ending?address=${encodeURIComponent(address)}`)
-        : { ok: false, error: "Enter a PulseChain staker address" };
+      const path = address
+        ? `/api/hex-stakes-ending?address=${encodeURIComponent(address)}`
+        : "/api/hex-stakes-ending";
+      const data = await getJson(path);
       return paint.paintHexStakesEnding(root, data, {
         onLookup: (a) => {
           location.hash = a ? `hex-stakes-ending?address=${encodeURIComponent(a)}` : "hex-stakes-ending";

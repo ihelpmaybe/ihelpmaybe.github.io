@@ -62,3 +62,21 @@ export function sparkline(values, { w = 220, h = 48, stroke = "#00d4ff" } = {}) 
     .join(" ");
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline fill="none" stroke="${stroke}" stroke-width="2" points="${pts}"/></svg>`;
 }
+
+/** Compact SVG bar series (e.g. unlock heat). */
+export function barSpark(values, { w = 420, h = 64, fill = "#e619e6" } = {}) {
+  const nums = (values || []).map(Number).filter((n) => Number.isFinite(n) && n >= 0);
+  if (!nums.length) return "";
+  const max = Math.max(...nums, 1);
+  const gap = 1;
+  const bw = Math.max(2, (w - gap * nums.length) / nums.length);
+  const rects = nums
+    .map((n, i) => {
+      const bh = Math.max(1, (n / max) * (h - 4));
+      const x = i * (bw + gap);
+      const y = h - bh;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${fill}" opacity="0.85"/>`;
+    })
+    .join("");
+  return `<svg class="spark bars" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${rects}</svg>`;
+}
