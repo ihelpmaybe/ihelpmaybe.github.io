@@ -1,10 +1,10 @@
 /** Page painters — original UI, peer IA */
-import { money, compact, priceFmt, pct, num, esc } from "./fmt.js";
+import { money, compact, priceFmt, pct, num, esc, sparkline } from "./fmt.js";
 
 let go = (tab) => {
   location.hash = tab;
 };
-let openRpc = () => openRpc();
+let openRpc = () => document.getElementById("btn-rpc")?.click();
 
 export function setNavHooks({ go: g, openRpc: o } = {}) {
   if (g) go = g;
@@ -340,9 +340,11 @@ export function paintBridge(root, data) {
 }
 
 export function paintPulsex(root, data) {
+  const chron = [...(data.days || [])].reverse();
+  const spark = sparkline(chron.map((d) => d.volumeUsd), { stroke: "#e619e6" });
   const dayRows = (data.days || [])
-    .slice(0, 10)
-    .map((d) => `<tr><td>${d.date || "—"}</td><td class="num">${money(d.volumeUsd, 0)}</td><td class="num">${money(d.tvlUsd, 0)}</td></tr>`)
+    .slice(0, 14)
+    .map((d) => `<tr><td>${esc(d.date || "—")}</td><td class="num">${money(d.volumeUsd, 0)}</td><td class="num">${money(d.tvlUsd, 0)}</td></tr>`)
     .join("");
   root.innerHTML = pageShell(
     "PulseX Stats",
@@ -354,8 +356,9 @@ export function paintPulsex(root, data) {
       ["Pairs", num(data.pairCount, 0)],
       ["Transactions", compact(data.txCount)],
       ["All-time volume", money(data.volumeAllTimeUsd, 0)],
-      ["Factory", data.factoryId ? `${data.factoryId.slice(0, 8)}…` : "—"],
+      ["Factory", data.factoryId ? `${esc(data.factoryId.slice(0, 8))}…` : "—"],
     ])}
+    <div class="panel"><h3>Volume spark (14d)</h3>${spark || "<p class='meta'>No series</p>"}</div>
     <div class="panel table-wrap"><h3>Daily volume</h3>
       <table><thead><tr><th>Date</th><th class="num">Volume</th><th class="num">TVL</th></tr></thead><tbody>${dayRows}</tbody></table>
     </div>
@@ -368,16 +371,16 @@ export function paintPlsx(root, data) {
   root.innerHTML = pageShell(
     "PLSX Supply",
     "live",
-    "PulseX subgraph + DexScreener",
+    "Subgraph + Dex + 0xdead burn sink",
     `${kpiGrid([
       ["Price", priceFmt(data.priceUsd)],
       ["24h", `<span class="${up ? "up" : "down"}">${pct(data.change24h)}</span>`],
       ["Supply", compact(data.totalSupply)],
+      ["Burned (0xdead)", compact(data.burnedPlsx)],
+      ["Burned USD", money(data.burnedUsd, 0)],
       ["Liquidity", money(data.liquidityUsd, 0)],
       ["Vol 24h", money(data.volume24h, 0)],
       ["Market cap", money(data.marketCap ?? data.fdv, 0)],
-      ["Derived PLS", num(data.derivedPls, 4)],
-      ["Trade vol (graph)", money(data.tradeVolumeUsd, 0)],
     ])}
     <button type="button" class="chart-toggle" id="plsx-chart-btn" ${data.embedUrl ? "" : "disabled"}>${data.embedUrl ? "Show Chart" : "Chart unavailable"}</button>
     <div class="chart-frame" id="plsx-chart-frame" data-src="${data.embedUrl || ""}"></div>
@@ -437,25 +440,72 @@ export function paintLiquidity(root, data) {
 }
 
 export function paintValidators(root, data) {
-  const probes = (data.beacon?.probes || [])
-    .map((p) => `<div class="row"><span>${p.base}</span><strong>${p.ok ? "up" : p.status || p.error || "down"}</strong></div>`)
-    .join("");
+  const b = data.beacon || {};
   root.innerHTML = pageShell(
     "Validators",
     "live",
-    data.beacon?.reachable ? `Beacon ${data.beacon.base}` : "Beacon unreachable · RPC deposit probe",
+    b.reachable ? `Beacon ${esc(b.base || "")}` : "Beacon unreachable",
     `${kpiGrid([
-      ["Beacon", data.beacon?.reachable ? "reachable" : "unreachable"],
+      ["Beacon", b.reachable ? "live" : "down"],
       ["Active validators", data.activeValidators != null ? num(data.activeValidators, 0) : "null"],
-      ["Deposit balance (PLS)", data.depositBalancePls != null ? compact(data.depositBalancePls) : "—"],
-      ["RPC", data.rpcMasked || "—"],
+      ["Head slot", b.headSlot != null ? esc(String(b.headSlot)) : "—"],
+      ["Finalized epoch", b.finalizedEpoch != null ? esc(String(b.finalizedEpoch)) : "—"],
+      ["Syncing", b.syncing == null ? "—" : b.syncing ? "yes" : "no"],
+      ["Staking APR", data.stakingAprPct == null ? "null" : pct(data.stakingAprPct)],
+      ["Deposit (PLS)", data.depositBalancePls != null ? compact(data.depositBalancePls) : "—"],
+      ["Snapshot", data.snapshotAt ? esc(String(data.snapshotAt).slice(0, 19)) : "—"],
     ])}
-    <div class="panel"><h3>Beacon probes</h3>${probes || "<p class='meta'>No probes</p>"}</div>
+    <div class="panel"><h3>Node</h3>
+      <div class="row"><span>Version</span><strong>${esc(b.version || "—")}</strong></div>
+      <div class="row"><span>Endpoint</span><strong>${esc(b.base || "—")}</strong></div>
+    </div>
     <div class="cta-row" style="margin-top:1rem">
-      <a class="hero-cta-btn hero-cta-btn--primary" href="${data.launchpadUrl}" target="_blank" rel="noopener noreferrer">Open Launchpad</a>
+      <a class="hero-cta-btn hero-cta-btn--primary" href="${esc(data.launchpadUrl || "https://launchpad.pulsechain.com/")}" target="_blank" rel="noopener noreferrer">Open Launchpad</a>
     </div>
     ${limitationsBox(data.limitations)}`,
   );
+}
+
+export function paintHexStakesEnding(root, data, { onLookup } = {}) {
+  const addr = data.address || "";
+  const rows = (data.stakes || [])
+    .map(
+      (s) =>
+        `<tr><td class="num">${s.stakeId}</td><td class="num">${compact(s.stakedHex)}</td><td class="num">${num(s.lockedDay, 0)}</td><td class="num">${num(s.endDay, 0)}</td><td class="num">${num(s.daysLeft, 0)}</td><td>${esc(s.status)}</td></tr>`,
+    )
+    .join("");
+  root.innerHTML = pageShell(
+    "HEX Stakes Ending",
+    data.ok ? "live" : "gap",
+    data.ok ? `Day ${num(data.currentDay, 0)} · ${num(data.stakeCount, 0)} stakes` : "Lookup a staker",
+    `<form class="addr-form" id="hex-end-form">
+      <label class="rpc-label" for="hex-end-addr">Staker address</label>
+      <div class="addr-row">
+        <input id="hex-end-addr" type="text" spellcheck="false" placeholder="0x…" value="${esc(addr)}" />
+        <button type="submit" class="rpc-btn rpc-btn-primary">Load stakes</button>
+      </div>
+    </form>
+    ${
+      data.ok
+        ? `${kpiGrid([
+            ["Current HEX day", num(data.currentDay, 0)],
+            ["Stake count", num(data.stakeCount, 0)],
+            ["Shown", num(data.shown, 0)],
+            ["Spot", priceFmt(data.priceUsd)],
+          ])}
+          <div class="panel table-wrap"><h3>Unlock calendar</h3>
+            <table><thead><tr><th class="num">ID</th><th class="num">HEX</th><th class="num">Locked</th><th class="num">End day</th><th class="num">Days left</th><th>Status</th></tr></thead>
+            <tbody>${rows || "<tr><td colspan=6>No open stakes</td></tr>"}</tbody></table>
+          </div>
+          ${limitationsBox(data.limitations)}`
+        : `<div class="soon-box"><h3>${esc(data.error || "Enter an address")}</h3><p>On-chain stakeLists only — no closed unlock indexer.</p></div>`
+    }`,
+  );
+  root.querySelector("#hex-end-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const a = String(root.querySelector("#hex-end-addr")?.value || "").trim();
+    onLookup?.(a);
+  });
 }
 
 export function paintBubbles(root, data) {

@@ -73,19 +73,16 @@ async function render() {
     if (id === "intel") return paint.paintIntel(root);
     if (id === "token-intel") return paint.paintTokenIntel(root);
     if (id === "hex-stakes-ending") {
-      paint.paintGapPage(
-        root,
-        "HEX Stakes Ending",
-        "Unlock calendar needs a public stake-end dataset wrap (HEX-watch / analyzer). Face is routed; series not invented.",
-        [{ href: "https://go.hex.com", label: "go.hex.com" }],
-      );
-      const extra = document.createElement("button");
-      extra.type = "button";
-      extra.className = "hero-cta-btn";
-      extra.textContent = "HEX Stats";
-      extra.addEventListener("click", () => go("hex-stats"));
-      root.querySelector(".cta-row")?.appendChild(extra);
-      return;
+      const address = params.get("address");
+      const data = address
+        ? await getJson(`/api/hex-stakes-ending?address=${encodeURIComponent(address)}`)
+        : { ok: false, error: "Enter a PulseChain staker address" };
+      return paint.paintHexStakesEnding(root, data, {
+        onLookup: (a) => {
+          location.hash = a ? `hex-stakes-ending?address=${encodeURIComponent(a)}` : "hex-stakes-ending";
+          render();
+        },
+      });
     }
     if (id === "pumptires-stats") {
       return paint.paintGapPage(root, "PumpTires Stats", "Launch-pair board next via public Dex pairs. Deep-link meanwhile.", [

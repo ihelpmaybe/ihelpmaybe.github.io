@@ -140,23 +140,36 @@ export async function browserPulsex() {
 }
 
 export async function browserPlsx() {
-  const [graph, dex] = await Promise.all([
+  const DEAD = "0x000000000000000000000000000000000000dEaD";
+  const [graph, dex, burnHit] = await Promise.all([
     jpost(SUBGRAPH, {
       query: `{ token(id:"${PLSX.toLowerCase()}"){ totalSupply tradeVolumeUSD totalLiquidity derivedPLS } }`,
     }),
     jget(`${DEX}/tokens/${PLSX}`),
+    rpc("eth_call", [
+      {
+        to: PLSX,
+        data: `0x70a08231${DEAD.slice(2).toLowerCase().padStart(64, "0")}`,
+      },
+      "latest",
+    ]).catch(() => null),
   ]);
   const tok = graph.data?.token;
   const top = pickPulse(dex.pairs);
   const supply = tok?.totalSupply != null ? Number(tok.totalSupply) / 1e18 : null;
+  const priceUsd = top?.priceUsd != null ? Number(top.priceUsd) : null;
+  const burnedPlsx = burnHit?.result != null ? Number(BigInt(burnHit.result)) / 1e18 : null;
   return {
     source: "browser",
     symbol: "PLSX",
     address: PLSX,
     totalSupply: supply,
+    burnedPlsx,
+    burnedUsd: burnedPlsx != null && priceUsd != null ? burnedPlsx * priceUsd : null,
+    burnSink: DEAD,
     tradeVolumeUsd: tok?.tradeVolumeUSD != null ? Number(tok.tradeVolumeUSD) : null,
     derivedPls: tok?.derivedPLS != null ? Number(tok.derivedPLS) : null,
-    priceUsd: top?.priceUsd != null ? Number(top.priceUsd) : null,
+    priceUsd,
     change24h: top?.priceChange?.h24 != null ? Number(top.priceChange.h24) : null,
     liquidityUsd: top?.liquidity?.usd != null ? Number(top.liquidity.usd) : null,
     volume24h: top?.volume?.h24 != null ? Number(top.volume.h24) : null,
@@ -166,7 +179,7 @@ export async function browserPlsx() {
       ? `https://dexscreener.com/pulsechain/${top.pairAddress}?embed=1&theme=dark&trades=0&info=0`
       : null,
     fetchedAt: new Date().toISOString(),
-    limitations: ["Buy-and-burn day series null in browser mode."],
+    limitations: ["Burned PLSX = balanceOf(0xdead) cumulative proxy."],
   };
 }
 
@@ -368,16 +381,47 @@ export async function browserEcosystem() {
 }
 
 export async function browserValidators() {
+  const B = "https://pulsechain-beacon-api.publicnode.com";
+  let snap = null;
+  try {
+    snap = await jget("./data/validators-snapshot.json");
+  } catch {
+    try {
+      snap = await jget("/data/validators-snapshot.json");
+    } catch {
+      snap = null;
+    }
+  }
+  let version = null;
+  let sync = null;
+  let fin = null;
+  try {
+    [version, sync, fin] = await Promise.all([
+      jget(`${B}/eth/v1/node/version`),
+      jget(`${B}/eth/v1/node/syncing`),
+      jget(`${B}/eth/v1/beacon/states/head/finality_checkpoints`),
+    ]);
+  } catch {
+    /* snapshot only */
+  }
   return {
-    source: "browser",
-    beacon: { reachable: false, base: null, probes: [] },
-    depositContract: "0x3691932E8cF0e10Fc6AFc330d525e68d81d31e6E",
-    depositBalancePls: null,
-    activeValidators: null,
+    source: "beacon-publicnode-browser",
+    beacon: {
+      reachable: !!version || !!sync,
+      base: B,
+      version: version?.data?.version || null,
+      syncing: sync?.data?.is_syncing ?? snap?.syncing ?? null,
+      headSlot: sync?.data?.head_slot ?? snap?.headSlot ?? null,
+      finalizedEpoch: fin?.data?.finalized?.epoch ?? snap?.finalizedEpoch ?? null,
+    },
+    activeValidators: snap?.activeValidators ?? null,
+    snapshotAt: snap?.fetchedAt || null,
+    stakingAprPct: null,
     launchpadUrl: "https://launchpad.pulsechain.com/",
     fetchedAt: new Date().toISOString(),
     limitations: [
-      "Beacon HTTP usually blocked in-browser — use launchpad; self-host for deposit probe.",
+      "Active count from committed snapshot (full validator list is too large for the browser).",
+      "Staking APR null until a public rewards series exists.",
     ],
   };
 }
@@ -387,28 +431,134 @@ export async function browserPortfolio({ address } = {}) {
     return { ok: false, error: "Pass a PulseChain address (?address=0x…)", fetchedAt: new Date().toISOString() };
   }
   const addr = address.toLowerCase();
-  const balHit = await rpc("eth_getBalance", [addr, "latest"]);
+  const SCAN = "https://api.scan.pulsechain.com/api";
+  const [balHit, tokens] = await Promise.all([
+    rpc("eth_getBalance", [addr, "latest"]),
+    jget(`${SCAN}?module=account&action=tokenlist&address=${addr}`).catch(() => null),
+  ]);
   const nativePls = Number(BigInt(balHit.result)) / 1e18;
+  const list = Array.isArray(tokens?.result) ? tokens.result : [];
+  const holdings = list.slice(0, 80).map((t) => {
+    const decimals = Number(t.decimals || 18);
+    const raw = Number(t.balance || 0);
+    return {
+      symbol: t.symbol || "?",
+      name: t.name || null,
+      address: t.contractAddress || null,
+      amount: decimals >= 0 ? raw / 10 ** Math.min(decimals, 18) : raw,
+      decimals,
+    };
+  });
   return {
-    source: "browser-rpc",
+    source: "browser-rpc+blockscout",
     ok: true,
     address: addr,
     nativePls,
-    holdings: [],
-    holdingCount: 0,
+    holdings,
+    holdingCount: holdings.length,
     fetchedAt: new Date().toISOString(),
-    limitations: ["Browser mode: native PLS only. Tokenlist needs self-host Blockscout path."],
+    limitations: ["USD values null until joined to spot prices."],
   };
 }
 
-export async function browserLeagues() {
+const LEAGUE_TIERS = [
+  { id: "poseidon", minUsd: 1_000_000 },
+  { id: "whale", minUsd: 100_000 },
+  { id: "shark", minUsd: 10_000 },
+  { id: "dolphin", minUsd: 1_000 },
+  { id: "squid", minUsd: 100 },
+  { id: "turtle", minUsd: 0 },
+];
+
+export async function browserLeagues({ symbol = "HEX" } = {}) {
+  const map = { HEX, PLSX, INC, WPLS, PLS: WPLS };
+  const key = String(symbol || "HEX").toUpperCase();
+  const token = map[key] || HEX;
+  const SCAN = "https://api.scan.pulsechain.com/api";
+  const [holders, dex] = await Promise.all([
+    jget(`${SCAN}?module=token&action=getTokenHolders&contractaddress=${token}&page=1&offset=50`),
+    jget(`${DEX}/tokens/${token}`),
+  ]);
+  const top = pickPulse(dex.pairs);
+  const priceUsd = top?.priceUsd != null ? Number(top.priceUsd) : null;
+  const decimals = key === "HEX" ? 8 : 18;
+  const buckets = Object.fromEntries(LEAGUE_TIERS.map((t) => [t.id, 0]));
+  const rows = [];
+  for (const h of holders?.result || []) {
+    const qty = Number(h.value || 0) / 10 ** decimals;
+    const usd = priceUsd != null ? qty * priceUsd : null;
+    let league = "unknown";
+    if (usd != null) {
+      league = LEAGUE_TIERS.find((t) => usd >= t.minUsd)?.id || "turtle";
+      if (buckets[league] != null) buckets[league] += 1;
+    }
+    rows.push({
+      address: h.address,
+      league,
+      usd,
+    });
+  }
   return {
-    source: "browser",
-    token: { symbol: "HEX" },
-    buckets: {},
-    holders: [],
+    source: "blockscout-browser",
+    token: { symbol: key === "PLS" ? "WPLS" : key, address: token },
+    buckets,
+    holders: rows,
     fetchedAt: new Date().toISOString(),
-    limitations: ["Holder leagues need Blockscout sample — run npm start for live leagues."],
+  };
+}
+
+export async function browserHexStakesEnding({ address } = {}) {
+  if (!/^0x[a-fA-F0-9]{40}$/.test(String(address || ""))) {
+    return { ok: false, error: "Pass ?address=0x…", fetchedAt: new Date().toISOString() };
+  }
+  const addr = address.toLowerCase();
+  const pad = (a) => a.replace(/^0x/, "").padStart(64, "0");
+  const padU = (n) => BigInt(n).toString(16).padStart(64, "0");
+  const dayHit = await rpc("eth_call", [{ to: HEX, data: "0x5487dc18" }, "latest"]);
+  const currentDay = Number(BigInt(dayHit.result));
+  const countHit = await rpc("eth_call", [
+    { to: HEX, data: `0x33060d90${pad(addr)}` },
+    "latest",
+  ]);
+  const count = Number(BigInt(countHit.result));
+  const stakes = [];
+  const max = Math.min(count, 40);
+  for (let i = 0; i < max; i++) {
+    const hit = await rpc("eth_call", [
+      { to: HEX, data: `0x2607443b${pad(addr)}${padU(i)}` },
+      "latest",
+    ]);
+    const h = String(hit.result || "").replace(/^0x/, "");
+    if (h.length < 64 * 7) continue;
+    const word = (j) => BigInt("0x" + h.slice(j * 64, j * 64 + 64));
+    const lockedDay = Number(word(3));
+    const stakedDays = Number(word(4));
+    const unlockedDay = Number(word(5));
+    const endDay = lockedDay + stakedDays;
+    const daysLeft = unlockedDay > 0 ? 0 : Math.max(0, endDay - currentDay);
+    stakes.push({
+      index: i,
+      stakeId: Number(word(0)),
+      stakedHex: Number(word(1)) / 1e8,
+      lockedDay,
+      stakedDays,
+      unlockedDay,
+      endDay,
+      daysLeft,
+      status: unlockedDay > 0 ? "ended" : daysLeft === 0 ? "mature" : "active",
+    });
+  }
+  stakes.sort((a, b) => a.daysLeft - b.daysLeft || a.endDay - b.endDay);
+  return {
+    ok: true,
+    source: "browser-hex-stakeLists",
+    address: addr,
+    currentDay,
+    stakeCount: count,
+    shown: stakes.length,
+    stakes,
+    fetchedAt: new Date().toISOString(),
+    limitations: ["Per-address on-chain calendar — not a global unlock heat-map."],
   };
 }
 
@@ -429,7 +579,9 @@ export function browserRoute(path) {
   if (p === "/api/ecosystem") return () => browserEcosystem();
   if (p === "/api/validators") return () => browserValidators();
   if (p === "/api/portfolio") return () => browserPortfolio({ address: u.searchParams.get("address") });
-  if (p === "/api/leagues") return () => browserLeagues();
+  if (p === "/api/leagues") return () => browserLeagues({ symbol: u.searchParams.get("symbol") || "HEX" });
+  if (p === "/api/hex-stakes-ending")
+    return () => browserHexStakesEnding({ address: u.searchParams.get("address") });
   if (p === "/api/health") return async () => ({ ok: true, service: "pulsechain-statistics", mode: "browser" });
   if (p === "/api/rpc") return async () => ({ configured: [], source: "browser-public", primaryMasked: "public" });
   if (p === "/api/rpc/ping") {

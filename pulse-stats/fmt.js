@@ -44,3 +44,21 @@ export function esc(s) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
+
+/** Tiny SVG sparkline from number array (oldest → newest). */
+export function sparkline(values, { w = 220, h = 48, stroke = "#00d4ff" } = {}) {
+  const nums = (values || []).map(Number).filter((n) => Number.isFinite(n));
+  if (nums.length < 2) return "";
+  const min = Math.min(...nums);
+  const max = Math.max(...nums);
+  const span = max - min || 1;
+  const step = w / (nums.length - 1);
+  const pts = nums
+    .map((n, i) => {
+      const x = i * step;
+      const y = h - ((n - min) / span) * (h - 4) - 2;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline fill="none" stroke="${stroke}" stroke-width="2" points="${pts}"/></svg>`;
+}

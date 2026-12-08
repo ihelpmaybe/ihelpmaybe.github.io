@@ -706,6 +706,12 @@ td.num, th.num { text-align: right; }
   margin-left: auto;
   margin-right: auto;
 }
+.spark {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  margin-top: 0.35rem;
+}
 .kpi-label {
   display: block;
   font-size: 0.68rem;

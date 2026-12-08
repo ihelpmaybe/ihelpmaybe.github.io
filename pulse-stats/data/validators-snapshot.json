@@ -1,0 +1,8 @@
+{
+  "fetchedAt": "2026-12-08T18:18:57.762Z",
+  "source": "https://pulsechain-beacon-api.publicnode.com",
+  "activeValidators": 46622,
+  "headSlot": "11296837",
+  "syncing": false,
+  "finalizedEpoch": "353024"
+}
