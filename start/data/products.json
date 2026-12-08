@@ -42,7 +42,8 @@
       "lane": "charts",
       "kind": "live",
       "href": "https://ihelpmaybe.github.io/pulse-delta-discounts/",
-      "github": "https://github.com/ihelpmaybe/pulse-delta-discounts"
+      "github": "https://github.com/ihelpmaybe/pulse-delta-discounts",
+      "note": "Hub Clones section"
     },
     {
       "id": "hex-watch",
