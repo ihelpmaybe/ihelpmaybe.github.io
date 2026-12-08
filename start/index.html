@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <style>html,body{background:#000;color:#e8e8e8;margin:0;overflow-x:clip;max-width:100%}</style>
+  <title>ihelpmaybe Start — product wall</title>
+  <meta name="description" content="Dense directory of ihelpmaybe product faces — Live, Peek, kits, and GitHub. Not the brand hub splash." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ihelpmaybe.github.io/start/" />
+  <link rel="sitemap" type="application/xml" href="https://ihelpmaybe.github.io/start/sitemap.xml" />
+  <link rel="icon" href="https://ihelpmaybe.github.io/favicon.ico" />
+  <meta property="og:site_name" content="ihelpmaybe Start" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ihelpmaybe.github.io/start/" />
+  <meta property="og:title" content="ihelpmaybe Start — product wall" />
+  <meta property="og:description" content="Dense directory of ihelpmaybe product faces — Live, Peek, kits, and GitHub." />
+  <meta property="og:image" content="https://ihelpmaybe.github.io/start/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ihelpmaybe Start — dense product wall" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ihelpmaybe Start — product wall" />
+  <meta name="twitter:description" content="Dense directory of ihelpmaybe product faces — Live, Peek, kits, and GitHub." />
+  <meta name="twitter:image" content="https://ihelpmaybe.github.io/start/og.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ihelpmaybe Start",
+    "url": "https://ihelpmaybe.github.io/start/",
+    "description": "Dense directory of ihelpmaybe product faces. Not the brand hub splash.",
+    "applicationCategory": "Directory",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-ihmb-site="ihmb-start">
+  <header class="top">
+    <div class="brand">
+      <h1>ihelpmaybe Start</h1>
+      <p class="tag">Our faces · dense wall · not the hub splash</p>
+    </div>
+    <a class="hub" href="https://ihelpmaybe.github.io/" rel="noopener">Hub</a>
+  </header>
+
+  <section class="controls" aria-label="Filter">
+    <label class="search">
+      <span class="sr">Search</span>
+      <input id="q" type="search" placeholder="Filter products…" autocomplete="off" />
+    </label>
+    <div class="kinds" role="group" aria-label="Kind">
+      <button type="button" class="kind on" data-kind="all">All</button>
+      <button type="button" class="kind" data-kind="live">Live</button>
+      <button type="button" class="kind" data-kind="peek">Peek</button>
+      <button type="button" class="kind" data-kind="kit">Kit</button>
+    </div>
+    <p class="summary" id="summary" aria-live="polite"></p>
+  </section>
+
+  <main id="wall" class="wall" aria-live="polite">
+    <p class="ghost">Loading catalog…</p>
+  </main>
+
+  <footer class="foot">
+    <span>MIT · dense wall of our faces · not financial advice</span>
+    <span id="count"></span>
+  </footer>
+
+  <div id="ihmb-footer" data-ihmb-site="ihmb-start"></div>
+  <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css" />
+  <script src="https://ihelpmaybe.github.io/footer.js?v=7" defer></script>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

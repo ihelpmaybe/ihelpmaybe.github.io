@@ -1,0 +1,35 @@
+# ihelpmaybe
+
+> Public PulseChain / HEX tools. Sovereignty, decentralization, and money backed by time.
+
+Hub: https://ihelpmaybe.github.io/
+Surveys & slides: https://ihelpmaybe.github.io/surveys/
+Tip jar (PLS): https://ihelpmaybe.github.io/donate.json
+
+## Products
+
+- From The Bottom (live from-ATL chart): https://ihelpmaybe.github.io/thebestchart-archive/
+- HEX Watch: https://ihelpmaybe.github.io/hex-watch/
+- HSI Watch: https://ihelpmaybe.github.io/HSI-watch/
+- Pulse Heartbeat (RPC uptime): https://ihelpmaybe.github.io/pulse-heartbeat/
+- PulseTape (markets): https://ihelpmaybe.github.io/pulsetape/
+- HEX daily stats: https://ihelpmaybe.github.io/pulse-hex-daily/
+- Delta discounts: https://ihelpmaybe.github.io/pulse-delta-discounts/
+- Sell School: https://ihelpmaybe.github.io/SellHEX/
+- Heart's Archive: https://ihelpmaybe.github.io/hearts-archive/
+- Pulse Perch (Trezor): https://ihelpmaybe.github.io/pulse-trezor/
+- Just The Tip: https://ihelpmaybe.github.io/Just-The-Tip/
+- PulseTEXT tip page: https://ihelpmaybe.github.io/pulsetext/
+- Free Super Chat: https://ihelpmaybe.github.io/free-super-chat/
+- Tip wallet peek: https://ihelpmaybe.github.io/tip-wallet/
+- PulseChain Garden: https://ihelpmaybe.github.io/pulsechain-garden/
+- HEX stake P&L sim: https://ihelpmaybe.github.io/hex-stake-profit-sim/
+- HEX TV Guide: https://ihelpmaybe.github.io/hex-tv-guide/
+- ihelpmaybe Start (dense product wall): https://ihelpmaybe.github.io/start/
+
+## Official (not us)
+
+- https://hex.com
+- https://pulsechain.com
+- https://pulsex.com
+- https://provex.com

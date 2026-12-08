@@ -38,4 +38,5 @@ window.IHMB_VISIT_SITES = [
   { slug: "kit-decks", label: "Kit · decks", path: "" },
   { slug: "kit-washer", label: "Kit · washer jig", path: "" },
   { slug: "kit-pulse-parts", label: "Kit · Pulse parts", path: "" },
+  { slug: "ihmb-start", label: "ihelpmaybe Start", path: "/start/" },
 ];

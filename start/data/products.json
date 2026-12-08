@@ -1,0 +1,221 @@
+{
+  "updated": "2026-12-06",
+  "title": "ihelpmaybe Start",
+  "blurb": "Synced from hubTiles + llms.txt + tile audit. Public faces only.",
+  "hub": "https://ihelpmaybe.github.io/",
+  "lanes": [
+    { "id": "charts", "label": "Charts & markets" },
+    { "id": "stakes", "label": "Stakes & watches" },
+    { "id": "tip", "label": "Tip & show" },
+    { "id": "learn", "label": "Learn" },
+    { "id": "kits", "label": "Kits & bots" },
+    { "id": "peek", "label": "Peek / download" }
+  ],
+  "products": [
+    {
+      "id": "from-the-bottom",
+      "name": "From the bottom",
+      "lane": "charts",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/thebestchart-archive/",
+      "github": "https://github.com/ihelpmaybe/thebestchart-archive"
+    },
+    {
+      "id": "pulsetape",
+      "name": "PulseTape",
+      "lane": "charts",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/pulsetape/",
+      "github": "https://github.com/ihelpmaybe/pulsetape",
+      "note": "On llms.txt; not a hub tile today"
+    },
+    {
+      "id": "pulse-hex-daily",
+      "name": "HEX daily stats",
+      "lane": "charts",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/pulse-hex-daily/",
+      "github": "https://github.com/ihelpmaybe/pulse-hex-daily"
+    },
+    {
+      "id": "pulse-delta-discounts",
+      "name": "Δ Discounts",
+      "lane": "charts",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/pulse-delta-discounts/",
+      "github": "https://github.com/ihelpmaybe/pulse-delta-discounts",
+      "note": "Live Pages face; parked off hub tiles"
+    },
+    {
+      "id": "hex-watch",
+      "name": "HEX Watch",
+      "lane": "stakes",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/hex-watch/",
+      "github": "https://github.com/ihelpmaybe/HEX-watch"
+    },
+    {
+      "id": "hsi-watch",
+      "name": "HSI Watch",
+      "lane": "stakes",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/HSI-watch/",
+      "github": "https://github.com/ihelpmaybe/HSI-watch",
+      "note": "On llms.txt; not a hub tile today"
+    },
+    {
+      "id": "hex-stake-profit-sim",
+      "name": "HEX stake P&L sim",
+      "lane": "stakes",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/hex-stake-profit-sim/",
+      "github": null,
+      "note": "On llms.txt"
+    },
+    {
+      "id": "pulse-heartbeat",
+      "name": "Pulse Heartbeat",
+      "lane": "stakes",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/pulse-heartbeat/",
+      "github": "https://github.com/ihelpmaybe/pulse-heartbeat"
+    },
+    {
+      "id": "pulse-sandbox",
+      "name": "Pulse Sandbox",
+      "lane": "kits",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/pulse-sandbox/",
+      "github": "https://github.com/ihelpmaybe/pulse-sandbox"
+    },
+    {
+      "id": "pulse-perch",
+      "name": "Pulse Perch",
+      "lane": "tip",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/pulse-trezor/",
+      "github": "https://github.com/ihelpmaybe/pulse-trezor"
+    },
+    {
+      "id": "pulsetext",
+      "name": "PulseTEXT",
+      "lane": "tip",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/pulsetext/",
+      "github": "https://github.com/ihelpmaybe/Free-Super-chat"
+    },
+    {
+      "id": "just-the-tip",
+      "name": "Just The Tip",
+      "lane": "tip",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/Just-The-Tip/",
+      "github": "https://github.com/ihelpmaybe/Just-The-Tip"
+    },
+    {
+      "id": "lovense-emu",
+      "name": "lovense-emu",
+      "lane": "tip",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/Just-The-Tip/",
+      "github": "https://github.com/ihelpmaybe/lovense-emu",
+      "note": "Redirect stub → Just The Tip"
+    },
+    {
+      "id": "sellhex",
+      "name": "SellHEX",
+      "lane": "learn",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/SellHEX/#/school",
+      "github": "https://github.com/ihelpmaybe/SellHEX"
+    },
+    {
+      "id": "hearts-archive",
+      "name": "Heart's Archive",
+      "lane": "learn",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/hearts-archive/",
+      "github": "https://github.com/ihelpmaybe/hearts-archive"
+    },
+    {
+      "id": "surveys",
+      "name": "Surveys",
+      "lane": "learn",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/surveys/",
+      "github": "https://github.com/ihelpmaybe/surveys"
+    },
+    {
+      "id": "hex-tv-guide",
+      "name": "HEX TV Guide",
+      "lane": "learn",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/hex-tv-guide/",
+      "github": "https://github.com/ihelpmaybe/hex-tv-guide"
+    },
+    {
+      "id": "pulsechain-garden",
+      "name": "PulseChain Garden",
+      "lane": "learn",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/pulsechain-garden/",
+      "github": "https://github.com/ihelpmaybe/pulsechain-garden"
+    },
+    {
+      "id": "chain-brief",
+      "name": "Chain Brief",
+      "lane": "kits",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/chain-brief/",
+      "github": null
+    },
+    {
+      "id": "hex-channels",
+      "name": "Hex Channels",
+      "lane": "kits",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/hex-channels/",
+      "github": "https://github.com/ihelpmaybe/ihelpmaybe.github.io/tree/main/hex-channels"
+    },
+    {
+      "id": "pulse-alerts",
+      "name": "Pulse alerts",
+      "lane": "kits",
+      "kind": "github",
+      "href": "https://github.com/ihelpmaybe/pulse-alerts",
+      "github": "https://github.com/ihelpmaybe/pulse-alerts"
+    },
+    {
+      "id": "tip-wallet-peek",
+      "name": "Tip wallet",
+      "lane": "peek",
+      "kind": "peek",
+      "href": "https://ihelpmaybe.github.io/tip-wallet/",
+      "github": "https://github.com/ihelpmaybe/Tip-wallet"
+    },
+    {
+      "id": "tip-wallet-apk",
+      "name": "Tip wallet APK",
+      "lane": "peek",
+      "kind": "apk",
+      "href": "https://github.com/ihelpmaybe/Tip-wallet/releases",
+      "github": "https://github.com/ihelpmaybe/Tip-wallet"
+    },
+    {
+      "id": "free-super-chat-peek",
+      "name": "Free Super Chat",
+      "lane": "peek",
+      "kind": "peek",
+      "href": "https://ihelpmaybe.github.io/free-super-chat/",
+      "github": "https://github.com/ihelpmaybe/Free-Super-chat"
+    },
+    {
+      "id": "free-super-chat-releases",
+      "name": "Free Super Chat app",
+      "lane": "peek",
+      "kind": "releases",
+      "href": "https://github.com/ihelpmaybe/Free-Super-chat/releases",
+      "github": "https://github.com/ihelpmaybe/Free-Super-chat"
+    }
+  ]
+}
