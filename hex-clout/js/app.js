@@ -41,7 +41,7 @@
   const ADDR_KEY_LEGACY = "primer.addr";
   const MODE_KEY = "hexclout.mode";
   const PORTFOLIO_INTENT_KEY = "hexclout.portfolioIntent";
-  const REMOVED_SHELLS = new Set(["swap", "news", "leagues"]);
+  const REMOVED_SHELLS = new Set(["swap"]);
 
   function getMode() {
     try {
@@ -110,9 +110,31 @@
   const WALLET_KEY = "hexclout.wallet";
   const WALLET_KEY_LEGACY = "primer.wallet";
 
+  function shortAddr(addr) {
+    const a = String(addr || "");
+    if (!/^0x[a-fA-F0-9]{40}$/.test(a)) return "";
+    return a.slice(0, 6) + "…" + a.slice(-4);
+  }
+
+  function paintWatchChip() {
+    const el = document.getElementById("watch-chip");
+    if (!el) return;
+    const short = shortAddr(lastAddr);
+    if (!short) {
+      el.hidden = true;
+      el.textContent = "";
+      el.removeAttribute("title");
+      return;
+    }
+    el.hidden = false;
+    el.textContent = "Watching " + short;
+    el.title = "Saved watch address " + lastAddr + " · read-only";
+  }
+
   function clearSavedAddresses() {
     lastAddr = "";
     liveBag = null;
+    paintWatchChip();
     try {
       localStorage.removeItem(ADDR_KEY);
       localStorage.removeItem(ADDR_KEY_LEGACY);
@@ -134,6 +156,7 @@
     } catch {
       /* private mode */
     }
+    paintWatchChip();
   }
 
   let tourIndex = 0;
@@ -290,6 +313,7 @@
   window.addEventListener("DOMContentLoaded", () => {
     wireChrome();
     applyNavMode(getMode());
+    paintWatchChip();
     const wallet = window.HexCloutWallet || window.PrimerWallet;
     const walletAddr = wallet?.getAccount?.();
     if (walletAddr) saveAddr(walletAddr);

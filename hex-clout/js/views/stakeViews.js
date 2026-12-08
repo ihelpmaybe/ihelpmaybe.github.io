@@ -42,7 +42,8 @@
               <div class="stat"><div class="v" id="stk-end">—</div><div class="l">Ends</div></div>
             </div>
             <div class="card">
-              <div class="section-title" style="margin-top:0;">Your open stakes</div>
+              <div class="section-title" style="margin-top:0;" id="stk-list-title">Open stakes</div>
+              <p class="notice" id="stk-live-banner" role="status" style="text-align:left;padding:0 0 0.65rem;margin:0;"></p>
               <div class="list" id="stk-list"></div>
             </div>
           </div>
@@ -78,33 +79,64 @@
       ? [...(liveBag.pulse?.stakes || []), ...(liveBag.eth?.stakes || [])]
       : [];
     const list = root.querySelector("#stk-list");
-    if (liveBag && liveStakes.length) {
-      list.innerHTML = paint.stakeCards(liveStakes.slice(0, 8), {
-        fmtHEX,
-      });
-      const shown = Math.min(8, liveStakes.length);
-      const chainCap = Boolean(liveBag.pulse?.truncated || liveBag.eth?.truncated);
-      if (chainCap || liveStakes.length > shown) {
-        const note = document.createElement("p");
-        note.className = "notice";
-        note.setAttribute("role", "status");
-        note.style.cssText = "text-align:left;padding:0 0 0.65rem;margin:0;";
-        const bits = [];
-        if (liveStakes.length > shown) {
-          bits.push(`Showing ${shown} of ${liveStakes.length} loaded stakes.`);
+    const banner = root.querySelector("#stk-live-banner");
+    const title = root.querySelector("#stk-list-title");
+    const chainStakeCount = (side) => {
+      if (!side || side.error) return null;
+      const n = Number(side.stakeCount);
+      return Number.isFinite(n) ? n : (side.stakes || []).length;
+    };
+    if (liveBag) {
+      const pulseN = chainStakeCount(liveBag.pulse);
+      const ethN = chainStakeCount(liveBag.eth);
+      const totalKnown = [pulseN, ethN].every((n) => n != null);
+      const total = totalKnown
+        ? pulseN + ethN
+        : Number(liveBag.totals?.stakeCount);
+      const pulseBit = pulseN == null ? "Pulse not confirmed" : `Pulse ${pulseN}`;
+      const ethBit = ethN == null ? "Ethereum not confirmed" : `Ethereum ${ethN}`;
+      if (title) title.textContent = "Open stakes on this address";
+      if (banner) {
+        banner.textContent = totalKnown
+          ? `Live bag · ${total} open stake${total === 1 ? "" : "s"} (${pulseBit}, ${ethBit}). Demo stakes stay off this list.`
+          : `Live bag · stake count incomplete (${pulseBit}, ${ethBit}). Demo stakes stay off this list.`;
+      }
+      if (liveStakes.length) {
+        list.innerHTML = paint.stakeCards(liveStakes.slice(0, 8), {
+          fmtHEX,
+        });
+        const shown = Math.min(8, liveStakes.length);
+        const chainCap = Boolean(liveBag.pulse?.truncated || liveBag.eth?.truncated);
+        if (chainCap || liveStakes.length > shown) {
+          const note = document.createElement("p");
+          note.className = "notice";
+          note.setAttribute("role", "status");
+          note.style.cssText = "text-align:left;padding:0 0 0.65rem;margin:0;";
+          const bits = [];
+          if (liveStakes.length > shown) {
+            bits.push(`Showing ${shown} of ${liveStakes.length} loaded stakes.`);
+          }
+          if (chainCap) {
+            bits.push(
+              `Each chain stops at 40 open stakes (Pulse ${liveBag.pulse?.stakeCount ?? 0} on-chain, Ethereum ${liveBag.eth?.stakeCount ?? 0}). This is not the full bag.`
+            );
+          }
+          bits.push("See Support FAQ or a block explorer.");
+          note.textContent = bits.join(" ");
+          list.before(note);
         }
-        if (chainCap) {
-          bits.push(
-            `Each chain stops at 40 open stakes (Pulse ${liveBag.pulse?.stakeCount ?? 0} on-chain, Ethereum ${liveBag.eth?.stakeCount ?? 0}). This is not the full bag.`
-          );
-        }
-        bits.push("See Support FAQ or a block explorer.");
-        note.textContent = bits.join(" ");
-        list.before(note);
+      } else {
+        list.innerHTML = `<div class="card"><div class="label">${totalKnown ? `${total} open stakes` : "Stake count incomplete"}</div>
+          <p class="notice" style="text-align:left;padding-top:0.5rem;">${esc(pulseBit)}. ${esc(ethBit)}. Nothing in this list is a demo stake.</p></div>`;
       }
     } else {
-      root.querySelector("#stk-list").innerHTML = `<div class="card"><div class="label">No live stakes loaded</div>
-        <p class="notice" style="text-align:left;padding-top:0.5rem;">Portfolio → Read live to mirror your open stakes here. Demo sample stakes are not shown.</p></div>`;
+      if (title) title.textContent = "Open stakes";
+      if (banner) {
+        banner.textContent =
+          "No live bag yet. Portfolio → Read live fills this list. Demo stakes stay off.";
+      }
+      list.innerHTML = `<div class="card"><div class="label">Waiting for a live read</div>
+        <p class="notice" style="text-align:left;padding-top:0.5rem;">This list does not use sample stakes.</p></div>`;
     }
     const status = window.HexCloutFormat?.showUiStatus;
     root.querySelector("#stk-go").onclick = () => {

@@ -192,6 +192,35 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
   border-radius: 50%;
   background: var(--accent);
 }
+#watch-chip[hidden] {
+  display: none !important;
+}
+#watch-chip {
+  max-width: 13rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.empty-bag {
+  text-align: left;
+  padding: 0.2rem 0.1rem 0.15rem;
+}
+.empty-bag-title {
+  font-family: "Russo One", sans-serif;
+  font-size: 1.35rem;
+  margin: 0.35rem 0 0.55rem;
+}
+.empty-bag p {
+  margin: 0 0 0.55rem;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.empty-bag-plain {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
 .icon-btn {
   width: 2.25rem;
   height: 2.25rem;
@@ -412,6 +441,17 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 12px;
+}
+a.list-row {
+  color: inherit;
+  text-decoration: none;
+}
+a.list-row:hover {
+  border-color: rgba(255, 90, 54, 0.45);
+}
+a.list-row:focus-visible {
+  outline: 2px solid #ff5a36;
+  outline-offset: 2px;
 }
 .list-row .ic {
   width: 2rem;
@@ -750,7 +790,8 @@ body[data-nav-mode="beginner"] [data-nav-advanced] {
     padding: 0.65rem 0.55rem;
   }
   .mode-chip,
-  #mode-chip {
+  #mode-chip,
+  #watch-chip {
     display: none;
   }
 }

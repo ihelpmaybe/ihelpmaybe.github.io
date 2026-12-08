@@ -76,8 +76,6 @@ window.SAMPLE = {
     },
   ],
   league: {
-    yourTshares: 4710,
-    tier: "Shark",
     tiers: [
       { name: "Turtles", icon: "🐢", min: 100215, count: 17, color: "#7a3bff" },
       { name: "Crabs", icon: "🦀", min: 10021, count: 82, color: "#f48a1f" },
@@ -115,12 +113,24 @@ window.SAMPLE = {
     { y: 8, pct: 4, tshares: 16.8 },
   ],
   news: [
-    { title: "PulseX V3 quietly ships concentrated liquidity", src: "PulseChain.com", ago: "2h", cat: "Ecosystem" },
-    { title: "HEX endstaker incentive proposal hits 92% approval", src: "Hedron Forum", ago: "5h", cat: "Governance" },
-    { title: "Validator count crosses 16,000 — fees keep falling", src: "DexBase", ago: "9h", cat: "Network" },
-    { title: "Maxi token rotation: TRIO reaches midway redemption", src: "HexDailyStats", ago: "1d", cat: "Maxi" },
-    { title: "Mining nodes return to >10k uptime after patch v1.3", src: "PulseTeam Blog", ago: "1d", cat: "Mining" },
-    { title: "Community stake ladder playbook gains traction", src: "CommunityPodcast", ago: "2d", cat: "Culture" },
+    {
+      title: "HEX",
+      src: "hex.com",
+      url: "https://hex.com/",
+      note: "Official HEX site",
+    },
+    {
+      title: "PulseChain",
+      src: "pulsechain.com",
+      url: "https://pulsechain.com/",
+      note: "Official PulseChain site",
+    },
+    {
+      title: "PulseX",
+      src: "pulsex.com",
+      url: "https://pulsex.com/",
+      note: "Official PulseX site",
+    },
   ],
   ramps: [
     {

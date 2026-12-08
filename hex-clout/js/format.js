@@ -39,7 +39,7 @@
 
   const fmtPct = (n) => (n >= 0 ? "+" : "") + n.toFixed(2) + "%";
 
-  function donutSVG(items, { size = 200, stroke = 22, center = "", sub = "NET WORTH" } = {}) {
+  function donutSVG(items, { size = 200, stroke = 22, center = "", sub = "" } = {}) {
     const r = (size - stroke) / 2;
     const c = 2 * Math.PI * r;
     const cx = size / 2;

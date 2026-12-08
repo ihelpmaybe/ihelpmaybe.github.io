@@ -273,56 +273,62 @@
       b.pct = (b.usd / sum) * 100;
     });
     const emptyBag = bag.totals.hex === 0 && !breakdown.length;
-    const centerLabel = emptyBag
-      ? "No HEX"
-      : totalUsd > 0
-        ? fmtUSD(totalUsd, { compact: true })
-        : "$0";
-    const centerSub = emptyBag
-      ? imported
-        ? "empty import"
-        : "checked live"
-      : imported
+    const pulseFail = Boolean(bag.pulse?.error);
+    const ethFail = Boolean(bag.eth?.error);
+    const hostOf = window.HexCloutStakeIo?.hostOf || ((u) => u || "—");
+    const pulseHost = hostOf(bag.pulse?.rpc || bag.rpc?.pulse || "");
+    const ethHost = hostOf(bag.eth?.rpc || bag.rpc?.eth || "");
+    if (emptyBag) {
+      const pulseLine = pulseFail ? "PulseChain: read failed" : `PulseChain (${pulseHost}): 0 HEX, 0 open stakes`;
+      const ethLine = ethFail ? "Ethereum: read failed" : `Ethereum (${ethHost}): 0 HEX, 0 open stakes`;
+      const bothChecked = !pulseFail && !ethFail;
+      const checked = bothChecked
+        ? `Checked Pulse (${pulseHost}) and Ethereum (${ethHost}).`
+        : "One or both chain reads failed, so this is not a confirmed empty bag.";
+      const next = imported
+        ? "Next: run Read live on this address, or open Learn for staking basics."
+        : "Next: confirm the 0x address. If it is correct, HEX staking starts in your own wallet. Learn covers the basics.";
+      root.querySelector("#donut").innerHTML = `<div class="empty-bag" role="status">
+        <div class="label">${imported ? "Imported snapshot" : "Live read"}</div>
+        <p class="empty-bag-title">No HEX on this address</p>
+        <p>${esc(checked)} No liquid HEX and no open stakes in the rows that returned.</p>
+        <p>${esc(next)}</p>
+        <p class="empty-bag-plain">Balances only. No dollar total on an empty bag.</p>
+      </div>`;
+      const summary = root.querySelector("#donut-summary");
+      if (summary) summary.textContent = `${checked} ${pulseLine}. ${ethLine}. ${next} Balances only — no dollar total.`;
+      root.querySelector("#legend").innerHTML = `
+        <div class="row"><span class="name">${esc(pulseLine)}</span></div>
+        <div class="row"><span class="name">${esc(ethLine)}</span></div>`;
+    } else {
+      const centerLabel = totalUsd > 0 ? fmtUSD(totalUsd, { compact: true }) : "$0";
+      const centerSub = imported
         ? "import · USD sketch"
         : hasLivePx
           ? "USD estimate"
           : "USD sketch";
-    root.querySelector("#donut").innerHTML = donutSVG(
-      breakdown.length
-        ? breakdown
-        : [{ name: emptyBag ? "No HEX on address" : "Empty", color: "#2a2466", usd: 1, pct: 100 }],
-      { center: centerLabel, sub: centerSub }
-    );
-    root.querySelector("#legend").innerHTML = (breakdown.length
-      ? breakdown
-      : [
-          {
-            name: emptyBag ? "No HEX balances or stakes found" : "No HEX found",
-            color: "#8780b8",
-            pct: 100,
-            usd: 0,
-          },
-        ])
-      .map(
-        (b) => `<div class="row"><span class="sw" style="background:${window.HexCloutFormat.sanitizeSvgColor(b.color)}"></span>
+      root.querySelector("#donut").innerHTML = donutSVG(breakdown, {
+        center: centerLabel,
+        sub: centerSub,
+      });
+      root.querySelector("#legend").innerHTML = breakdown
+        .map(
+          (b) => `<div class="row"><span class="sw" style="background:${window.HexCloutFormat.sanitizeSvgColor(b.color)}"></span>
         <span class="name">${esc(b.name)}</span><span class="pct">${b.pct.toFixed(1)}%</span>
         <span style="min-width:64px;text-align:right;">${fmtUSD(b.usd, { compact: true })}</span></div>`
-      )
-      .join("");
-    setDonutSummary(
-      root,
-      breakdown.length ? breakdown : [{ name: "No HEX found", pct: 100, usd: 0 }],
-      fmtUSD,
-      emptyBag
-        ? imported
-          ? "imported snapshot — zero HEX"
-          : "live read — zero HEX"
-        : imported
+        )
+        .join("");
+      setDonutSummary(
+        root,
+        breakdown,
+        fmtUSD,
+        imported
           ? `imported · USD sketch ${fmtUSD(totalUsd, { compact: true })}`
           : hasLivePx
             ? `live USD estimate ${fmtUSD(totalUsd, { compact: true })}`
             : `USD sketch ${fmtUSD(totalUsd, { compact: true })}`
-    );
+      );
+    }
     root.querySelector("#stat-hex").textContent = fmtHEX(bag.totals.hex);
     root.querySelector("#stat-yield").textContent = fmtHEX(bag.totals.staked);
     root.querySelector("#stat-delta").textContent = String(bag.totals.stakeCount);
@@ -330,12 +336,7 @@
     root.querySelector("#stat-yield-l").textContent =
       truncated || !bag.totals?.stakedKnown ? "Staked HEX (partial)" : "Staked HEX";
     root.querySelector("#stat-delta-l").textContent = "Open stakes (on-chain)";
-    const pulseFail = Boolean(bag.pulse.error);
-    const ethFail = Boolean(bag.eth.error);
     const partialChain = pulseFail !== ethFail && (pulseFail || ethFail);
-    const hostOf = window.HexCloutStakeIo?.hostOf || ((u) => u || "—");
-    const pulseHost = hostOf(bag.pulse?.rpc || bag.rpc?.pulse || "");
-    const ethHost = hostOf(bag.eth?.rpc || bag.rpc?.eth || "");
     const errs = [
       bag.pulse.error && `Pulse: ${bag.pulse.error}`,
       bag.eth.error && `ETH: ${bag.eth.error}`,
@@ -351,6 +352,9 @@
       statusEl.className = "tag";
     } else if (errs || pulseFail || ethFail) {
       statusEl.textContent = partialChain ? "partial read" : "read error";
+      statusEl.className = "tag";
+    } else if (emptyBag) {
+      statusEl.textContent = "empty bag";
       statusEl.className = "tag";
     } else {
       statusEl.textContent = "live read";
@@ -391,9 +395,11 @@
         ? `${errs} · Imported snapshot (not live RPC). ${pxNote}`
         : `Imported snapshot for ${bag.address.slice(0, 6)}…${bag.address.slice(-4)} — not a live chain read. Re-run Read live to refresh. ${pxNote}`;
     } else if (emptyBag) {
-      root.querySelector("#live-note").textContent = errs
-        ? `${errs} · Checked Pulse (${pulseHost}) + ETH (${ethHost}). No HEX balance or open stakes. See Learn for staking basics.`
-        : `Live read on ${bag.address.slice(0, 6)}…${bag.address.slice(-4)} via ${pulseHost} / ${ethHost} — no HEX found. ${pxNote}`;
+      const bothChecked = !pulseFail && !ethFail;
+      const short = `${bag.address.slice(0, 6)}…${bag.address.slice(-4)}`;
+      root.querySelector("#live-note").textContent = bothChecked
+        ? `Checked Pulse (${pulseHost}) and Ethereum (${ethHost}) for ${short}. No HEX and no open stakes. Next: confirm the address, or open Learn. ${pxNote}`
+        : `${errs} · Rows that failed are not a confirmed empty bag. ${pxNote}`;
     } else {
       root.querySelector("#live-note").textContent = errs
         ? `${errs} · ${pxNote}`

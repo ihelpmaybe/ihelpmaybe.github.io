@@ -102,32 +102,65 @@
   };
 
   views.news = function news(ctx) {
-    const { root, show } = ctx;
+    const { root, show, S } = ctx;
+    const doors = (S().news || []).filter((n) => /^https:\/\//i.test(String(n.url || "")));
     root.innerHTML = `
         <div class="page-head">
           <div>
             <h1 class="page-title">News</h1>
-            <p class="page-lede">Removed from slim starter nav</p>
+            <p class="page-lede">Off the starter nav. Official doors only. Links leave the desk.</p>
           </div>
         </div>
         <div class="card">
-          <p style="margin:0 0 0.75rem;color:var(--text-2);">Follow official HEX and PulseChain channels directly. This desk no longer shows a demo news feed.</p>
-          <button type="button" class="btn btn-primary" data-go="support">Support FAQ</button>
+          <p style="margin:0 0 0.75rem;color:var(--text-2);line-height:1.55;">Hex Clout does not publish a news feed. Old <code>#news</code> links land here. Each button opens the site in a new tab.</p>
+          <div class="list">
+            ${
+              doors.length
+                ? doors
+                    .map(
+                      (n) => `<a class="list-row" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">
+                  <span class="ic">↗</span>
+                  <div class="meta"><div class="t">${esc(n.title)}</div><div class="s">${esc(n.note || n.src || "")}</div></div>
+                  <div class="v"><div class="s">${esc(n.src || "")}</div></div>
+                </a>`
+                    )
+                    .join("")
+                : `<div class="list-row"><div class="meta"><div class="t">No outbound doors listed</div><div class="s">Support FAQ has the product model.</div></div></div>`
+            }
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-top:0.85rem;" data-go="support">Support FAQ</button>
         </div>`;
     root.querySelector("[data-go]").onclick = () => show("support");
   };
 
+  function stakeCountLine(side, name) {
+    if (!side) return `${name}: not loaded`;
+    if (side.error) return `${name}: read failed`;
+    const n = Number(side.stakeCount);
+    const count = Number.isFinite(n) ? n : (side.stakes || []).length;
+    return `${name}: ${count} open stake${count === 1 ? "" : "s"}`;
+  }
+
   views.leagues = function leagues(ctx) {
-    const { root, show } = ctx;
+    const { root, show, liveBag } = ctx;
+    const pulseLine = stakeCountLine(liveBag?.pulse, "Pulse");
+    const ethLine = stakeCountLine(liveBag?.eth, "Ethereum");
+    const total = liveBag
+      ? Number(liveBag.totals?.stakeCount) ||
+        (Number(liveBag.pulse?.stakeCount) || 0) + (Number(liveBag.eth?.stakeCount) || 0)
+      : null;
+    const banner = liveBag
+      ? `Live bag loaded. Open stakes: ${total} (${pulseLine}; ${ethLine}). Rank names stay off this desk.`
+      : "No live bag on this desk. Portfolio → Read live shows your open-stake count. Rank names stay off.";
     root.innerHTML = `
         <div class="page-head">
           <div>
             <h1 class="page-title">Leagues</h1>
-            <p class="page-lede">Removed from slim starter nav</p>
+            <p class="page-lede">Off the starter nav. Stake count only — no demo rank.</p>
           </div>
         </div>
         <div class="card">
-          <p style="margin:0 0 0.75rem;color:var(--text-2);">T-share tiers need live stake totals. Read your bag on Portfolio instead of demo ranks here.</p>
+          <p class="notice" role="status" style="text-align:left;margin:0 0 0.75rem;">${esc(banner)}</p>
           <button type="button" class="btn" data-go="portfolio">Open portfolio</button>
           <button type="button" class="btn btn-primary" style="margin-top:0.5rem;" data-go="support">Support FAQ</button>
         </div>`;
