@@ -283,6 +283,7 @@ export async function browserPulse() {
     tvlDeltaPctApprox: delta,
     stablecoinMcapUsd: stable,
     historyPoints: points.length,
+    sparklike: points.slice(-14).map((p) => ({ t: p.date, tvl: p.tvl })),
     fetchedAt: new Date().toISOString(),
     limitations: ["DAU/tx series null in browser path."],
   };

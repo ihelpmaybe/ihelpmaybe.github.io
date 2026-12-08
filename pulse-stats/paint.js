@@ -268,6 +268,8 @@ export function paintLeagues(root, data, { onSymbol } = {}) {
 }
 
 export function paintPulseNetwork(root, data) {
+  const sparkVals = (data.sparklike || []).map((p) => Number(p.tvl));
+  const spark = sparkline(sparkVals, { stroke: "#00d4ff", w: 280, h: 56 });
   root.innerHTML = pageShell(
     "PulseChain Stats",
     "live",
@@ -276,7 +278,9 @@ export function paintPulseNetwork(root, data) {
       ["Chain TVL", money(data.tvlUsd, 0)],
       ["TVL Δ (step)", pct(data.tvlDeltaPctApprox)],
       ["Stablecoin mcap", money(data.stablecoinMcapUsd, 0)],
-    ])}${limitationsBox(data.limitations)}`,
+    ])}
+    <div class="panel"><h3>TVL spark (recent)</h3>${spark || "<p class='meta'>No series</p>"}</div>
+    ${limitationsBox(data.limitations)}`,
   );
 }
 
