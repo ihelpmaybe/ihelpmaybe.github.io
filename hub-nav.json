@@ -369,6 +369,29 @@
       "label": "Clones",
       "tiles": [
         {
+          "id": "hex-calculator",
+          "visitSlug": "hex-calculator",
+          "paths": [
+            "/hex-calculator/"
+          ],
+          "name": "hex calculator",
+          "desc": "Unofficial open-source HEX mining calculator — custom RPC, not affiliated with HexCalc",
+          "href": "https://ihelpmaybe.github.io/hex-calculator/",
+          "icon": "/hub-icons/hex-calculator.svg",
+          "links": [
+            {
+              "kind": "live",
+              "label": "Live",
+              "href": "https://ihelpmaybe.github.io/hex-calculator/"
+            },
+            {
+              "kind": "github",
+              "label": "GitHub",
+              "href": "https://github.com/ihelpmaybe/hex-calculator"
+            }
+          ]
+        },
+        {
           "id": "pulsechain-garden",
           "visitSlug": "garden",
           "paths": [
