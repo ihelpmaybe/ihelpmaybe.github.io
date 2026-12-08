@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "title": "ihelpmaybe Start",
   "blurb": "Synced from hubTiles + llms.txt + tile audit. Public faces only.",
   "hub": "https://ihelpmaybe.github.io/",
@@ -26,8 +26,7 @@
       "lane": "charts",
       "kind": "live",
       "href": "https://ihelpmaybe.github.io/pulsetape/",
-      "github": "https://github.com/ihelpmaybe/pulsetape",
-      "note": "On llms.txt; not a hub tile today"
+      "github": "https://github.com/ihelpmaybe/pulsetape"
     },
     {
       "id": "pulse-hex-daily",
@@ -43,8 +42,7 @@
       "lane": "charts",
       "kind": "live",
       "href": "https://ihelpmaybe.github.io/pulse-delta-discounts/",
-      "github": "https://github.com/ihelpmaybe/pulse-delta-discounts",
-      "note": "Live Pages face; parked off hub tiles"
+      "github": "https://github.com/ihelpmaybe/pulse-delta-discounts"
     },
     {
       "id": "hex-watch",
@@ -60,8 +58,7 @@
       "lane": "stakes",
       "kind": "live",
       "href": "https://ihelpmaybe.github.io/HSI-watch/",
-      "github": "https://github.com/ihelpmaybe/HSI-watch",
-      "note": "On llms.txt; not a hub tile today"
+      "github": "https://github.com/ihelpmaybe/HSI-watch"
     },
     {
       "id": "hex-stake-profit-sim",
@@ -179,11 +176,20 @@
     },
     {
       "id": "pulse-alerts",
-      "name": "Pulse alerts",
+      "name": "Pulse Automation",
       "lane": "kits",
       "kind": "github",
       "href": "https://github.com/ihelpmaybe/pulse-alerts",
       "github": "https://github.com/ihelpmaybe/pulse-alerts"
+    },
+    {
+      "id": "ihmb-start",
+      "name": "ihelpmaybe Start",
+      "lane": "kits",
+      "kind": "live",
+      "href": "https://ihelpmaybe.github.io/start/",
+      "github": null,
+      "note": "Hub Other things tile + dense catalog face"
     },
     {
       "id": "tip-wallet-peek",
