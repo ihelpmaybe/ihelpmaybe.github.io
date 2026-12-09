@@ -356,6 +356,7 @@
     [/^\/chats\/?/, "socials"],
     [/^\/lovense-emu\/?/, "just-the-tip"],
     [/^\/pulse-trezor\/?/, "perch"],
+    // Legacy misnamed path only — product is Pulse Perch (/pulse-perch/). Not a brand.
     [/^\/pulse-perch-everywhere\/?/, "perch"],
     [/^\/pulse-perch\/?/, "perch"],
     [/^\/analytics\/?/, ""], // don't count the rollup page

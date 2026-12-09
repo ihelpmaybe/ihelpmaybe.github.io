@@ -72,8 +72,7 @@
           "visitSlug": "perch",
           "paths": [
             "/pulse-perch/",
-            "/pulse-trezor/",
-            "/pulse-perch-everywhere/"
+            "/pulse-trezor/"
           ],
           "name": "Pulse Perch",
           "desc": "Trezor wallet face for Pulse — bag, send, swap, WalletConnect",
