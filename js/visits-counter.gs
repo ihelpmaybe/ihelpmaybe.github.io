@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Paste into Apps Script bound to the dedicated VISITS spreadsheet
  * (1zCwCQ2R41s0C43ueAeOK0Hw2AZteanMYWlmZTMW8lIQ) — not the TV Guide sheet.
  *
