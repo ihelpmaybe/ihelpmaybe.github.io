@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://ihelpmaybe.github.io/hex-channels/og.png">
   <style>html,body{background:#000;color:#fff}</style>
   <link rel="stylesheet" href="styles.css">
-</head>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style></head>
 <body>
   <header>
     <button id="menu" type="button" aria-label="Open chains" title="Chains">
@@ -41,6 +41,8 @@
       </select>
     </label>
   </header>
+  <main id="content">
+  <h1 class="sr-only">HEX Channels</h1>
   <div id="stage">
     <svg id="field" role="img" aria-label="Channel hexes"></svg>
   </div>
@@ -52,5 +54,5 @@
   </aside>
   <script src="vendor/d3.min.js"></script>
   <script src="app.js"></script>
-</body>
+</main></body>
 </html>
