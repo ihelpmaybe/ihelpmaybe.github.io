@@ -17,32 +17,140 @@
     "href": "https://ihelpmaybe.github.io/surveys/"
   },
   "sites": {
-    "guide": { "label": "HEX TV Guide" },
-    "chart": { "label": "From The Bottom" },
-    "garden": { "label": "PulseChain Garden" },
-    "hearts": { "label": "Heart’s Archive" },
-    "sellhex": { "label": "SellHEX" },
-    "hex-watch": { "label": "HEX Watch" },
-    "hsi-watch": { "label": "HSI Watch" },
-    "bake-hex-today": { "label": "Bake HEX Today" },
-    "hsi-today": { "label": "HSI Today" },
-    "chain-brief": { "label": "Chain Brief" },
-    "tip": { "label": "Tip wallet" },
-    "sandbox": { "label": "Pulse Sandbox" },
-    "pulse-alerts": { "label": "Pulse Automation" },
-    "hex-channels": { "label": "HEX Channels" },
-    "pulse-hex-daily": { "label": "Pulse HEX Daily" },
-    "delta": { "label": "Delta Discounts" },
-    "free-super-chat": { "label": "Free Super Chat" },
-    "just-the-tip": { "label": "Just The Tip" },
-    "pulsetape": { "label": "PulseTape" },
-    "hex-sim": { "label": "HEX Stake Sim" },
-    "hex-calculator": { "label": "hex calculator" },
-    "hex-clout": { "label": "Hex Clout" },
-    "perch": { "label": "Pulse Perch" },
-    "pulse-heartbeat": { "label": "Pulse Heartbeat" },
-    "pulse-stats": { "label": "PulseChain Statistics" },
-    "bubbles": { "label": "Bubbles" },
-    "ihmb-start": { "label": "Start" }
+    "guide": {
+      "label": "HEX TV Guide",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSepOJRsTa0sP2DFqt-oxQaq793F00Ga7Q_Jif0gxlq5isT8Cg/viewform",
+      "formId": "1I0gY_uSQFFpWWw_LpE95aMC5955R_POzGYOULsSJ8QM"
+    },
+    "chart": {
+      "label": "From The Bottom",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSeIXys5bpod2RFmXUEycjoGe0fkn8hzsEJAXij2jbGPI1Carw/viewform",
+      "formId": "1-5-GeStYvmbHN0JfhogOB2qwu4q_TbZ8G_mrasYNAn4"
+    },
+    "garden": {
+      "label": "PulseChain Garden",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLScc6EJMxoXOQdaPQd32C37EZ-OFqrTaxJIe0nXHa4ujXGHbUA/viewform",
+      "formId": "1niadw8mPb0dRKFcAOC1KGeZ0Fa4giPnb1tJhQEhKui0"
+    },
+    "hearts": {
+      "label": "Heart's Archive",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSc51MO8rS9iy6nvxPeMVKqAhBX-_OiEuJikrecfOnTO0OMcwA/viewform",
+      "formId": "1c3-jGTScZRjRtF_--8iWR9_AV1F3ZyOs0FVtEI7BcVM"
+    },
+    "sellhex": {
+      "label": "SellHEX",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLScVjqLPF1BxzGdZ1rZR3D6RstplJl7W1CB8jHRb68LABrw6NA/viewform",
+      "formId": "1VyPzsG3JCrPX5ML9pYSv1r0MqGNzJccwOwSn53lTTxk"
+    },
+    "hex-watch": {
+      "label": "HEX Watch",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLScrdEl-GE1EPZKWe2ez4Pm8HIEGG8S_m4PHvhOIYy9MqCZmVA/viewform",
+      "formId": "1XMGTPOOqyTkz98l5V5juoZvF-DnjVfnEMjlh8vGJGmw"
+    },
+    "hsi-watch": {
+      "label": "HSI Watch",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLScjn4mjaAHeVjmk9iK7B5S_Gmi8bY5iPLn88JaCfmGwBSl2xQ/viewform",
+      "formId": "107WIF7Hez4w5fGaPqZWesjR9DDBc8N1QeeuF3sxYlnM"
+    },
+    "bake-hex-today": {
+      "label": "Bake HEX Today",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSfbSVgxmSAgIRWbX9u_W054yNYDthTY3o8wu2oRTGH4V-xWxA/viewform",
+      "formId": "1YLu2OyeW2scVF7zr5-y25bc87D8jmkVTS5xtRJXxjjI"
+    },
+    "hsi-today": {
+      "label": "HSI Today",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSe5ciyTq4PF_PMq67pJnd5BEfti4BNvVpKOvgqwexmdNg24Ig/viewform",
+      "formId": "13nYzvqrY9WqqwDWOFYrJoVLAKvndKXo3jA56g8P_w0Y"
+    },
+    "chain-brief": {
+      "label": "Chain Brief",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSckFUbwpQL4ZtkWdFymq39Wdz9ZV-UJ0pwWuk5KK2_ZXcfaiA/viewform",
+      "formId": "1nlhDjO2qSdsooO1bUHuYaFLn29Rw2Xn1JnAkARAwznA"
+    },
+    "tip": {
+      "label": "Tip wallet",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLScJMZjO8BXWVh6kPXZRjlnpkoRJk6AMR1Zd2XC5rSsBVOEwcQ/viewform",
+      "formId": "1m7Jm4NaFHWwzzD_BXe9WvcMWL-SLwE02e6mDo2JwJss"
+    },
+    "sandbox": {
+      "label": "Pulse Sandbox",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSdIQONt9YSJYn0NP3923yyc_hPV00Mco6I5Rtm5las8LHKvnQ/viewform",
+      "formId": "1vat0dLzbzfXaIGxKP6Jep22Hml2dwpuiS8QqTfjBocA"
+    },
+    "pulse-alerts": {
+      "label": "Pulse Automation",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLScoFvcLuga3n4KrGRI63Bql33HdDt2On0GXwxuogz3QFec1Dw/viewform",
+      "formId": "1Qcn2WmGzJv8dFRiPtKSWYDdlqZvM6lv04x6MgCJyOoM"
+    },
+    "hex-channels": {
+      "label": "HEX Channels",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLScB34uerU2ZYhlid7DpmmknyfqIAZc4s0bQRg4vzebnYX1Y-g/viewform",
+      "formId": "1ajGSXz8xRDekSo0Qp2zqVx4778WlQI8pO0xwj2kvU-g"
+    },
+    "pulse-hex-daily": {
+      "label": "Pulse HEX Daily",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSf2AK17GIPC2GXOkB3CFNgPYJuW1LEmKCLfDp7VgtUdV0HCmA/viewform",
+      "formId": "1Bk_EfomSIUHqNKWTTzi59D-MoUpz8J3PTwoZ5Bg5SCM"
+    },
+    "delta": {
+      "label": "Delta Discounts",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSdfIovL0vpyNeOM4ZCSfAcKDkpX9u7WtsRl6SXcT7TxB1r7aA/viewform",
+      "formId": "1txoOeKItXrT628ghPV62J8TNc7uIHsUbJr-2WEv84xw"
+    },
+    "free-super-chat": {
+      "label": "Free Super Chat",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSc-zpxF-X8epte9uforKuxXTuUGtIlzEwUJRCi9I3TwxkE7lg/viewform",
+      "formId": "1bPN7s4nn-I29JBJVXbkwMuqLMwmHs3O-vICcKKFB58Q"
+    },
+    "just-the-tip": {
+      "label": "Just The Tip",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSd9KQql7ebKs1KlBOGPj55pZ7lXYX8lKLGN1aBJ0fojQGxKyQ/viewform",
+      "formId": "1mgMm5wtQDpEiHs5g2JX1dmBnPN_bl4hxwKfSD6IF7Io"
+    },
+    "pulsetape": {
+      "label": "PulseTape",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSdUPCLzCzW1pc0iaBzzq67KPtXC9rFGdcXjujkWooNafUfm4A/viewform",
+      "formId": "1KqWp8vTO0_JOlXYD1qKD7z0848EAm1DhSTQnmN2j-SQ"
+    },
+    "hex-sim": {
+      "label": "HEX Stake Sim",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSctEqI1mfegoQerbIysd1c9A5Ad4SBo-8wloUYzm1Sb6GAoKg/viewform",
+      "formId": "13II4CEtww9mIXhQ94HGCyWObs8D9VgKwWg-eoslPf2U"
+    },
+    "hex-calculator": {
+      "label": "hex calculator",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSd8HEcl65SUCi0Sn28zmIC8SK3h5ZnLp7GLfxDLbcmxqq9vcg/viewform",
+      "formId": "1oUF4N3JzVpll8Aojd988XyfywsqTI400su_q8e-T2uU"
+    },
+    "hex-clout": {
+      "label": "Hex Clout",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLScQ43pGLZ1D1ivUQRmKqZmetqOCBIqR1-Xz8JwlhAtW4Jbj4w/viewform",
+      "formId": "1fLzHqRn1YI9DUu6eC7Y9_sNf-fp5N_oxBJULcBSCixs"
+    },
+    "perch": {
+      "label": "Pulse Perch",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSebiLcU8I5kQmG0kIPsE5OYbTq4i5xzn53s6X5mx8WMFTaHFw/viewform",
+      "formId": "1b-Wk_QK_C7CMaoG6zPj4Nff5541mGQl6KuhDYb1pbIo"
+    },
+    "pulse-heartbeat": {
+      "label": "Pulse Heartbeat",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSd0ytVt-CyBTKBG6Ov2NiMC11XPgJ3cRtVXdwyKqqDPThfuzA/viewform",
+      "formId": "1lt9LxMlXezBsaQdeKQo9djN7-bRLWv-fTp4vk05GY6k"
+    },
+    "pulse-stats": {
+      "label": "PulseChain Statistics",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSeylkKHvLtx3cpGwuX9lrdiGIp6m8xgaA64Bgy5KUB0onv84w/viewform",
+      "formId": "1snxZy3l2O10TsZGHLCLA3s2VyoRRfLL8zyRNB26UIwc"
+    },
+    "bubbles": {
+      "label": "Bubbles",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLScULyYIOlWOMbEYmcU6iuptiOASoFa59QU-JniK640HOLTMoQ/viewform",
+      "formId": "1rB_5MZupjYiEpTNAZqYXQmu0OyGAP5YBcPe2esDjEdw"
+    },
+    "ihmb-start": {
+      "label": "Start",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSfhtfO3Ry_RQdKYY-YAQr4jGcGCiLbgkEHx_0f1P2PaCcJkyw/viewform",
+      "formId": "1KXQhkUmxYA_k5QZx3riJQsdQWHSsP9rqGV5ncBT3g-A"
+    }
   }
 }
