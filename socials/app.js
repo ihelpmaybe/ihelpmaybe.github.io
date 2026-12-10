@@ -1,6 +1,6 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=48", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=49", location.href).href];
   const THEME_KEY = "socials-theme";
   const THEMES = {
     pulse: {
@@ -97,8 +97,10 @@
         const icon = c.icon
           ? `<img class="logo" src="${escapeHtml(c.icon)}" alt="" width="48" height="48" loading="lazy" decoding="async" />`
           : "";
+        const xGroup =
+          c.platform === "x" && c.kind === "group" ? " is-x-group" : "";
         parts.push(
-          `<a class="chat${c.icon ? " has-logo" : ""}${c.official ? " is-official" : ""}" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">` +
+          `<a class="chat${c.icon ? " has-logo" : ""}${c.official ? " is-official" : ""}${xGroup}" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">` +
             `<span class="chat-fill" aria-hidden="true"><span class="chat-fill-wave"></span></span>` +
             star +
             `<span class="chat-face">` +

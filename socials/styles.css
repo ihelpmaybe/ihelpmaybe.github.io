@@ -21,6 +21,47 @@
   to { transform: translate(-60px); }
 }
 
+/* Heartbeat / beating aura — X group chats only (box-shadow; not clipped) */
+@keyframes x-group-aura-beat {
+  0%,
+  100% {
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+    box-shadow:
+      0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent),
+      0 0 12px color-mix(in srgb, var(--accent) 18%, transparent),
+      0 0 28px color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+  12% {
+    border-color: color-mix(in srgb, var(--accent) 72%, var(--line));
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--accent) 32%, transparent),
+      0 0 22px color-mix(in srgb, var(--accent) 48%, transparent),
+      0 0 46px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  24% {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+    box-shadow:
+      0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent),
+      0 0 12px color-mix(in srgb, var(--accent) 18%, transparent),
+      0 0 28px color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+  36% {
+    border-color: color-mix(in srgb, var(--accent) 62%, var(--line));
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--accent) 26%, transparent),
+      0 0 18px color-mix(in srgb, var(--accent) 38%, transparent),
+      0 0 38px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  48%,
+  100% {
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+    box-shadow:
+      0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent),
+      0 0 12px color-mix(in srgb, var(--accent) 18%, transparent),
+      0 0 28px color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+}
+
 * { box-sizing: border-box; }
 
 html, body {
@@ -204,6 +245,16 @@ body {
     border-color 0.35s ease,
     box-shadow 0.16s ease,
     transform 0.16s ease;
+}
+
+.chat.is-x-group {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  animation: x-group-aura-beat 1.65s ease-in-out infinite;
+}
+
+.chat.is-x-group:hover,
+.chat.is-x-group:focus-visible {
+  animation-play-state: paused;
 }
 
 .chat .star {
@@ -390,8 +441,15 @@ body {
   .chat-fill {
     transition: none;
   }
-  .chat-fill-wave {
+  .chat-fill-wave,
+  .chat.is-x-group {
     animation: none;
+  }
+  .chat.is-x-group {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+    box-shadow:
+      0 0 14px color-mix(in srgb, var(--accent) 28%, transparent),
+      0 0 30px color-mix(in srgb, var(--accent) 12%, transparent);
   }
   .chat:hover,
   .chat:focus-visible {
