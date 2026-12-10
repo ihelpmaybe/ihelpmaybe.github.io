@@ -1,6 +1,6 @@
 /**
  * Shared ihelpmaybe footer — tip jar + Hub + survey rail + Socials + X.
- * Survey rail: this-page product form · Demand · Talent · More (hub list).
+ * Survey rail: "<Product> survey" (that face only) · "All surveys" (hub list).
  * Host: https://ihelpmaybe.github.io/footer.js (+ footer.css · survey-by-site.json)
  *
  * Use:
@@ -21,10 +21,6 @@
   const FALLBACK_SURVEYS = HUB + "/surveys/";
   const FALLBACK_SOCIALS = HUB + "/socials/";
   const FALLBACK_X = "https://x.com/StakeHEX5555";
-  const FALLBACK_DEMAND =
-    "https://docs.google.com/forms/d/e/1FAIpQLSff-qybKWbKD43f5UrD3lo69XCHpebdV9qi_-3vcrO9mebssg/viewform";
-  const FALLBACK_TALENT =
-    "https://docs.google.com/forms/d/e/1FAIpQLScYrXLa-fmQO6vULwF7I4q8hz3SvxgRrUND2L92Y8BtfuLu3w/viewform";
   const PUBKEY_B64 = "MCowBQYDK2VwAyEAL0vlzfs/pP7qrgq3K61S1MisC0YCCSTJuiOrrVXlw2w=";
   const ADDR_RE = /^0x[a-fA-F0-9]{40}$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -131,17 +127,26 @@
     }
   }
 
+  function surveyLinkLabel(productLabel) {
+    const base = String(productLabel || "This page").trim() || "This page";
+    if (/survey$/i.test(base)) return base;
+    return base + " survey";
+  }
+
+  function productSurveyFallbackHref(slug, productLabel) {
+    try {
+      const u = new URL(FALLBACK_SURVEYS);
+      if (slug) u.searchParams.set("face", slug);
+      if (productLabel) u.searchParams.set("product", productLabel);
+      return u.href;
+    } catch (_) {
+      return FALLBACK_SURVEYS;
+    }
+  }
+
   async function resolveSurveyRail() {
     const slug = siteSlug();
     const override = attrSurveyOverride();
-    const fallback = {
-      product: null,
-      network: [
-        { id: "demand", label: "Demand", href: FALLBACK_DEMAND },
-        { id: "talent", label: "Talent", href: FALLBACK_TALENT },
-      ],
-      more: { label: "More", href: FALLBACK_SURVEYS },
-    };
     try {
       const res = await fetch(SURVEY_MAP_URL, { cache: "no-store" });
       if (!res.ok) throw new Error("survey-map");
@@ -166,24 +171,13 @@
           productLabel
         );
       }
+      // Always show this-face survey (except skip slugs) — form URL or surveys hub face query.
+      if (!productHref && skip.indexOf(slug) === -1) {
+        productHref = productSurveyFallbackHref(slug, productLabel);
+      }
       if (skip.indexOf(slug) !== -1 && !override) {
         productHref = null;
       }
-
-      const network = [];
-      const rawNet = Array.isArray(data.network) ? data.network : [];
-      for (let i = 0; i < rawNet.length; i++) {
-        const row = rawNet[i];
-        if (!row) continue;
-        const href = cleanSurveyHref(row.href);
-        if (!href) continue;
-        network.push({
-          id: String(row.id || ""),
-          label: String(row.label || row.id || "Survey"),
-          href: href,
-        });
-      }
-      if (!network.length) network.push.apply(network, fallback.network);
 
       const moreHref = cleanSurveyHref(
         (data.more && data.more.href) || data.surveys || FALLBACK_SURVEYS
@@ -191,24 +185,29 @@
       return {
         product: productHref
           ? {
-              label: productLabel === "This page" ? "This page" : productLabel,
+              label: surveyLinkLabel(productLabel),
               href: productHref,
             }
           : null,
-        network: network,
         more: {
-          label: (data.more && data.more.label) || "More",
+          label: "All surveys",
           href: moreHref || FALLBACK_SURVEYS,
         },
       };
     } catch (_) {
-      const productHref = override;
+      const skipped =
+        slug === "hub" ||
+        slug === "surveys" ||
+        slug === "questionnaires" ||
+        slug === "socials";
+      const productHref =
+        override ||
+        (skipped ? null : productSurveyFallbackHref(slug, "This page"));
       return {
         product: productHref
-          ? { label: "This page", href: productHref }
+          ? { label: surveyLinkLabel("This page"), href: productHref }
           : null,
-        network: fallback.network,
-        more: fallback.more,
+        more: { label: "All surveys", href: FALLBACK_SURVEYS },
       };
     }
   }
@@ -357,7 +356,7 @@
   }
 
   function ensureCss() {
-    const href = HUB + "/footer.css?v=13";
+    const href = HUB + "/footer.css?v=14";
     const links = document.querySelectorAll('link[rel="stylesheet"][href*="footer.css"]');
     if (links.length) {
       for (let i = 0; i < links.length; i++) {
@@ -439,21 +438,10 @@
         productA.rel = "noopener noreferrer";
         productA.target = "_blank";
         productA.href = surveyRail.product.href;
-        productA.textContent = surveyRail.product.label || "This page";
+        productA.textContent =
+          surveyRail.product.label || "This page survey";
         productA.setAttribute("title", "Survey for this page");
         rail.appendChild(productA);
-      }
-      const net = surveyRail.network || [];
-      for (let i = 0; i < net.length; i++) {
-        const row = net[i];
-        if (!row || !row.href) continue;
-        const a = document.createElement("a");
-        a.className = "ihmb-footer-link ihmb-footer-network-survey";
-        a.rel = "noopener noreferrer";
-        a.target = "_blank";
-        a.href = row.href;
-        a.textContent = row.label || "Survey";
-        rail.appendChild(a);
       }
       const moreA = document.createElement("a");
       moreA.className = "ihmb-footer-link ihmb-footer-surveys";
@@ -462,8 +450,7 @@
         (surveyRail.more && surveyRail.more.href) ||
         social.surveys ||
         FALLBACK_SURVEYS;
-      moreA.textContent =
-        (surveyRail.more && surveyRail.more.label) || "More";
+      moreA.textContent = "All surveys";
       moreA.setAttribute("title", "All surveys");
       rail.appendChild(moreA);
     }
@@ -554,6 +541,15 @@
     // Legacy misnamed path only — product is Pulse Perch (/pulse-perch/). Not a brand.
     [/^\/pulse-perch-everywhere\/?/, "perch"],
     [/^\/pulse-perch\/?/, "perch"],
+    [/^\/pulsechain-garden\/?/, "garden"],
+    [/^\/hex-tv-guide\/?/, "guide"],
+    [/^\/thebestchart-archive\/?/, "chart"],
+    [/^\/bake-hex-today\/?/, "bake-hex-today"],
+    [/^\/hsi-today\/?/, "hsi-today"],
+    [/^\/hex-calculator\/?/, "hex-calculator"],
+    [/^\/hex-clout\/?/, "hex-clout"],
+    [/^\/pulse-stats\/?/, "pulse-stats"],
+    [/^\/bubbles\/?/, "bubbles"],
     [/^\/analytics\/?/, ""], // don't count the rollup page
   ];
 

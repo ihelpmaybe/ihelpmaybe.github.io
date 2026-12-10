@@ -3,9 +3,8 @@
 One footer for every public face: **tip jar · Hub · survey rail · Socials · X**.
 
 Survey rail (per page):
-- **This page** — product/face feedback form (from `survey-by-site.json`, prefilled with the visit slug label)
-- **Demand** · **Talent** — network surveys
-- **More** — full surveys hub list
+- **`<Product> survey`** — that face’s feedback form (from `survey-by-site.json`)
+- **All surveys** — full surveys hub list
 
 Socials is a normal link to its own page (`/socials/`), not a popup.
 
@@ -26,7 +25,7 @@ Hub always links back to https://ihelpmaybe.github.io/
 
 ```html
 <div id="ihmb-footer" data-ihmb-site="perch"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=13" />
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=14" />
 <script src="https://ihelpmaybe.github.io/footer.js" defer></script>
 ```
 
@@ -34,13 +33,15 @@ Skip the tip jar on one page: put `data-ihmb-no-donate` on `#ihmb-footer` (or on
 
 Override this-page survey URL: `data-ihmb-survey="https://docs.google.com/forms/d/e/…/viewform"` on body or `#ihmb-footer`.
 
-## This-page form (activate once)
+## Per-face surveys (activate once)
 
-1. Run Apps Script `createFaceFeedbackForm` in `surveys/builder-network/create-face-feedback-form.gs`
-2. Paste Logger `defaultForm` + `prefillEntry` into `survey-by-site.json`
-3. Push hub — every face with a known slug gets a green **This page** link (product name prefilled)
+Each public face gets **its own** Google Form titled about itself (e.g. “PulseChain Garden survey”).
 
-Until `defaultForm` is set, the rail still shows Demand · Talent · More.
+1. Run Apps Script `createAllFaceSurveys` in `surveys/builder-network/create-face-feedback-form.gs`
+2. Paste Logger `sites` (and `more`) into hub `survey-by-site.json`
+3. Push hub — footer shows **`<Product> survey`** · **All surveys**
+
+Until those hrefs are pasted, the product link still appears but lands on the surveys hub with `?face=` / `?product=` as a temporary stand-in.
 
 ## Change once
 

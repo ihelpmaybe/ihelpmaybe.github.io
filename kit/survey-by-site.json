@@ -12,20 +12,8 @@
     "policy",
     "about-crypto"
   ],
-  "network": [
-    {
-      "id": "demand",
-      "label": "Demand",
-      "href": "https://docs.google.com/forms/d/e/1FAIpQLSff-qybKWbKD43f5UrD3lo69XCHpebdV9qi_-3vcrO9mebssg/viewform"
-    },
-    {
-      "id": "talent",
-      "label": "Talent",
-      "href": "https://docs.google.com/forms/d/e/1FAIpQLScYrXLa-fmQO6vULwF7I4q8hz3SvxgRrUND2L92Y8BtfuLu3w/viewform"
-    }
-  ],
   "more": {
-    "label": "More",
+    "label": "All surveys",
     "href": "https://ihelpmaybe.github.io/surveys/"
   },
   "sites": {
