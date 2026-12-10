@@ -224,7 +224,7 @@
     const link = document.createElement("link");
     link.id = "ihmb-footer-css";
     link.rel = "stylesheet";
-    link.href = HUB + "/footer.css?v=9";
+    link.href = HUB + "/footer.css?v=10";
     document.head.appendChild(link);
   }
 
