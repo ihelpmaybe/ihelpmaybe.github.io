@@ -357,11 +357,20 @@
   }
 
   function ensureCss() {
+    const href = HUB + "/footer.css?v=13";
+    const links = document.querySelectorAll('link[rel="stylesheet"][href*="footer.css"]');
+    if (links.length) {
+      for (let i = 0; i < links.length; i++) {
+        links[i].href = href;
+        if (i === 0) links[i].id = links[i].id || "ihmb-footer-css";
+      }
+      return;
+    }
     if (document.getElementById("ihmb-footer-css")) return;
     const link = document.createElement("link");
     link.id = "ihmb-footer-css";
     link.rel = "stylesheet";
-    link.href = HUB + "/footer.css?v=12";
+    link.href = href;
     document.head.appendChild(link);
   }
 
@@ -394,7 +403,10 @@
     root.className = "ihmb-footer";
     root.setAttribute("role", "contentinfo");
     root.innerHTML =
+      '<span class="ihmb-footer-start">' +
       '<span class="ihmb-footer-downloads" hidden></span>' +
+      "</span>" +
+      '<span class="ihmb-footer-cluster">' +
       (showDonate
         ? '<span class="ihmb-footer-label"></span>' +
           '<code class="ihmb-footer-addr"></code>' +
@@ -403,13 +415,15 @@
       '<a class="ihmb-footer-link ihmb-footer-hub" rel="noopener">Hub</a>' +
       '<span class="ihmb-footer-survey-rail" aria-label="Surveys"></span>' +
       '<a class="ihmb-footer-link ihmb-footer-socials" rel="noopener">Socials</a>' +
-      '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>';
+      '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>' +
+      "</span>";
 
     const hubA = root.querySelector(".ihmb-footer-hub");
     const rail = root.querySelector(".ihmb-footer-survey-rail");
     const socialsA = root.querySelector(".ihmb-footer-socials");
     const xA = root.querySelector(".ihmb-footer-x");
     const downloads = root.querySelector(".ihmb-footer-downloads");
+    const start = root.querySelector(".ihmb-footer-start");
 
     hubA.href = (social && social.hub) || HUB + "/";
     socialsA.href = social.socials;
@@ -477,6 +491,11 @@
         any = true;
       }
       if (any) downloads.hidden = false;
+    }
+    if (start && downloads && downloads.hidden) {
+      start.setAttribute("hidden", "");
+    } else if (start) {
+      start.removeAttribute("hidden");
     }
 
     if (!showDonate || !tip) return;

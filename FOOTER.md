@@ -26,7 +26,7 @@ Hub always links back to https://ihelpmaybe.github.io/
 
 ```html
 <div id="ihmb-footer" data-ihmb-site="perch"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=12" />
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=13" />
 <script src="https://ihelpmaybe.github.io/footer.js" defer></script>
 ```
 

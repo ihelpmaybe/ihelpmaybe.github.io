@@ -1,10 +1,10 @@
-/* Shared ihelpmaybe site footer — tip · Hub · survey rail · Socials · X */
+/* Shared ihelpmaybe site footer — GitHub left · tip/Hub/surveys/Socials/X cluster */
 .ihmb-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0.35rem 0.55rem;
+  justify-content: flex-start;
+  gap: 0.45rem 0.75rem;
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -17,6 +17,27 @@
   color: #9a9a9a;
   background: transparent;
   position: relative;
+}
+
+.ihmb-footer-start {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+}
+
+.ihmb-footer-start[hidden] {
+  display: none !important;
+}
+
+.ihmb-footer-cluster {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.55rem;
+  min-width: 0;
 }
 
 .ihmb-footer-label {
@@ -81,7 +102,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 0.45rem;
-  order: -1;
 }
 
 .ihmb-footer-downloads[hidden] {
