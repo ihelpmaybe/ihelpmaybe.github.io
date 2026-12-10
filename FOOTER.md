@@ -1,6 +1,11 @@
 # Shared footer (hub)
 
-One footer for every public face: **tip jar · Hub · Surveys · Socials · X**.
+One footer for every public face: **tip jar · Hub · survey rail · Socials · X**.
+
+Survey rail (per page):
+- **This page** — product/face feedback form (from `survey-by-site.json`, prefilled with the visit slug label)
+- **Demand** · **Talent** — network surveys
+- **More** — full surveys hub list
 
 Socials is a normal link to its own page (`/socials/`), not a popup.
 
@@ -12,6 +17,7 @@ Hub always links back to https://ihelpmaybe.github.io/
 
 - https://ihelpmaybe.github.io/footer.js
 - https://ihelpmaybe.github.io/footer.css
+- https://ihelpmaybe.github.io/survey-by-site.json
 - https://ihelpmaybe.github.io/social.json
 - https://ihelpmaybe.github.io/donate.json
 - https://ihelpmaybe.github.io/socials/
@@ -19,19 +25,30 @@ Hub always links back to https://ihelpmaybe.github.io/
 ## Drop-in
 
 ```html
-<div id="ihmb-footer"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=4" />
-<script src="https://ihelpmaybe.github.io/footer.js?v=4" defer></script>
+<div id="ihmb-footer" data-ihmb-site="perch"></div>
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=12" />
+<script src="https://ihelpmaybe.github.io/footer.js" defer></script>
 ```
 
 Skip the tip jar on one page: put `data-ihmb-no-donate` on `#ihmb-footer` (or on `body`).
+
+Override this-page survey URL: `data-ihmb-survey="https://docs.google.com/forms/d/e/…/viewform"` on body or `#ihmb-footer`.
+
+## This-page form (activate once)
+
+1. Run Apps Script `createFaceFeedbackForm` in `surveys/builder-network/create-face-feedback-form.gs`
+2. Paste Logger `defaultForm` + `prefillEntry` into `survey-by-site.json`
+3. Push hub — every face with a known slug gets a green **This page** link (product name prefilled)
+
+Until `defaultForm` is set, the rail still shows Demand · Talent · More.
 
 ## Change once
 
 | Want | Edit |
 |------|------|
 | Tip address | donate.json (sign + deploy) |
-| Hub / X / Surveys / socials page URL | social.json (`socials`) |
+| Hub / X / socials page URL | social.json (`socials`) |
+| This-page + Demand/Talent map | survey-by-site.json |
 | X group join links on the socials page | social.json (`groupChats`) |
 | Look | footer.css |
 | No tip on one face | `data-ihmb-no-donate` on the mount |

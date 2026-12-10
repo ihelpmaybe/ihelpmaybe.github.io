@@ -1,6 +1,7 @@
 /**
- * Shared ihelpmaybe footer — tip jar + Hub + Surveys + Socials + X.
- * Host: https://ihelpmaybe.github.io/footer.js (+ footer.css)
+ * Shared ihelpmaybe footer — tip jar + Hub + survey rail + Socials + X.
+ * Survey rail: this-page product form · Demand · Talent · More (hub list).
+ * Host: https://ihelpmaybe.github.io/footer.js (+ footer.css · survey-by-site.json)
  *
  * Use:
  *   <div id="ihmb-footer"></div>
@@ -8,16 +9,22 @@
  *   <script src="https://ihelpmaybe.github.io/footer.js" defer></script>
  *
  * Or set data-ihmb-footer on <body> to auto-append a mount.
+ * Optional: data-ihmb-survey="https://…" on body/#ihmb-footer overrides this-page form.
  */
 (function () {
   const HUB = "https://ihelpmaybe.github.io";
   const DONATE_URL = HUB + "/donate.json";
   const SOCIAL_URL = HUB + "/social.json";
+  const SURVEY_MAP_URL = HUB + "/survey-by-site.json";
   const FALLBACK_ADDR = "0x64fB4919D9336a059cbD5F4428E319d0F232F64d";
   const FALLBACK_LABEL = "Donate (PLS / PulseChain)";
   const FALLBACK_SURVEYS = HUB + "/surveys/";
   const FALLBACK_SOCIALS = HUB + "/socials/";
   const FALLBACK_X = "https://x.com/StakeHEX5555";
+  const FALLBACK_DEMAND =
+    "https://docs.google.com/forms/d/e/1FAIpQLSff-qybKWbKD43f5UrD3lo69XCHpebdV9qi_-3vcrO9mebssg/viewform";
+  const FALLBACK_TALENT =
+    "https://docs.google.com/forms/d/e/1FAIpQLScYrXLa-fmQO6vULwF7I4q8hz3SvxgRrUND2L92Y8BtfuLu3w/viewform";
   const PUBKEY_B64 = "MCowBQYDK2VwAyEAL0vlzfs/pP7qrgq3K61S1MisC0YCCSTJuiOrrVXlw2w=";
   const ADDR_RE = /^0x[a-fA-F0-9]{40}$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -73,6 +80,136 @@
       return u.href;
     } catch (_) {
       return FALLBACK_X;
+    }
+  }
+
+  function cleanSurveyHref(raw) {
+    const href = String(raw || "").trim();
+    if (!href) return null;
+    try {
+      const u = new URL(href);
+      if (u.protocol !== "https:") return null;
+      const host = u.hostname;
+      if (
+        host !== "ihelpmaybe.github.io" &&
+        host !== "docs.google.com" &&
+        host !== "forms.gle"
+      ) {
+        return null;
+      }
+      if (host === "docs.google.com" && u.pathname.indexOf("/forms/") !== 0) {
+        return null;
+      }
+      return u.href;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function attrSurveyOverride() {
+    const raw =
+      (document.body && document.body.getAttribute("data-ihmb-survey")) ||
+      (document.getElementById("ihmb-footer") &&
+        document.getElementById("ihmb-footer").getAttribute("data-ihmb-survey")) ||
+      "";
+    return cleanSurveyHref(raw);
+  }
+
+  function withProductPrefill(formUrl, entryId, productLabel) {
+    const base = cleanSurveyHref(formUrl);
+    if (!base) return null;
+    const label = String(productLabel || "").trim();
+    const entry = String(entryId || "").trim();
+    if (!label || !entry || !/^\d+$/.test(entry)) return base;
+    try {
+      const u = new URL(base);
+      u.searchParams.set("usp", "pp_url");
+      u.searchParams.set("entry." + entry, label);
+      return u.href;
+    } catch (_) {
+      return base;
+    }
+  }
+
+  async function resolveSurveyRail() {
+    const slug = siteSlug();
+    const override = attrSurveyOverride();
+    const fallback = {
+      product: null,
+      network: [
+        { id: "demand", label: "Demand", href: FALLBACK_DEMAND },
+        { id: "talent", label: "Talent", href: FALLBACK_TALENT },
+      ],
+      more: { label: "More", href: FALLBACK_SURVEYS },
+    };
+    try {
+      const res = await fetch(SURVEY_MAP_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error("survey-map");
+      const data = await res.json();
+      if (!data || Number(data.v) !== 1) throw new Error("survey-map-v");
+
+      const skip = Array.isArray(data.skipSlugs) ? data.skipSlugs : [];
+      const sites = data.sites && typeof data.sites === "object" ? data.sites : {};
+      const siteRow = sites[slug] && typeof sites[slug] === "object" ? sites[slug] : null;
+      const productLabel =
+        (siteRow && siteRow.label) ||
+        (data.defaultLabel ? String(data.defaultLabel) : "This page");
+
+      let productHref = override;
+      if (!productHref && siteRow && siteRow.href) {
+        productHref = cleanSurveyHref(siteRow.href);
+      }
+      if (!productHref && data.defaultForm && skip.indexOf(slug) === -1) {
+        productHref = withProductPrefill(
+          data.defaultForm,
+          data.prefillEntry,
+          productLabel
+        );
+      }
+      if (skip.indexOf(slug) !== -1 && !override) {
+        productHref = null;
+      }
+
+      const network = [];
+      const rawNet = Array.isArray(data.network) ? data.network : [];
+      for (let i = 0; i < rawNet.length; i++) {
+        const row = rawNet[i];
+        if (!row) continue;
+        const href = cleanSurveyHref(row.href);
+        if (!href) continue;
+        network.push({
+          id: String(row.id || ""),
+          label: String(row.label || row.id || "Survey"),
+          href: href,
+        });
+      }
+      if (!network.length) network.push.apply(network, fallback.network);
+
+      const moreHref = cleanSurveyHref(
+        (data.more && data.more.href) || data.surveys || FALLBACK_SURVEYS
+      );
+      return {
+        product: productHref
+          ? {
+              label: productLabel === "This page" ? "This page" : productLabel,
+              href: productHref,
+            }
+          : null,
+        network: network,
+        more: {
+          label: (data.more && data.more.label) || "More",
+          href: moreHref || FALLBACK_SURVEYS,
+        },
+      };
+    } catch (_) {
+      const productHref = override;
+      return {
+        product: productHref
+          ? { label: "This page", href: productHref }
+          : null,
+        network: fallback.network,
+        more: fallback.more,
+      };
     }
   }
 
@@ -224,7 +361,7 @@
     const link = document.createElement("link");
     link.id = "ihmb-footer-css";
     link.rel = "stylesheet";
-    link.href = HUB + "/footer.css?v=8";
+    link.href = HUB + "/footer.css?v=12";
     document.head.appendChild(link);
   }
 
@@ -251,34 +388,71 @@
     ensureCss();
     const showDonate = wantsDonate(root);
     const social = await resolveSocial();
+    const surveyRail = await resolveSurveyRail();
     const tip = showDonate ? await resolveDonate() : null;
     const tile = await resolveHubNavTile();
     root.className = "ihmb-footer";
     root.setAttribute("role", "contentinfo");
     root.innerHTML =
+      '<span class="ihmb-footer-downloads" hidden></span>' +
       (showDonate
         ? '<span class="ihmb-footer-label"></span>' +
           '<code class="ihmb-footer-addr"></code>' +
           '<button type="button" class="ihmb-footer-copy">Copy</button>'
         : "") +
       '<a class="ihmb-footer-link ihmb-footer-hub" rel="noopener">Hub</a>' +
-      '<a class="ihmb-footer-link ihmb-footer-surveys" rel="noopener">Surveys</a>' +
+      '<span class="ihmb-footer-survey-rail" aria-label="Surveys"></span>' +
       '<a class="ihmb-footer-link ihmb-footer-socials" rel="noopener">Socials</a>' +
-      '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>' +
-      '<span class="ihmb-footer-downloads" hidden></span>';
+      '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>';
 
     const hubA = root.querySelector(".ihmb-footer-hub");
-    const surveysA = root.querySelector(".ihmb-footer-surveys");
+    const rail = root.querySelector(".ihmb-footer-survey-rail");
     const socialsA = root.querySelector(".ihmb-footer-socials");
     const xA = root.querySelector(".ihmb-footer-x");
     const downloads = root.querySelector(".ihmb-footer-downloads");
 
     hubA.href = (social && social.hub) || HUB + "/";
-    surveysA.href = social.surveys;
     socialsA.href = social.socials;
     xA.href = social.xUrl;
     xA.textContent = "X";
     xA.setAttribute("title", social.xHandle);
+
+    if (rail && surveyRail) {
+      if (surveyRail.product && surveyRail.product.href) {
+        const productA = document.createElement("a");
+        productA.className =
+          "ihmb-footer-link ihmb-footer-product-survey";
+        productA.rel = "noopener noreferrer";
+        productA.target = "_blank";
+        productA.href = surveyRail.product.href;
+        productA.textContent = surveyRail.product.label || "This page";
+        productA.setAttribute("title", "Survey for this page");
+        rail.appendChild(productA);
+      }
+      const net = surveyRail.network || [];
+      for (let i = 0; i < net.length; i++) {
+        const row = net[i];
+        if (!row || !row.href) continue;
+        const a = document.createElement("a");
+        a.className = "ihmb-footer-link ihmb-footer-network-survey";
+        a.rel = "noopener noreferrer";
+        a.target = "_blank";
+        a.href = row.href;
+        a.textContent = row.label || "Survey";
+        rail.appendChild(a);
+      }
+      const moreA = document.createElement("a");
+      moreA.className = "ihmb-footer-link ihmb-footer-surveys";
+      moreA.rel = "noopener";
+      moreA.href =
+        (surveyRail.more && surveyRail.more.href) ||
+        social.surveys ||
+        FALLBACK_SURVEYS;
+      moreA.textContent =
+        (surveyRail.more && surveyRail.more.label) || "More";
+      moreA.setAttribute("title", "All surveys");
+      rail.appendChild(moreA);
+    }
 
     if (tile && Array.isArray(tile.links) && downloads) {
       const kinds = ["github", "apk", "releases", "peek"];
@@ -292,11 +466,13 @@
         const href = cleanDownloadHref(link.href, kind);
         if (!href) continue;
         const a = document.createElement("a");
-        a.className = "ihmb-footer-link";
+        a.className =
+          "ihmb-footer-link" +
+          (kind === "github" ? " ihmb-footer-github" : "");
         a.rel = "noopener noreferrer";
         a.target = "_blank";
         a.href = href;
-        a.textContent = link.label || kind;
+        a.textContent = link.label || (kind === "github" ? "GitHub" : kind);
         downloads.appendChild(a);
         any = true;
       }

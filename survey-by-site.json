@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "updated": "2026-12-10",
+  "defaultForm": "",
+  "defaultLabel": "This page",
+  "prefillEntry": "",
+  "skipSlugs": [
+    "hub",
+    "surveys",
+    "questionnaires",
+    "socials",
+    "policy",
+    "about-crypto"
+  ],
+  "network": [
+    {
+      "id": "demand",
+      "label": "Demand",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSff-qybKWbKD43f5UrD3lo69XCHpebdV9qi_-3vcrO9mebssg/viewform"
+    },
+    {
+      "id": "talent",
+      "label": "Talent",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLScYrXLa-fmQO6vULwF7I4q8hz3SvxgRrUND2L92Y8BtfuLu3w/viewform"
+    }
+  ],
+  "more": {
+    "label": "More",
+    "href": "https://ihelpmaybe.github.io/surveys/"
+  },
+  "sites": {
+    "guide": { "label": "HEX TV Guide" },
+    "chart": { "label": "From The Bottom" },
+    "garden": { "label": "PulseChain Garden" },
+    "hearts": { "label": "Heart’s Archive" },
+    "sellhex": { "label": "SellHEX" },
+    "hex-watch": { "label": "HEX Watch" },
+    "hsi-watch": { "label": "HSI Watch" },
+    "bake-hex-today": { "label": "Bake HEX Today" },
+    "hsi-today": { "label": "HSI Today" },
+    "chain-brief": { "label": "Chain Brief" },
+    "tip": { "label": "Tip wallet" },
+    "sandbox": { "label": "Pulse Sandbox" },
+    "pulse-alerts": { "label": "Pulse Automation" },
+    "hex-channels": { "label": "HEX Channels" },
+    "pulse-hex-daily": { "label": "Pulse HEX Daily" },
+    "delta": { "label": "Delta Discounts" },
+    "free-super-chat": { "label": "Free Super Chat" },
+    "just-the-tip": { "label": "Just The Tip" },
+    "pulsetape": { "label": "PulseTape" },
+    "hex-sim": { "label": "HEX Stake Sim" },
+    "hex-calculator": { "label": "hex calculator" },
+    "hex-clout": { "label": "Hex Clout" },
+    "perch": { "label": "Pulse Perch" },
+    "pulse-heartbeat": { "label": "Pulse Heartbeat" },
+    "pulse-stats": { "label": "PulseChain Statistics" },
+    "bubbles": { "label": "Bubbles" },
+    "ihmb-start": { "label": "Start" }
+  }
+}
