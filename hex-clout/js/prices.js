@@ -29,14 +29,24 @@
     return Number.isFinite(n) && n > 0 ? n : null;
   }
 
-  /** Highest-liquidity pair on a chain; DexScreener ranks vary so liquidity.usd wins. */
-  function bestUsdOnChain(pairs, chainId) {
+  /** USD for `tokenAddress` on a chain. Dex priceUsd is always the *base* token. */
+  function bestUsdOnChain(pairs, chainId, tokenAddress) {
     if (!Array.isArray(pairs) || !pairs.length) return null;
+    const want = String(tokenAddress || "").toLowerCase();
     let best = null;
     let bestLiq = -1;
     for (const p of pairs) {
       if (p?.chainId !== chainId) continue;
-      const usd = parseUsd(p.priceUsd);
+      const base = String(p?.baseToken?.address || "").toLowerCase();
+      const quote = String(p?.quoteToken?.address || "").toLowerCase();
+      const raw = parseUsd(p.priceUsd);
+      if (raw == null) continue;
+      let usd = null;
+      if (base === want) usd = raw;
+      else if (quote === want) {
+        const native = Number(p?.priceNative);
+        if (Number.isFinite(native) && native > 0) usd = raw / native;
+      } else continue;
       if (usd == null) continue;
       const liq = Number(p?.liquidity?.usd) || 0;
       if (liq > bestLiq) {
@@ -73,8 +83,9 @@
       (async () => {
         try {
           const pairs = await fetchDexPairs(HEX);
-          out.hexUSD = bestUsdOnChain(pairs, "pulsechain");
-          out.ehexUSD = bestUsdOnChain(pairs, "ethereum");
+          // Same address on both chains: Pulse = pHEX, Ethereum = HEX (not Pulse eHEX).
+          out.hexUSD = bestUsdOnChain(pairs, "pulsechain", HEX);
+          out.ehexUSD = bestUsdOnChain(pairs, "ethereum", HEX);
           if (out.hexUSD == null && out.ehexUSD == null) {
             errors.push("HEX: no priced pairs");
           }
@@ -85,7 +96,7 @@
       (async () => {
         try {
           const pairs = await fetchDexPairs(WPLS);
-          out.plsUSD = bestUsdOnChain(pairs, "pulsechain");
+          out.plsUSD = bestUsdOnChain(pairs, "pulsechain", WPLS);
           if (out.plsUSD == null) errors.push("PLS: no priced pairs");
         } catch (e) {
           errors.push(`PLS: ${e?.message || "fetch failed"}`);
@@ -94,7 +105,7 @@
       (async () => {
         try {
           const pairs = await fetchDexPairs(PLSX);
-          out.plsxUSD = bestUsdOnChain(pairs, "pulsechain");
+          out.plsxUSD = bestUsdOnChain(pairs, "pulsechain", PLSX);
           if (out.plsxUSD == null) errors.push("PLSX: no priced pairs");
         } catch (e) {
           errors.push(`PLSX: ${e?.message || "fetch failed"}`);
