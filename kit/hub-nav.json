@@ -2,7 +2,7 @@
   "v": 1,
   "hub": "https://ihelpmaybe.github.io/",
   "allApps": "https://ihelpmaybe.github.io/#work",
-  "generatedAt": "2026-12-09T09:10:04.841Z",
+  "generatedAt": "2026-12-10T08:14:57.671Z",
   "sections": [
     {
       "id": "work",
@@ -72,7 +72,8 @@
           "visitSlug": "perch",
           "paths": [
             "/pulse-perch/",
-            "/pulse-trezor/"
+            "/pulse-trezor/",
+            "/pulse-perch-everywhere/"
           ],
           "name": "Pulse Perch",
           "desc": "Trezor wallet face for Pulse — bag, send, swap, WalletConnect",
