@@ -150,6 +150,13 @@
     return "normal";
   }
 
+  function toneFor(title) {
+    const t = String(title || "");
+    let h = 0;
+    for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0;
+    return String((h % 8) + 1);
+  }
+
   function buildWidget(w) {
     const widget = document.createElement("section");
     widget.className = "widget";
@@ -157,6 +164,7 @@
     const title = decode(w.title || "");
     const kind = widgetKind(title);
     if (kind === "ours-primary" || kind === "ours-dup") widget.classList.add("ours");
+    widget.dataset.tone = kind === "ours-primary" ? "ours" : toneFor(title);
 
     if (title) {
       const h2 = document.createElement("h2");
@@ -324,7 +332,7 @@
     }, 120);
   });
 
-  fetch("./plstart.json?v=2026-12-11f", { cache: "no-store" })
+  fetch("./plstart.json?v=2026-12-11g", { cache: "no-store" })
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
