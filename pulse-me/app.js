@@ -3,7 +3,6 @@
   const snapEl = document.getElementById("snap");
   const linkCountEl = document.getElementById("link-count");
   const shownEl = document.getElementById("shown");
-  const qEl = document.getElementById("q");
 
   /** @type {{columns: any[], linkCount?: number, cloned?: string, enriched?: string, healthChecked?: string, owner?: string, title?: string}} */
   let data = { columns: [] };
@@ -128,7 +127,6 @@
     a.target = "_blank";
     const label = decode(link.t || href);
     a.title = decode(link.d || label);
-    a.dataset.hay = `${label} ${decode(link.d || "")} ${href}`.toLowerCase();
     attachFavicon(a, href, label);
     const name = document.createElement("span");
     name.className = "name";
@@ -287,43 +285,9 @@
     if (linkCountEl) {
       linkCountEl.textContent = String(data.linkCount || totalLinks);
     }
-    applyFilter(qEl ? qEl.value : "");
-  }
-
-  function applyFilter(raw) {
-    const q = String(raw || "").trim().toLowerCase();
-    let shown = 0;
-    const rows = board.querySelectorAll("a.row");
-    for (const a of rows) {
-      const ok = !q || (a.dataset.hay || "").includes(q);
-      a.classList.toggle("hidden", !ok);
-      if (ok) shown += 1;
-    }
-    for (const widget of board.querySelectorAll(".widget")) {
-      if (widget.dataset.type !== "urllist") {
-        widget.classList.toggle("hidden", Boolean(q));
-        continue;
-      }
-      const any = widget.querySelector("a.row:not(.hidden)");
-      widget.classList.toggle("hidden", Boolean(q) && !any);
-    }
-    for (const rail of board.querySelectorAll(".ours-rail")) {
-      const any = rail.querySelector(".widget:not(.hidden)");
-      rail.classList.toggle("hidden", Boolean(q) && !any);
-    }
-    for (const col of board.querySelectorAll(".col")) {
-      const any = col.querySelector(".widget:not(.hidden)");
-      col.style.display = q && !any ? "none" : "";
-    }
     if (shownEl) {
-      shownEl.textContent = q
-        ? `${shown} shown · filter “${raw.trim()}”`
-        : `${totalLinks} links`;
+      shownEl.textContent = `${totalLinks} links`;
     }
-  }
-
-  if (qEl) {
-    qEl.addEventListener("input", () => applyFilter(qEl.value));
   }
 
   let resizeTimer = 0;
@@ -334,7 +298,7 @@
     }, 120);
   });
 
-  fetch("./plstart.json?v=2026-12-11m", { cache: "no-store" })
+  fetch("./plstart.json?v=2026-12-11n", { cache: "no-store" })
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();

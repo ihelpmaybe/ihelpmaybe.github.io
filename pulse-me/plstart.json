@@ -3,7 +3,7 @@
   "source": "https://start.me/p/gGQ09M/plstart-me",
   "owner": "ihelpmaybe",
   "cloned": "2026-11-30",
-  "linkCount": 456,
+  "linkCount": 457,
   "columns": [
     {
       "width": 2,
@@ -47,6 +47,11 @@
             {
               "t": "Tree News",
               "u": "https://news.treeofalpha.com/"
+            },
+            {
+              "t": "Pulse Paperboy",
+              "u": "https://pulsepaperboy.com/",
+              "d": "PulseChain news, markets, and educational guides"
             },
             {
               "t": "GitHub",

@@ -33,10 +33,28 @@
   }
   </script>
   <style>html,body{background:#000;color:#e8e8e8;margin:0}</style>
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./guide-bars.css?v=1" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
   <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css" />
 </head>
 <body data-ihmb-site="pulse-me">
+  <header class="board-chrome pulse-me-feed" id="lt-guide-bars" aria-label="Live prices and news">
+    <div class="ticker" id="lt-live-bar" hidden>
+      <div class="ticker-track" id="lt-live-track"></div>
+    </div>
+    <div class="price-ticker">
+      <div class="price-crawl" aria-label="PulseChain prices">
+        <div class="ticker-track" id="lt-price-track"></div>
+      </div>
+    </div>
+    <div class="news-ticker" id="lt-news-ticker">
+      <div class="news-crawl" aria-label="News">
+        <div class="ticker-track" id="lt-news-track" aria-live="polite">
+          <span class="tick muted">NEWS · Loading headlines…</span>
+        </div>
+      </div>
+    </div>
+  </header>
   <div class="shell">
     <header class="top">
       <div class="brand">
@@ -44,13 +62,8 @@
         <p class="tag">PulseChain start directory · ihelpmaybe stack</p>
       </div>
       <div class="top-actions">
-        <label class="search">
-          <span class="sr-only">Filter links</span>
-          <input id="q" type="search" placeholder="Filter…" autocomplete="off" spellcheck="false" />
-        </label>
         <a class="hub primary" href="https://ihelpmaybe.github.io/" rel="noopener">Hub</a>
         <a class="hub" href="https://ihelpmaybe.github.io/socials/" rel="noopener">Socials</a>
-        <a class="hub quiet" href="https://start.me/p/gGQ09M/plstart-me" rel="noopener" target="_blank">Source board</a>
       </div>
     </header>
 
@@ -65,12 +78,26 @@
 
     <footer class="foot">
       <span>Pulse Me · DYOR · not affiliated with listed projects · not financial advice</span>
-      <span id="shown"></span>
+      <span class="foot-meta">
+        <span id="shown"></span>
+        <a class="source" href="https://start.me/p/gGQ09M/plstart-me" rel="noopener" target="_blank">Source board</a>
+      </span>
     </footer>
   </div>
 
   <div id="ihmb-footer" data-ihmb-site="pulse-me"></div>
-  <script src="./app.js?v=8" defer></script>
+  <script>
+    window.IHMB_GUIDE_BARS = {
+      feedUrl: "https://ihelpmaybe.github.io/hex-tv-guide/data/feed.js",
+      paperboyUrl: "./paperboy.json",
+      paperboy: true,
+      showPrices: true,
+      showNews: true,
+      barSpeeds: { live: 36, prices: 44, news: 18 },
+    };
+  </script>
+  <script src="./guide-bars.js?v=1" defer></script>
+  <script src="./app.js?v=9" defer></script>
   <script src="https://ihelpmaybe.github.io/footer.js?v=8" defer></script>
 </body>
 </html>
