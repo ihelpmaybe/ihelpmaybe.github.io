@@ -332,7 +332,7 @@
     }, 120);
   });
 
-  fetch("./plstart.json?v=2026-12-11g", { cache: "no-store" })
+  fetch("./plstart.json?v=2026-12-11h", { cache: "no-store" })
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
