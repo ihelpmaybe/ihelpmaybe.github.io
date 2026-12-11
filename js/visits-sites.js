@@ -3,6 +3,7 @@
  * Includes pages that are Live, Peek, kit, or not visit-wired yet.
  * slug = what the pixel writes · label = what the board shows.
  * One public name per product — legacy redirect stubs are not listed.
+ * Keep in sync with desk tts/js/visits-sites.js when slugs change.
  */
 window.IHMB_VISIT_SITES = [
   { slug: "hub", label: "Hub", path: "/" },
@@ -23,6 +24,7 @@ window.IHMB_VISIT_SITES = [
   { slug: "pulse-hex-daily", label: "Pulse HEX Daily", path: "/pulse-hex-daily/" },
   { slug: "delta", label: "Delta Discounts", path: "/pulse-delta-discounts/" },
   { slug: "free-super-chat", label: "Free Super Chat", path: "/free-super-chat/" },
+  { slug: "bubbles", label: "Bubbles", path: "/bubbles/" },
   { slug: "hex-church", label: "Hex Church", path: "/hex-church/" },
   { slug: "just-the-tip", label: "Just The Tip", path: "/Just-The-Tip/" },
   { slug: "pulsetape", label: "PulseTape", path: "" },
@@ -46,5 +48,5 @@ window.IHMB_VISIT_SITES = [
   { slug: "ihmb-start", label: "ihelpmaybe Start", path: "/start/" },
   { slug: "pulse-stats", label: "PulseChain Statistics", path: "/pulse-stats/" },
   { slug: "bropulse", label: "BroPulse", path: "/bropulse/" },
+  { slug: "hex-countdown", label: "Hex Countdown", path: "/hex-countdown/" },
 ];
-

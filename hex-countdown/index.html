@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <style>html,body{background:#000;color:#e8e8e8;margin:0}</style>
+  <title>Hex Countdown — HEX stake maturity widget</title>
+  <meta name="description" content="Android home-screen and Wear countdown for HEX stake maturity plus 14-day grace. Unofficial. Not financial advice." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ihelpmaybe.github.io/hex-countdown/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hex Countdown" />
+  <meta property="og:title" content="Hex Countdown" />
+  <meta property="og:description" content="HEX stake maturity + 14-day grace on your phone and watch. Unofficial. Not financial advice." />
+  <meta property="og:url" content="https://ihelpmaybe.github.io/hex-countdown/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Hex Countdown" />
+  <meta name="twitter:description" content="HEX stake maturity + 14-day grace on your phone and watch." />
+  <link rel="icon" href="https://ihelpmaybe.github.io/favicon.ico" />
+  <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e8e8e8;
+      --mute: #9a9a9a;
+      --line: #2a2a2a;
+      --accent: #7dcea0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: 1.25rem 1.25rem 5rem;
+    }
+    main {
+      max-width: 34rem;
+      margin: 0 auto;
+    }
+    .brand {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin: 0 0 0.55rem;
+    }
+    h1 {
+      margin: 0 0 0.55rem;
+      font-size: clamp(1.65rem, 4vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .lede {
+      margin: 0 0 1.35rem;
+      color: var(--mute);
+      font-size: 1rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 0 0 1.5rem;
+    }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.45rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: #121212;
+    }
+    a.btn.primary {
+      background: var(--accent);
+      color: #04140a;
+      border-color: transparent;
+    }
+    a.btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    ul {
+      margin: 0 0 1.25rem;
+      padding-left: 1.15rem;
+      color: var(--mute);
+    }
+    li { margin: 0.25rem 0; }
+    .nfa {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #6e6e6e;
+    }
+    .hub {
+      display: inline-block;
+      margin-top: 1.25rem;
+      color: var(--mute);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body data-ihmb-site="hex-countdown">
+  <main>
+    <p class="brand">ihelpmaybe</p>
+    <h1>Hex Countdown</h1>
+    <p class="lede">
+      Home-screen and Wear countdown for HEX stake maturity plus the 14-day grace window.
+      Paste a wallet or import a HEX Watch maturity calendar.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/ihelpmaybe/PulseChain-Widgets/releases/latest" rel="noopener">Get the APK</a>
+      <a class="btn" href="https://github.com/ihelpmaybe/PulseChain-Widgets#hex-countdown" rel="noopener">Source &amp; notes</a>
+      <a class="btn" href="https://ihelpmaybe.github.io/hex-watch/" rel="noopener">HEX Watch</a>
+    </div>
+    <ul>
+      <li>Same stake read shape as HEX Watch</li>
+      <li>No background RPC — refresh on paste, tap, or maturity/grace alarm</li>
+      <li>PulseChain and Ethereum open stakes</li>
+    </ul>
+    <p class="nfa">Unofficial. Not financial advice. Sideload at your own risk.</p>
+    <a class="hub" href="https://ihelpmaybe.github.io/">← Hub</a>
+  </main>
+
+  <div id="ihmb-footer" data-ihmb-site="hex-countdown"></div>
+  <script src="https://ihelpmaybe.github.io/footer.js?v=7" defer></script>
+</body>
+</html>
