@@ -27,8 +27,25 @@
   <title>PulseChain Socials — ihelpmaybe</title>
   <link rel="stylesheet" href="./styles.css?v=47" />
   <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=14" />
+  <link rel="stylesheet" href="https://ihelpmaybe.github.io/kit/guide-bars.css?v=2" />
 </head>
 <body data-ihmb-site="socials" style="background:#000;color:#e8e8e8;margin:0">
+  <header class="board-chrome" id="lt-guide-bars" aria-label="Live prices and news">
+    <div class="ticker" id="lt-live-bar" hidden>
+      <div class="ticker-track" id="lt-live-track"></div>
+    </div>
+    <div class="price-ticker">
+      <div class="price-crawl" aria-label="PulseChain prices">
+        <div class="ticker-track" id="lt-price-track"></div>
+      </div>
+    </div>
+    <div class="news-ticker" id="lt-news-ticker">
+      <div class="news-crawl" aria-label="News">
+        <div class="ticker-track" id="lt-news-track" aria-live="polite"></div>
+      </div>
+    </div>
+  </header>
+
   <header class="hero">
     <div class="hero-inner">
       <button type="button" class="hero-mark-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to HEX theme" title="Switch theme">
@@ -59,5 +76,6 @@
     defer
   ></script>
   <script src="./app.js?v=49" defer></script>
+  <script src="https://ihelpmaybe.github.io/kit/guide-bars.js?v=2" defer></script>
 </body>
 </html>

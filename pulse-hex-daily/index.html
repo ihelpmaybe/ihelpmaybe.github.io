@@ -38,8 +38,20 @@
   <style>html,body{background:#000;color:#e8eaed}</style>
   <link rel="stylesheet" href="./styles.css" />
   <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" defer></script>
+  <link rel="stylesheet" href="https://ihelpmaybe.github.io/kit/guide-bars.css?v=2" />
 </head>
 <body data-ihmb-site="pulse-hex-daily">
+  <header class="board-chrome" id="lt-guide-bars" aria-label="Live prices and news">
+    <div class="ticker" id="lt-live-bar" hidden>
+      <div class="ticker-track" id="lt-live-track"></div>
+    </div>
+    <div class="news-ticker" id="lt-news-ticker">
+      <div class="news-crawl" aria-label="News">
+        <div class="ticker-track" id="lt-news-track" aria-live="polite"></div>
+      </div>
+    </div>
+  </header>
+
   <main class="wrap">
     <h1 id="pageTitle">Pulse HEX Daily · Pulse</h1>
     <p class="sub">Click a card for a chart. Glow = outsized move (green / red / amber). Esc closes chart.</p>
@@ -123,5 +135,7 @@
     defer
   ></script>
   <script src="./app.js" defer></script>
+  <script>window.IHMB_GUIDE_BARS={showPrices:false};</script>
+  <script src="https://ihelpmaybe.github.io/kit/guide-bars.js?v=2" defer></script>
 </body>
 </html>
