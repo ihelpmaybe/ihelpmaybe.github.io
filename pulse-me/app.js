@@ -204,14 +204,40 @@
     return widget;
   }
 
+  function colCount() {
+    const w = window.innerWidth || 1200;
+    if (w <= 720) return 2;
+    if (w <= 1100) return 3;
+    return 4;
+  }
+
+  function packColumns(widgets, n) {
+    const cols = Array.from({ length: n }, () => []);
+    const heights = Array.from({ length: n }, () => 0);
+    const scored = widgets.map((w) => ({
+      w,
+      weight: Math.max(1, (w.links || []).length || (w.type === "notes" ? 4 : 2)),
+    }));
+    scored.sort((a, b) => b.weight - a.weight);
+    for (const item of scored) {
+      let best = 0;
+      for (let i = 1; i < n; i++) {
+        if (heights[i] < heights[best]) best = i;
+      }
+      cols[best].push(item.w);
+      heights[best] += item.weight;
+    }
+    return cols;
+  }
+
   function render() {
     board.replaceChildren();
     totalLinks = 0;
     const columns = Array.isArray(data.columns) ? data.columns : [];
 
     const ours = [];
-    const restCols = columns.map((col) => {
-      const keep = [];
+    const rest = [];
+    for (const col of columns) {
       for (const w of col.widgets || []) {
         const title = decode(w.title || "");
         const kind = widgetKind(title);
@@ -219,11 +245,14 @@
           ours.push(w);
           continue;
         }
-        if (kind === "ours-dup") continue; // one ours rail is enough
-        keep.push(w);
+        if (kind === "ours-dup") continue;
+        rest.push(w);
       }
-      return { ...col, widgets: keep };
-    });
+    }
+
+    const n = colCount();
+    board.classList.remove("cols-2", "cols-3", "cols-4");
+    board.classList.add(n === 2 ? "cols-2" : n === 3 ? "cols-3" : "cols-4");
 
     if (ours.length) {
       const rail = document.createElement("div");
@@ -233,12 +262,12 @@
       board.appendChild(rail);
     }
 
-    // Flat widget grid (centered) — no left-stacked column rail
-    const rest = [];
-    for (const col of restCols) {
-      for (const w of col.widgets || []) rest.push(w);
+    for (const bucket of packColumns(rest, n)) {
+      const colEl = document.createElement("div");
+      colEl.className = "col";
+      for (const w of bucket) colEl.appendChild(buildWidget(w));
+      board.appendChild(colEl);
     }
-    for (const w of rest) board.appendChild(buildWidget(w));
 
     if (snapEl) {
       const bits = [data.enriched || data.cloned || "unknown"];
@@ -272,6 +301,10 @@
       const any = rail.querySelector(".widget:not(.hidden)");
       rail.classList.toggle("hidden", Boolean(q) && !any);
     }
+    for (const col of board.querySelectorAll(".col")) {
+      const any = col.querySelector(".widget:not(.hidden)");
+      col.style.display = q && !any ? "none" : "";
+    }
     if (shownEl) {
       shownEl.textContent = q
         ? `${shown} shown · filter “${raw.trim()}”`
@@ -283,7 +316,15 @@
     qEl.addEventListener("input", () => applyFilter(qEl.value));
   }
 
-  fetch("./plstart.json?v=2026-12-11e", { cache: "no-store" })
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (data && Array.isArray(data.columns)) render();
+    }, 120);
+  });
+
+  fetch("./plstart.json?v=2026-12-11f", { cache: "no-store" })
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
