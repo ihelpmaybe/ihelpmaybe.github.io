@@ -3,7 +3,7 @@
   "source": "https://start.me/p/gGQ09M/plstart-me",
   "owner": "ihelpmaybe",
   "cloned": "2026-11-30",
-  "linkCount": 480,
+  "linkCount": 479,
   "columns": [
     {
       "width": 2,
@@ -1169,10 +1169,6 @@
             {
               "t": "Distributed MsgBoard",
               "u": "https://msgboard.xyz/"
-            },
-            {
-              "t": "Smartcontractgui.xyz",
-              "u": "https://www.smartcontractgui.xyz/"
             },
             {
               "t": "PulseChain RPC and Chain settings",
@@ -2380,6 +2376,6 @@
     "sellhex",
     "surveys"
   ],
-  "healthRemoved": 38,
-  "healthChecked": "2026-12-05"
+  "healthRemoved": 1,
+  "healthChecked": "2026-12-11"
 }
