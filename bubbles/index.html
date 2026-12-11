@@ -15,11 +15,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Bubbles</title>
   <style>html,body{background:#000;color:#e8e8e8;margin:0}</style>
-  <link rel="stylesheet" href="styles.css?v=43">
-  <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=4">
+  <link rel="stylesheet" href="kit/pack.css?v=81">
+  <link rel="stylesheet" href="styles.css?v=88">
+  <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=63">
   <link rel="stylesheet" href="https://ihelpmaybe.github.io/kit/guide-bars.css?v=2" />
 </head>
-<body data-ihmb-site="bubbles">
+<body data-ihmb-site="bubbles" data-build="81">
   <header class="board-chrome" id="lt-guide-bars" aria-label="Live prices and news">
     <div class="ticker" id="lt-live-bar" hidden>
       <div class="ticker-track" id="lt-live-track"></div>
@@ -38,18 +39,34 @@
 
   <a class="skip" href="#stage">Skip to map</a>
 
-  <header class="top">
-    <div class="brand-row">
-      <h1>Bubbles</h1>
-      <div class="modes" role="tablist" aria-label="Data set">
-        <button type="button" class="mode is-on" role="tab" id="tab-coins" aria-selected="true" aria-controls="stage" data-mode="coins">Pulse</button>
-        <button type="button" class="mode" role="tab" id="tab-pumptires" aria-selected="false" aria-controls="stage" data-mode="pumptires">Pump Tires</button>
-        <button type="button" class="mode" role="tab" id="tab-global" aria-selected="false" aria-controls="stage" data-mode="global">Global</button>
-        <button type="button" class="mode" role="tab" id="tab-creators" aria-selected="false" aria-controls="stage" data-mode="creators">HEX Creators</button>
-      </div>
+  <nav class="rail" aria-label="Data set">
+    <div class="rail-brand" title="Bubbles">Bubbles</div>
+    <div class="rail-group" role="tablist" aria-label="Data set">
+      <button type="button" class="mode is-on" role="tab" id="tab-coins" aria-selected="true" aria-controls="stage" data-mode="coins" data-title="Pulse" title="Pulse">
+        <span class="mode-ico" aria-hidden="true">◎</span>
+        <span class="mode-lbl">Pulse</span>
+      </button>
+      <button type="button" class="mode" role="tab" id="tab-pumptires" aria-selected="false" aria-controls="stage" data-mode="pumptires" data-title="Pump Tires" title="Pump Tires">
+        <span class="mode-ico" aria-hidden="true">◈</span>
+        <span class="mode-lbl">Pump</span>
+      </button>
+      <button type="button" class="mode" role="tab" id="tab-global" aria-selected="false" aria-controls="stage" data-mode="global" data-title="Global" title="Global">
+        <span class="mode-ico" aria-hidden="true">◉</span>
+        <span class="mode-lbl">Global</span>
+      </button>
+      <button type="button" class="mode" role="tab" id="tab-creators" aria-selected="false" aria-controls="stage" data-mode="creators" data-title="HEX Creators" title="HEX Creators">
+        <span class="mode-ico" aria-hidden="true">⬡</span>
+        <span class="mode-lbl">Creators</span>
+      </button>
     </div>
-    <p id="modeBlurb" class="mode-blurb">PulseChain liquidity map · color = performance · not financial advice</p>
+  </nav>
 
+  <header class="top">
+    <div class="view-tabs" role="tablist" aria-label="Map view">
+      <button type="button" class="layout is-on" role="tab" id="tab-layout-bubbles" aria-selected="true" aria-controls="stage" data-layout="bubbles" data-title="Bubbles" title="Bubbles">Bubbles</button>
+      <button type="button" class="layout" role="tab" id="tab-layout-heat" aria-selected="false" aria-controls="heatStage" data-layout="heatmap" data-title="Heat map" title="Heat map">Heat</button>
+      <button type="button" class="layout" role="tab" id="tab-layout-corr" aria-selected="false" aria-controls="corrStage" data-layout="correlation" data-title="Correlation" title="Correlation">Corr</button>
+    </div>
     <div class="controls" id="controls">
       <label class="ctrl">
         <span>Size</span>
@@ -60,8 +77,8 @@
         <select id="colorMetric" aria-label="Color"></select>
       </label>
       <div class="ctrl" id="windowWrap">
-        <span>Window</span>
-        <div class="seg" id="windowSeg" role="group" aria-label="Window">
+        <span id="windowLabel">Window</span>
+        <div class="seg" id="windowSeg" role="group" aria-label="Lookback">
           <button type="button" class="seg-btn" data-w="m5">5m</button>
           <button type="button" class="seg-btn" data-w="h1">1h</button>
           <button type="button" class="seg-btn" data-w="h6">6h</button>
@@ -86,17 +103,58 @@
     </div>
   </header>
 
-  <div id="breadth" class="breadth" hidden aria-live="polite"></div>
-  <div id="movers" class="movers" aria-label="Top movers" hidden></div>
   <p id="legend" class="legend" hidden aria-hidden="true"></p>
 
   <div class="workspace">
-    <div id="stage" tabindex="0">
+    <div id="stage" class="map-stage is-on" tabindex="0" data-view="bubbles">
       <svg id="field" role="img" aria-label="Bubbles"></svg>
       <div id="empty" class="empty" hidden>No matches</div>
     </div>
+    <div id="heatStage" class="map-stage heat-stage" tabindex="0" data-view="heatmap" hidden>
+      <div id="heatHost" class="heat-host" aria-label="Heat map"></div>
+      <div id="heatEmpty" class="empty" hidden>No matches</div>
+    </div>
+    <div id="corrStage" class="map-stage corr-stage" tabindex="0" data-view="correlation" hidden>
+      <aside id="corrSide" class="corr-side" aria-label="Correlation controls">
+        <div id="corrHover" class="corr-hover" hidden aria-live="polite">
+          <div class="corr-hover-empty">Hover a cell</div>
+          <div class="corr-hover-body" hidden>
+            <div class="corr-hover-pair" id="corrHoverPair"></div>
+            <div class="corr-hover-r" id="corrHoverR"></div>
+            <div class="corr-hover-tag" id="corrHoverTag"></div>
+          </div>
+        </div>
+        <div id="corrBar" class="corr-bar" hidden>
+          <label class="corr-sort">
+            <span>Sort</span>
+            <select id="corrSort" aria-label="Correlation sort">
+              <option value="opps" selected>Opportunities</option>
+              <option value="anti">Most opposite</option>
+              <option value="wild">Wildest |r|</option>
+              <option value="cluster">Clusters</option>
+              <option value="linked">Most linked (clones)</option>
+              <option value="btc">vs Bitcoin</option>
+            </select>
+          </label>
+          <span id="corrScope" class="corr-scope" hidden></span>
+          <div id="corrLookback" class="corr-lookback" hidden aria-live="polite">Lookback Weekly</div>
+          <button type="button" id="corrRestore" class="corr-restore" hidden>Restore all</button>
+          <div id="corrPicks" class="corr-picks" role="list" aria-label="Coins in matrix"></div>
+        </div>
+        <div id="corrExtremes" class="corr-extremes" hidden aria-label="Extreme pairs"></div>
+      </aside>
+      <div class="corr-main">
+        <div id="corrLoad" class="corr-load" hidden>
+          <div class="corr-load-title" id="corrLoadTitle">Loading correlation…</div>
+          <div class="corr-load-track" aria-hidden="true"><i id="corrLoadBar"></i></div>
+          <div class="corr-load-meta" id="corrLoadMeta">Fetching price paths</div>
+        </div>
+        <div id="corrHost" class="corr-host" aria-label="Correlation matrix"></div>
+        <div id="corrEmpty" class="empty" hidden>No matches</div>
+      </div>
+    </div>
     <aside id="inspector" class="inspector" aria-live="polite">
-      <p class="insp-empty">Pick a bubble</p>
+      <p class="insp-empty">Pick a tile</p>
       <div class="insp-body" hidden>
         <div class="insp-head">
           <img id="inspImg" alt="" width="40" height="40" hidden>
@@ -115,18 +173,23 @@
   <footer id="status" role="status">Loading…</footer>
 
   <div id="ihmb-footer" data-ihmb-site="bubbles"></div>
-  <script src="https://ihelpmaybe.github.io/footer.js?v=4" defer></script>
+  <script src="https://ihelpmaybe.github.io/footer.js?v=63" defer></script>
   <script src="https://ihelpmaybe.github.io/js/visits-config.js"></script>
   <script src="https://ihelpmaybe.github.io/js/visit-pixel.js" data-site="bubbles" defer></script>
 
-  <script src="vendor/d3.min.js?v=43"></script>
-  <script src="lib/format.js?v=43"></script>
-  <script src="lib/coins.js?v=43"></script>
-  <script src="lib/pumptires.js?v=43"></script>
-  <script src="lib/global.js?v=43"></script>
-  <script src="lib/creators.js?v=43"></script>
-  <script src="lib/pack.js?v=43"></script>
-  <script src="app.js?v=43"></script>
+  <script src="vendor/d3.min.js?v=81"></script>
+  <script src="kit/format.js?v=81"></script>
+  <script src="kit/face-keys.js?v=2"></script>
+  <script src="kit/adapter.js?v=81"></script>
+  <script src="kit/pack.js?v=81"></script>
+  <script src="kit/pack-paint.js?v=81"></script>
+  <script src="kit/heatmap.js?v=81"></script>
+  <script src="kit/correlation.js?v=86"></script>
+  <script src="adapters/coins.js?v=88"></script>
+  <script src="adapters/pumptires.js?v=85"></script>
+  <script src="adapters/global.js?v=84"></script>
+  <script src="adapters/creators.js?v=81"></script>
+  <script src="app.js?v=88"></script>
   <script src="https://ihelpmaybe.github.io/kit/guide-bars.js?v=7" defer></script>
 </body>
 </html>
