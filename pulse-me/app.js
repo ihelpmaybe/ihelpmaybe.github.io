@@ -233,13 +233,12 @@
       board.appendChild(rail);
     }
 
+    // Flat widget grid (centered) — no left-stacked column rail
+    const rest = [];
     for (const col of restCols) {
-      if (!(col.widgets || []).length) continue;
-      const colEl = document.createElement("div");
-      colEl.className = "col";
-      for (const w of col.widgets || []) colEl.appendChild(buildWidget(w));
-      board.appendChild(colEl);
+      for (const w of col.widgets || []) rest.push(w);
     }
+    for (const w of rest) board.appendChild(buildWidget(w));
 
     if (snapEl) {
       const bits = [data.enriched || data.cloned || "unknown"];
@@ -284,7 +283,7 @@
     qEl.addEventListener("input", () => applyFilter(qEl.value));
   }
 
-  fetch("./plstart.json?v=2026-12-11d", { cache: "no-store" })
+  fetch("./plstart.json?v=2026-12-11e", { cache: "no-store" })
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();

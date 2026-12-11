@@ -1,13 +1,15 @@
 :root {
   color-scheme: dark;
   --bg: #000;
-  --panel: rgba(10, 12, 18, 0.88);
+  --panel: rgba(10, 12, 18, 0.9);
   --ink: #e8e8e8;
   --mute: #9a9aa8;
   --line: rgba(255, 255, 255, 0.12);
   --hover: rgba(255, 255, 255, 0.07);
   --accent: #8eb6ff;
   --ours: #9ec2ff;
+  --shell: 96rem;
+  --gutter: 1.25rem;
   --font: ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
@@ -61,6 +63,15 @@ body > * {
   z-index: 1;
 }
 
+/* Centered content shell */
+.top,
+.strip,
+.board,
+.foot {
+  width: min(100% - var(--gutter), var(--shell));
+  margin-inline: auto;
+}
+
 a {
   color: inherit;
 }
@@ -82,10 +93,9 @@ a {
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.85rem;
-  padding: 0.85rem 1rem 0.55rem;
+  padding: 0.85rem 0 0.55rem;
   border-bottom: 1px solid var(--line);
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(8px);
+  background: transparent;
 }
 
 .brand h1 {
@@ -164,7 +174,8 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  padding: 0.55rem 1rem;
+  justify-content: center;
+  padding: 0.65rem 0;
 }
 
 .pill {
@@ -186,19 +197,20 @@ a {
 
 .board {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
   gap: 0.75rem 0.85rem;
-  padding: 0.35rem 0.85rem 1.5rem;
+  padding: 0.25rem 0 1.5rem;
   align-items: start;
-  width: 100%;
+  justify-content: center;
 }
 
 .ours-rail {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 18rem));
   gap: 0.65rem 0.85rem;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.2rem;
+  justify-content: center;
 }
 
 .ours-rail.hidden {
@@ -212,19 +224,14 @@ a {
     0 0 24px rgba(60, 100, 180, 0.12);
 }
 
-.col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
 .widget {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 0.45rem 0.5rem 0.55rem;
   min-width: 0;
+  width: 100%;
+  max-width: 100%;
   backdrop-filter: blur(6px);
 }
 
@@ -356,24 +363,37 @@ a {
 .ghost {
   color: var(--mute);
   grid-column: 1 / -1;
+  text-align: center;
 }
 
 .foot {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   gap: 1rem;
   flex-wrap: wrap;
-  padding: 0.65rem 1rem 1rem;
+  padding: 0.75rem 0 1rem;
   border-top: 1px solid var(--line);
   color: var(--mute);
   font-size: 0.72rem;
-  background: rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+/* Ultrawide: keep denser cards, still centered in shell */
+@media (min-width: 1600px) {
+  .board {
+    grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  }
 }
 
 @media (max-width: 720px) {
+  :root {
+    --gutter: 0.75rem;
+  }
+
   .top {
     flex-direction: column;
     align-items: stretch;
+    padding-top: 0.75rem;
   }
 
   .top-actions {
@@ -389,8 +409,6 @@ a {
   .ours-rail {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.45rem 0.5rem;
-    padding-left: 0.55rem;
-    padding-right: 0.55rem;
   }
 
   .widget {
@@ -419,25 +437,16 @@ a {
     font-size: 0.5rem;
   }
 
-  .name {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
   .hub {
     flex: 1 1 auto;
     justify-content: center;
   }
 }
 
-/* Very narrow phones: keep 2 cols, even tighter */
 @media (max-width: 380px) {
   .board,
   .ours-rail {
-    gap: 0.35rem 0.35rem;
-    padding-left: 0.4rem;
-    padding-right: 0.4rem;
+    gap: 0.35rem;
   }
 
   .widget a.row {
