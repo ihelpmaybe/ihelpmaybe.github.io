@@ -151,7 +151,9 @@
   }
 
   function toneFor(title) {
-    const t = String(title || "");
+    const t = String(title || "").trim().toLowerCase();
+    if (t === "hexico") return "hex";
+    if (t === "tokens") return "3";
     let h = 0;
     for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0;
     return String((h % 8) + 1);
@@ -332,7 +334,7 @@
     }, 120);
   });
 
-  fetch("./plstart.json?v=2026-12-11h", { cache: "no-store" })
+  fetch("./plstart.json?v=2026-12-11i", { cache: "no-store" })
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();

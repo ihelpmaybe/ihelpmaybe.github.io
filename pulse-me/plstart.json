@@ -868,6 +868,16 @@
           "type": "urllist",
           "links": [
             {
+              "t": "hex.com",
+              "u": "https://hex.com/",
+              "d": "HEX.COM 38% apy mining"
+            },
+            {
+              "t": "go.hex.com",
+              "u": "https://go.hex.com/",
+              "d": "Where to stake your HEX"
+            },
+            {
               "t": "Surveys & Slides",
               "u": "https://ihelpmaybe.github.io/surveys/",
               "d": "ihelpmaybe · live",
@@ -914,16 +924,6 @@
               "u": "https://ihelpmaybe.github.io/SellHEX/#/school",
               "d": "ihelpmaybe · live",
               "src": "ihmb"
-            },
-            {
-              "t": "HEX.COM",
-              "u": "https://hex.com/",
-              "d": "HEX.COM 38% apy mining"
-            },
-            {
-              "t": "GO.HEX.COM",
-              "u": "https://go.hex.com",
-              "d": "Where to stake your HEX"
             },
             {
               "t": "Actuator",
