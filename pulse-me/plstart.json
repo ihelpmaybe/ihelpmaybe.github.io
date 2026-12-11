@@ -3,7 +3,7 @@
   "source": "https://start.me/p/gGQ09M/plstart-me",
   "owner": "ihelpmaybe",
   "cloned": "2026-11-30",
-  "linkCount": 480,
+  "linkCount": 457,
   "columns": [
     {
       "width": 2,
@@ -1814,194 +1814,140 @@
           ]
         },
         {
-          "title": "Community Chats",
           "type": "urllist",
+          "title": "Community (ihelpmaybe)",
           "links": [
             {
-              "t": "Weekly Monster Thread",
-              "u": "https://x.com/CrypMvs",
-              "d": "Weekly Monster Thread on PulseChain.\nPlay - https://t.co/iLBzTfqLKl\nTradeBot - https://t.co/0saeDVKYCg"
+              "t": "PulseChain Socials",
+              "u": "https://ihelpmaybe.github.io/socials/",
+              "d": "Directory",
+              "src": "ihmb"
             },
             {
-              "t": "Feine Network",
-              "u": "https://whop.com/feinenetwork/feinenetwork?a=0xwhankfrite"
+              "t": "@StakeHEX5555",
+              "u": "https://x.com/StakeHEX5555",
+              "d": "ihelpmaybe on X",
+              "src": "ihmb"
             },
             {
-              "t": "Sunny's Pub 🍻",
-              "u": "https://t.me/sunnyspubv2"
+              "t": "Surveys",
+              "u": "https://ihelpmaybe.github.io/surveys/",
+              "d": "Surveys",
+              "src": "ihmb"
             },
             {
-              "t": "DeFi Prince's Royal Lounge 👑",
-              "u": "https://t.me/DeFiPrincesRoyalLounge"
+              "t": "ihelpmaybe Hub",
+              "u": "https://ihelpmaybe.github.io/",
+              "d": "Hub",
+              "src": "ihmb"
             },
             {
-              "t": "Degen Protocol™ 🐐",
-              "u": "https://t.me/Degen_Protocol",
-              "d": "Degen Protocol Headquarters!\t\t www.youtube.com/cryptoblacksheep\t\thttps://degenprotocol.io"
+              "t": "PulseChain Garden / Memes",
+              "u": "https://x.com/i/chat/group_join/g2127176217011081329/m8yWmOujV3",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "Degen Roundtable",
-              "u": "https://t.me/drtjoinnow"
+              "t": "FreeRH",
+              "u": "https://x.com/i/chat/group_join/g2125741445747494981/r6ANZlu5sE",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "The Kryptonite Show 🔥",
-              "u": "https://t.me/TheKryptoniteShow",
-              "d": "Superman's Crypto GEMS is a brand new Alpha Hub for PulseChain. Promoting New &amp; Fresh Protocols on Pulse.\t\tWe Provide Updated Lists and Opportunities With New Protocols, Farms, Tokens, Airdrops &amp; More!"
+              "t": "Pulsechain Signal Boost",
+              "u": "https://x.com/i/chat/group_join/g2126610624226767255/WDvTaofN9q",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "$ROB's Of Brothership🛸",
-              "u": "https://t.me/RichardsBrotherV2",
-              "d": "We started as a small guild in efforts to obtain acceptance of my Brother Richard Heart. Now we have 1 $ROB token. https://rob.dextop.pro/"
+              "t": "PumpTires",
+              "u": "https://x.com/i/chat/group_join/g2128807271773905403/hG8NJzMRK2",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "RH Pepe 🐸",
-              "u": "https://t.me/RichardHeartPepe"
+              "t": "PulseChain",
+              "u": "https://x.com/i/chat/group_join/g2128807375431950761/NxX5EdDV06",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "EMIT 📡",
-              "u": "https://t.me/+pFak2DxSuwQ4NTg5"
+              "t": "Hexico",
+              "u": "https://x.com/i/chat/group_join/g2128807519183372314/UwTcA33rXu",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "Project Pi Labs",
-              "u": "https://t.me/ProjectPiLabs"
+              "t": "The Shit Storm",
+              "u": "https://x.com/i/chat/group_join/g2117310601877926139/VdVb3r354E",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "Vouch.run Official",
-              "u": "https://t.me/vouchrun"
+              "t": "Pulse Gaming",
+              "u": "https://x.com/i/chat/group_join/g2129401453982982628/F13zMUv3KJ",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "PulseCabal9001",
-              "u": "https://www.pulsecabal9001.com/"
+              "t": "Pulse Music",
+              "u": "https://x.com/i/chat/group_join/g2129401685277913402/0yPx307QcP",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "Pulse Bear 🐻",
-              "u": "https://t.me/pulsebear",
-              "d": "You've heard of hexbear, same same. Pulse will bring us to the promise land. Free flow of ideas."
+              "t": "Off Topic",
+              "u": "https://x.com/i/chat/group_join/g2129401849497469251/Q7CBiV60U3",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "Glass",
-              "u": "https://t.me/prc20GLASS"
+              "t": "Pulse Spam",
+              "u": "https://x.com/i/chat/group_join/g2129402124023029949/hmK0oB46CH",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "Freedom Printers",
-              "u": "https://t.me/freedomprinters"
+              "t": "Squad Up",
+              "u": "https://x.com/i/chat/group_join/g2129402258123288817/9YNFGUjqy1",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
             },
             {
-              "t": "The Grays Currency",
-              "u": "https://t.me/thegrayscurrency",
-              "d": "Ticker: pTGC \t\tContract Address:\t0x94534eeee131840b1c0f61847c572228bdfdde93\t\tPTGC &amp; UFO are “fee on transaction tokens”. Fees on all buys, sells, transfers wallet to wallet and LP providing. UFO Ui bypasses fees for providing LP.\t\thttps://www.pulsetgc.com"
+              "t": "Pulse Charts",
+              "u": "https://x.com/i/chat/group_join/g2129417600329523460/mhXVd72tj5",
+              "d": "ihelpmaybe community chat",
+              "src": "ihmb"
+            }
+          ]
+        },
+        {
+          "type": "urllist",
+          "title": "Official",
+          "links": [
+            {
+              "t": "HEX",
+              "u": "https://hex.com",
+              "d": "Official HEX",
+              "src": "official"
             },
             {
-              "t": "V.I.C. FOUNDATION 🦅",
-              "u": "https://t.me/VetsInCrypto"
+              "t": "PulseChain",
+              "u": "https://pulsechain.com",
+              "d": "Official PulseChain",
+              "src": "official"
             },
             {
-              "t": "SaintWolfVision",
-              "u": "https://t.me/saintwolfvision"
+              "t": "PulseX",
+              "u": "https://pulsex.com",
+              "d": "Official PulseX",
+              "src": "official"
             },
             {
-              "t": "Αεί δω (Αδ)",
-              "u": "https://t.me/+yg38qErnpZA3YjRk"
-            },
-            {
-              "t": "Plstart",
-              "u": "https://t.me/plstartme"
-            },
-            {
-              "t": "Opportunity Of Finance $OOF",
-              "u": "https://t.me/OpportunityOfFinance_OOF",
-              "d": "https://twitter.com/SerJeetOOF"
-            },
-            {
-              "t": "The Camel Clan 🐫",
-              "u": "https://t.me/CamelClan"
-            },
-            {
-              "t": "The OverLords",
-              "u": "https://t.me/TheOverlordz"
-            },
-            {
-              "t": "The Council of LP",
-              "u": "https://t.me/CouncilofLP"
-            },
-            {
-              "t": "Hunters Diary",
-              "u": "https://t.me/HuntersGemDiary",
-              "d": "Enter at your own Peril"
-            },
-            {
-              "t": "Trade Brawl",
-              "u": "https://t.me/jointradebrawl"
-            },
-            {
-              "t": "PokéChain",
-              "u": "https://t.me/PokeChainPLS"
-            },
-            {
-              "t": "TruDeFi",
-              "u": "https://t.me/Tru_P2X"
-            },
-            {
-              "t": "~ Icaria Forge ~",
-              "u": "https://t.me/icariaforge"
-            },
-            {
-              "t": "Hex TG",
-              "u": "https://t.me/HEXcrypto",
-              "d": "We PROMOTE HEX here. This is the PROMOTIONAL chat."
-            },
-            {
-              "t": "PulseChain TG",
-              "u": "https://t.me/pulsechaincom"
-            },
-            {
-              "t": "Pulsex TG",
-              "u": "https://t.me/PulseXcom",
-              "d": "PulseX DEX on Pulsechain\tPulseX.com\tapp-pulsex.com"
-            },
-            {
-              "t": "OGWebChef Community",
-              "u": "https://t.me/ogwebchef888_community"
-            },
-            {
-              "t": "Pulsechain.forum",
-              "u": "https://www.pulsechain.forum/"
-            },
-            {
-              "t": "Underdog PRC20s",
-              "u": "https://t.me/UnderdogPRC20s"
-            },
-            {
-              "t": "PulseChain DAILY",
-              "u": "https://t.me/PulseChainDailyUnfiltered"
-            },
-            {
-              "t": "Leonidas Army ♆",
-              "u": "https://t.me/LeonidasArmy"
-            },
-            {
-              "t": "PulsePRC20Maxis",
-              "u": "https://t.me/PulsePRC20Maxis"
-            },
-            {
-              "t": "Official Krypto Pulse Illuminati",
-              "u": "https://t.me/CryptoChads420"
-            },
-            {
-              "t": "The Forge",
-              "u": "https://forgenfts.com/"
-            },
-            {
-              "t": "PLS POKER",
-              "u": "https://t.me/PLSPOKER"
-            },
-            {
-              "t": "WePulse",
-              "u": "https://t.me/WePulseChat"
-            },
-            {
-              "t": "r/Pulsechain",
-              "u": "https://www.reddit.com/r/Pulsechain/"
+              "t": "ProveX",
+              "u": "https://provex.com",
+              "d": "Official ProveX",
+              "src": "official"
             }
           ]
         },
