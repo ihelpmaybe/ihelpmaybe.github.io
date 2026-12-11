@@ -25,7 +25,7 @@ Tip jar (PLS): https://ihelpmaybe.github.io/donate.json
 - PulseChain Garden: https://ihelpmaybe.github.io/pulsechain-garden/
 - HEX stake P&L sim: https://ihelpmaybe.github.io/hex-stake-profit-sim/
 - HEX TV Guide: https://ihelpmaybe.github.io/hex-tv-guide/
-- ihelpmaybe Start (dense product wall): https://ihelpmaybe.github.io/start/
+- Pulse Me (PulseChain start directory): https://ihelpmaybe.github.io/pulse-me/
 
 ## Official (not us)
 

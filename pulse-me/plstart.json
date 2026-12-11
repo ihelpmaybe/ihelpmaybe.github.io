@@ -1,0 +1,2385 @@
+{
+  "title": "Pulse Me",
+  "source": "https://start.me/p/gGQ09M/plstart-me",
+  "owner": "ihelpmaybe",
+  "cloned": "2026-11-30",
+  "linkCount": 480,
+  "columns": [
+    {
+      "width": 2,
+      "widgets": [
+        {
+          "title": "General",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "PulseChain.com",
+              "u": "https://pulsechain.com/",
+              "d": "Energy Efficient, Cheaper, Faster, Fee-Burning Ethereum fork"
+            },
+            {
+              "t": "Pump.tires",
+              "u": "https://pump.tires/",
+              "d": "The easiest way to create and launch coins on PulseChain"
+            },
+            {
+              "t": "plstart on ipfs",
+              "u": "https://plstart.eth.limo/"
+            },
+            {
+              "t": "Pulsican Store",
+              "u": "https://pulsicanstore.com/plstartme",
+              "d": "Discover PulseChain merch at The Pulsican Store, featuring PulseChain, PulseX, HEX, and more. Explore exclusive designs for passionate PulseChain enthusiasts!"
+            },
+            {
+              "t": "PLSFolio",
+              "u": "https://www.plsfolio.com/",
+              "d": "PLSfolio is the number one portfolio tracker for PulseChain blockchain."
+            },
+            {
+              "t": "x.com (RH)",
+              "u": "https://x.com/RichardHeartWin"
+            },
+            {
+              "t": "Publish0x",
+              "u": "https://www.publish0x.com?a=4QbY7yWnez"
+            },
+            {
+              "t": "Tree News",
+              "u": "https://news.treeofalpha.com/"
+            },
+            {
+              "t": "GitHub",
+              "u": "https://github.com/0xWhankFrite"
+            },
+            {
+              "t": "Venice AI",
+              "u": "https://venice.ai/chat?ref=mVnFdC"
+            },
+            {
+              "t": "1Link",
+              "u": "https://pulse.1link.gg/"
+            },
+            {
+              "t": "Openmarket.xyz",
+              "u": "https://openmarket.xyz",
+              "d": "OpenMarket is the market-intelligence terminal for all, unifying research, execution and post-trade in one workspace."
+            }
+          ]
+        },
+        {
+          "title": "ihelpmaybe",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "ihelpmaybe Hub",
+              "u": "https://ihelpmaybe.github.io/",
+              "d": "Brand hub",
+              "src": "ihmb"
+            },
+            {
+              "t": "Pulse Perch",
+              "u": "https://ihelpmaybe.github.io/pulse-trezor/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "SellHEX",
+              "u": "https://ihelpmaybe.github.io/SellHEX/#/school",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "PulseChain Garden",
+              "u": "https://ihelpmaybe.github.io/pulsechain-garden/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HEX Watch",
+              "u": "https://ihelpmaybe.github.io/hex-watch/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HSI Watch",
+              "u": "https://ihelpmaybe.github.io/HSI-watch/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Pulse Heartbeat",
+              "u": "https://ihelpmaybe.github.io/pulse-heartbeat/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Just The Tip",
+              "u": "https://ihelpmaybe.github.io/Just-The-Tip/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "PulseTEXT",
+              "u": "https://ihelpmaybe.github.io/pulsetext/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "PulseTape",
+              "u": "https://ihelpmaybe.github.io/pulsetape/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "From The Bottom",
+              "u": "https://ihelpmaybe.github.io/thebestchart-archive/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HEX daily stats",
+              "u": "https://ihelpmaybe.github.io/pulse-hex-daily/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Heart's Archive",
+              "u": "https://ihelpmaybe.github.io/hearts-archive/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HEX TV Guide",
+              "u": "https://ihelpmaybe.github.io/hex-tv-guide/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Surveys & Slides",
+              "u": "https://ihelpmaybe.github.io/surveys/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "chain-brief",
+              "u": "https://ihelpmaybe.github.io/chain-brief/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            }
+          ]
+        },
+        {
+          "title": "*~*~*~*NEW*~*~*~*",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Liberty Lend",
+              "u": "https://lend.libertyswap.finance/",
+              "d": "Liberty Lend is a non-custodial liquidity protocol built on PulseChain. Supply and borrow assets with variable interest rates in a trustless, open-source environment."
+            },
+            {
+              "t": "SWARM",
+              "u": "https://www.swarmpulse.xyz/",
+              "d": "$SWRM — the HoneyPot ecosystem's most-networked token on PulseChain. Deflationary, deeply pooled, and wired to the hive."
+            },
+            {
+              "t": "Pi Pools · Pi Lite",
+              "u": "https://lite.projectpi.xyz/"
+            },
+            {
+              "t": "The Daily Bond",
+              "u": "https://dailybond.net/"
+            },
+            {
+              "t": "pCOIN",
+              "u": "https://www.pcoin.win/?ref=63"
+            },
+            {
+              "t": "CoreX — PulseChain, connected.",
+              "u": "https://corex.tools/"
+            },
+            {
+              "t": "BlockFerret",
+              "u": "https://blockferret.win/",
+              "d": "Ethical block building for PulseChain"
+            },
+            {
+              "t": "DexDenom",
+              "u": "https://dexdenom.com/"
+            },
+            {
+              "t": "Sovereignblocks.io",
+              "u": "https://sovereignblocks.io/#stake?ref=PLSTART"
+            },
+            {
+              "t": "Blunt.cash",
+              "u": "https://blunt.cash/?ref=pulse"
+            },
+            {
+              "t": "HAIRYLABS (private PRC)",
+              "u": "https://hairylabs.io/labs/bytes"
+            }
+          ]
+        },
+        {
+          "title": "Dexes",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "PulseX",
+              "u": "https://app.pulsex.com/",
+              "d": "Where to trade on PulseChain"
+            },
+            {
+              "t": "SwitchX *",
+              "u": "https://www.switchx.fi/"
+            },
+            {
+              "t": "9mm *~",
+              "u": "https://dex.9mm.pro/"
+            },
+            {
+              "t": "Phux ^",
+              "u": "https://phux.io/#/pulse/trade/0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE/0x2806F9d083BABbDbB9a92b0722F1b5D4E6FEF6cC"
+            },
+            {
+              "t": "TIDE ^",
+              "u": "https://beta.0xtide.com/"
+            },
+            {
+              "t": "Dextop *",
+              "u": "https://dex.dextop.pro/"
+            },
+            {
+              "t": "LibertySwap *",
+              "u": "https://pool.libertyswap.finance/liquidity/pools"
+            },
+            {
+              "t": "9inch *~",
+              "u": "https://app.9inch.io/"
+            },
+            {
+              "t": "TrenchDEX",
+              "u": "https://trenchdex.exchange/",
+              "d": "The PulseChain DEX built for the trenches. V2 & V3 swaps, smart aggregation, limit orders, yield farming, staking, launchpad, and tax tokens."
+            },
+            {
+              "t": "Finvesta V3 DEX *",
+              "u": "https://finvesta.eco/exchange/",
+              "d": "Finvesta V3 liquidity positions and swap console for PulseChain."
+            },
+            {
+              "t": "0xBistro (OTC)",
+              "u": "https://0xbistro.io/"
+            },
+            {
+              "t": "AgoráX (OTC)",
+              "u": "https://www.agorax.win/"
+            }
+          ]
+        },
+        {
+          "title": "Bridge/Swap options",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "PulseChain Bridge",
+              "u": "https://bridge.pulsechain.com/"
+            },
+            {
+              "t": "Liberty Swap",
+              "u": "https://libertyswap.finance/"
+            },
+            {
+              "t": "ChangeNow",
+              "u": "https://changenow.app.link/referral?link_id=98bfff15956173"
+            },
+            {
+              "t": "Hyperlane",
+              "u": "https://nexus.hyperlane.xyz/?destination=pulsechain&token=0x32aB2fcCA30864027056a41B329e0195f2f7E250&origin=base"
+            },
+            {
+              "t": "PulseChainRamp",
+              "u": "https://pulsechainramp.com?code=QV17JCDU"
+            },
+            {
+              "t": "Houdiniswap",
+              "u": "https://app.houdiniswap.com/pointless/signup?referral_code=plstart",
+              "d": "Swap without a trace! Break the link between sending and receiving crypto wallets. You don't walk around with a nametag of your net worth in real life, so why should crypto be any different?"
+            },
+            {
+              "t": "Gibs.finance",
+              "u": "https://gibs.finance/#/onboard",
+              "d": "Bridge tokens efficiently and quickly to Ethereum and Binance Smart Chain from Pulsechain."
+            },
+            {
+              "t": "Gas.zip",
+              "u": "https://www.gas.zip/",
+              "d": "The fastest one-stop gas station for exploring L2's and upcoming testnets."
+            },
+            {
+              "t": "Nanswap",
+              "u": "https://nanswap.com/?r=33010407556"
+            },
+            {
+              "t": "Umbra",
+              "u": "https://bridge.umbra.finance/"
+            },
+            {
+              "t": "StealthEX",
+              "u": "https://stealthex.io/?ref=nCqCf8H4jr",
+              "d": "Find best crypto exchange rates: Bitcoin, Ethereum, Litecoin, XRP, Chainlink, and over 1400 cryptocurrencies are available for instant non-custodial exchange."
+            },
+            {
+              "t": "Empseal",
+              "u": "https://www.empseal.xyz/native-bridge"
+            },
+            {
+              "t": "TokensEX",
+              "u": "https://tokensex.link/"
+            }
+          ]
+        },
+        {
+          "title": "On/Off Ramps",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "ProveX",
+              "u": "https://app.provex.com/"
+            },
+            {
+              "t": "Laso Finance",
+              "u": "https://laso.finance?ref=k1z3fjb5eylmpqu6nme9"
+            },
+            {
+              "t": "ChangeNow",
+              "u": "https://changenow.app.link/referral?link_id=98bfff15956173",
+              "d": "Buy bitcoin and exchange crypto instantly on ChangeNOW - the lowest fee crypto swap service. Enjoy fast, secure, and seamless transactions with a wide range of supported cryptocurrencies."
+            },
+            {
+              "t": "Coast",
+              "u": "https://0xcoast.com/",
+              "d": "The Coast onramp provides users with a non-custodial fiat onramp, offramp and stablecoin for PulseChain."
+            },
+            {
+              "t": "PulseChainRamp",
+              "u": "https://pulsechainramp.com?code=QV17JCDU"
+            },
+            {
+              "t": "StealthEX",
+              "u": "https://stealthex.io/?ref=nCqCf8H4jr"
+            },
+            {
+              "t": "Rampnow.io",
+              "u": "https://rampnow.io/"
+            },
+            {
+              "t": "CryptoRefills",
+              "u": "https://www.cryptorefills.com/?ref=cRogr7Pjt5"
+            },
+            {
+              "t": "Gibs.finance",
+              "u": "https://gibs.finance/#/onboard"
+            },
+            {
+              "t": "Guardarian",
+              "u": "https://guardarian.com/",
+              "d": "Fully licensed & regulated crypto-to-fiat gateway. Enjoy secure transactions with bank transfer, credit card, and other payment methods. Seamless trading with no hidden fees."
+            },
+            {
+              "t": "Crypto.com",
+              "u": "https://referral.crypto.com/signup?r=bs2ejcfwnq"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 2,
+      "widgets": [
+        {
+          "title": "Aggregators",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Piteas",
+              "u": "https://app.piteas.io/",
+              "d": "First Optimal & Productive Dex Aggregator on Pulsechain"
+            },
+            {
+              "t": "Umbra.finance",
+              "u": "https://umbra.finance/swap"
+            },
+            {
+              "t": "Switch.win ~",
+              "u": "https://switch.win/dapp"
+            },
+            {
+              "t": "Squirrel Swap ~+",
+              "u": "https://app.squirrelswap.pro/#/"
+            },
+            {
+              "t": "JOLT App ~+",
+              "u": "https://app.jolt.build/swap"
+            },
+            {
+              "t": "Internet Money",
+              "u": "https://swap.internetmoney.io/"
+            },
+            {
+              "t": "Starfire-X",
+              "u": "https://starfirex.io/",
+              "d": "The first multi-chain DEX aggregator for Ethereum and PulseChain that runs entirely from your computer and RPC — no middlemen, no external APIs. Local routing often unlocks more output per swap."
+            },
+            {
+              "t": "TrenchDEX",
+              "u": "https://trenchdex.exchange/",
+              "d": "The PulseChain DEX built for the trenches. V2 &amp; V3 swaps, smart aggregation, limit orders, yield farming, staking, launchpad, and tax tokens."
+            },
+            {
+              "t": "~=limit, +=more",
+              "u": "https://plstart.eth.limo"
+            },
+            {
+              "t": "PulseSwap",
+              "u": "https://pulseswap.io/"
+            },
+            {
+              "t": "PulseChainRamp",
+              "u": "https://pulsechainramp.com?code=QV17JCDU"
+            },
+            {
+              "t": "Empseal",
+              "u": "https://www.empseal.xyz/swap"
+            },
+            {
+              "t": "BullBearSwap",
+              "u": "https://app.bullbearswap.com/swap.html"
+            }
+          ]
+        },
+        {
+          "title": "Swap/LP Tools",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Swap.win",
+              "u": "https://swap.win/plstart"
+            },
+            {
+              "t": "LPX",
+              "u": "https://lpx.plusx.app/"
+            },
+            {
+              "t": "vfat",
+              "u": "https://vfat.io/pools?chains=369"
+            },
+            {
+              "t": "Pulsexbot.com",
+              "u": "https://pulsexbot.com/#"
+            },
+            {
+              "t": "PLSX Terminal",
+              "u": "https://plsx.fun/"
+            },
+            {
+              "t": "Tax Haven",
+              "u": "https://taxhaven.pro/",
+              "d": "Tax Haven is a family of community vaults for tax tokens: each vault accumulates its main token, creates volume from volatility, stacks buy walls, and gathers reflections. Pick a vault, connect your wallet, and watch your stash grow."
+            },
+            {
+              "t": "LUCID",
+              "u": "https://pulsechainanalytics.vercel.app/trade?ref=F434BZ"
+            },
+            {
+              "t": "Sniper Swap",
+              "u": "https://tokentrader.win/sniper-swap"
+            }
+          ]
+        },
+        {
+          "title": "Liquid Staking/Validators",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Project Pi (stPLS)",
+              "u": "https://www.pipools.xyz/liquid-staking/"
+            },
+            {
+              "t": "Vouch (vPLS)",
+              "u": "https://app.vouch.run/PLS/"
+            },
+            {
+              "t": "ValidatorX (uPLS)",
+              "u": "https://vx.plusx.app/"
+            },
+            {
+              "t": "Pi Pools · Pi Lite",
+              "u": "https://lite.projectpi.xyz/",
+              "d": "Live: PulseChain validators that run without a full node and earn near-maximum rewards."
+            }
+          ]
+        },
+        {
+          "title": "Dapps",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "PulseTEXT",
+              "u": "https://ihelpmaybe.github.io/pulsetext/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Just The Tip",
+              "u": "https://ihelpmaybe.github.io/Just-The-Tip/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Pulse Perch",
+              "u": "https://ihelpmaybe.github.io/pulse-trezor/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "PulseMachinery",
+              "u": "https://pulsemachinery.xyz/"
+            },
+            {
+              "t": "xTIME Dapp",
+              "u": "https://xtime-app.netlify.app/"
+            },
+            {
+              "t": "Degen Protocol",
+              "u": "https://degenprotocol.io/"
+            },
+            {
+              "t": "Nexion",
+              "u": "https://nexionpulse.com/"
+            },
+            {
+              "t": "Zero Knowledge Printer",
+              "u": "https://zeroknowledgeprinter.com/"
+            },
+            {
+              "t": "Dextop.pro",
+              "u": "https://dextop.pro/"
+            },
+            {
+              "t": "TruDefi T2X",
+              "u": "https://multiverse.trudefi.io/domain/369/lobby"
+            },
+            {
+              "t": "Opuseco.com",
+              "u": "https://opuseco.com/r/plstart",
+              "d": "The Opus Ecosystem on PulseChain"
+            },
+            {
+              "t": "TokenHaven (CVRE)",
+              "u": "https://www.tknhvn.com/"
+            },
+            {
+              "t": "Liquid Liberty Vault",
+              "u": "https://app.liquidliberty.io/"
+            },
+            {
+              "t": "Pulse Index",
+              "u": "https://pindexv2.vercel.app/"
+            },
+            {
+              "t": "Index Factory",
+              "u": "https://www.indexfactory.win/#"
+            },
+            {
+              "t": "PulseStrategy",
+              "u": "https://pulsestrategy369.com/"
+            },
+            {
+              "t": "MORBIUS",
+              "u": "https://morbius.io/referrals?ref=61A0F2"
+            },
+            {
+              "t": "Internet Money Buy 'N Burn",
+              "u": "https://app.internetmoney.io/"
+            },
+            {
+              "t": "Hocus Pocus",
+              "u": "https://app.hocuspocus.finance/"
+            },
+            {
+              "t": "More",
+              "u": "https://www.moretokens.com/"
+            },
+            {
+              "t": "RadonX",
+              "u": "https://radonx.xyz/"
+            },
+            {
+              "t": "Tagwall.io",
+              "u": "https://tagwall.io/?ref=0x52b0f3DCAa66f357EaD330C07a40ec6AB1000000",
+              "d": "An immutable 1,000,000-pixel on-chain graffiti wall. Live on PulseChain, Ethereum, Base, and BSC."
+            },
+            {
+              "t": "ROBsidedStaking",
+              "u": "https://robsidedstaking.netlify.app/"
+            },
+            {
+              "t": "TrenchDEX",
+              "u": "https://trenchdex.exchange/",
+              "d": "The PulseChain DEX built for the trenches. V2 &amp; V3 swaps, smart aggregation, limit orders, yield farming, staking, launchpad, and tax tokens."
+            },
+            {
+              "t": "SCADA Derivatives Protocol",
+              "u": "https://goscada.com/"
+            },
+            {
+              "t": "Zero Trust Network",
+              "u": "https://zerotrust.nexus/hub"
+            },
+            {
+              "t": "Antigravity",
+              "u": "https://agproject.io/",
+              "d": "Join The Space Cult."
+            },
+            {
+              "t": "Mineshafts",
+              "u": "https://mineshafts.xyz"
+            },
+            {
+              "t": "DTGC.io",
+              "u": "https://dtgc.io/"
+            },
+            {
+              "t": "PulseBitcoin",
+              "u": "https://pulsebitcoin.app"
+            },
+            {
+              "t": "PulseLitecoin",
+              "u": "https://pulselitecoin.app/"
+            },
+            {
+              "t": "MCR369",
+              "u": "https://www.0xbuffet.io/"
+            },
+            {
+              "t": "AlienEddieRecords",
+              "u": "https://alieneddierecords.com/"
+            },
+            {
+              "t": "Unity.win",
+              "u": "https://www.unity.win/"
+            },
+            {
+              "t": "Trade Brawl",
+              "u": "https://tradebrawl.com"
+            },
+            {
+              "t": "dexfinance",
+              "u": "https://www.dexfinance.com/",
+              "d": "dexfinance.com"
+            }
+          ]
+        },
+        {
+          "title": "Lending/Leverage",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Liberty Lend",
+              "u": "https://lend.libertyswap.finance/"
+            },
+            {
+              "t": "Nexion GLOW (Gearbox Fork)",
+              "u": "https://nexionpulse.com/GLOW"
+            },
+            {
+              "t": "Phiat (AAVE fork)",
+              "u": "https://dapp.phiat.io/#/dashboard"
+            },
+            {
+              "t": "Phame (GMX fork)",
+              "u": "https://phame.io/"
+            },
+            {
+              "t": "PLSMAX",
+              "u": "https://www.plsmax.net/"
+            },
+            {
+              "t": "Axel Lending (p2p)",
+              "u": "https://lending.axel.win/"
+            },
+            {
+              "t": "NATIVE STABLECOINS ⬇️",
+              "u": "https://plstart.me"
+            },
+            {
+              "t": "Vault369",
+              "u": "https://www.vault369.com/app"
+            },
+            {
+              "t": "Multi Collateral Pai",
+              "u": "https://pai-mkr.pages.dev/"
+            },
+            {
+              "t": "Versa Vault",
+              "u": "https://versavault.io/"
+            },
+            {
+              "t": "INC Printer",
+              "u": "https://incprinter.com/"
+            },
+            {
+              "t": "Liquid Loans (PLS)",
+              "u": "https://go.liquidloans.io"
+            },
+            {
+              "t": "JDAI (Gold-Pegged)",
+              "u": "https://uscgvet.github.io/jdai-dapp/",
+              "d": "Gold-Pegged Unstablecoin"
+            },
+            {
+              "t": "MCR Barista (PLS)",
+              "u": "https://0xbarista.io/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 2,
+      "widgets": [
+        {
+          "title": "Sponsored by ihelpmaybe",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "ihelpmaybe",
+              "u": "https://ihelpmaybe.github.io/",
+              "d": "Hub for our PulseChain tools",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "Pulse Perch",
+              "u": "https://ihelpmaybe.github.io/pulse-trezor/",
+              "d": "Trezor wallet face for Pulse",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "SellHEX",
+              "u": "https://ihelpmaybe.github.io/SellHEX/#/school",
+              "d": "Sell school for HEX",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "PulseChain Garden",
+              "u": "https://ihelpmaybe.github.io/pulsechain-garden/",
+              "d": "Garden class / teach face",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "HEX Watch",
+              "u": "https://ihelpmaybe.github.io/hex-watch/",
+              "d": "Track HEX stakes",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "Just The Tip",
+              "u": "https://ihelpmaybe.github.io/Just-The-Tip/",
+              "d": "Tip + show stack",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "PulseTape",
+              "u": "https://ihelpmaybe.github.io/pulsetape/",
+              "d": "Tape / charts face",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "Pulse Heartbeat",
+              "u": "https://ihelpmaybe.github.io/pulse-heartbeat/",
+              "d": "Is PulseChain actually down?",
+              "src": "ihmb-sponsor"
+            }
+          ]
+        },
+        {
+          "title": "PulseChain Block Explorers",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "PulseScan (Updated Otter)",
+              "u": "https://scan.gigatheminter.com/"
+            },
+            {
+              "t": "PulseChain Explorer (IPFS)",
+              "u": "https://ipfs.scan.pulsechain.com/",
+              "d": "Where to scan PulseChain"
+            },
+            {
+              "t": "PulseChain Explorer",
+              "u": "https://scan.pulsechain.com/"
+            },
+            {
+              "t": "Sentinel / Scan",
+              "u": "https://exe.army/layer8"
+            },
+            {
+              "t": "Scan.morbius.io",
+              "u": "https://scan.morbius.io/"
+            },
+            {
+              "t": "Valve.city",
+              "u": "https://explore.valve.city/"
+            },
+            {
+              "t": "PulseScanner.io",
+              "u": "https://pulsescanner.io/"
+            },
+            {
+              "t": "369 Scanner",
+              "u": "https://369scanner.com/"
+            },
+            {
+              "t": "PulseChain blockchain explorer",
+              "u": "https://scan.pulsefusion.io/",
+              "d": "Open-source block explorer by Blockscout. Search transactions, verify smart contracts, analyze addresses, and track network activity. Complete blockchain data and APIs for the PulseChain (PLS) Explorer network."
+            },
+            {
+              "t": "Otterscan",
+              "u": "https://otter.pulsechain.com/",
+              "d": "Erigon based block explorer"
+            },
+            {
+              "t": "vfat scan",
+              "u": "https://scan.vf.at/chain/369"
+            },
+            {
+              "t": "Lightbeam",
+              "u": "https://www.lightbeam.xyz/",
+              "d": "Pulsechain Block Explorer. Bloomberg Terminal for Pulsechain."
+            }
+          ]
+        },
+        {
+          "title": "Hexico",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Surveys & Slides",
+              "u": "https://ihelpmaybe.github.io/surveys/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HEX TV Guide",
+              "u": "https://ihelpmaybe.github.io/hex-tv-guide/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Heart's Archive",
+              "u": "https://ihelpmaybe.github.io/hearts-archive/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Pulse Heartbeat",
+              "u": "https://ihelpmaybe.github.io/pulse-heartbeat/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HSI Watch",
+              "u": "https://ihelpmaybe.github.io/HSI-watch/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HEX Watch",
+              "u": "https://ihelpmaybe.github.io/hex-watch/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "PulseChain Garden",
+              "u": "https://ihelpmaybe.github.io/pulsechain-garden/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "SellHEX",
+              "u": "https://ihelpmaybe.github.io/SellHEX/#/school",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HEX.COM",
+              "u": "https://hex.com/",
+              "d": "HEX.COM 38% apy mining"
+            },
+            {
+              "t": "GO.HEX.COM",
+              "u": "https://go.hex.com",
+              "d": "Where to stake your HEX"
+            },
+            {
+              "t": "Actuator",
+              "u": "https://app.actuator.finance/"
+            },
+            {
+              "t": "Maximus Perpetuals",
+              "u": "https://perpetuals.maximus.cash/"
+            },
+            {
+              "t": "Hexity",
+              "u": "https://hexity.jolt.build/"
+            },
+            {
+              "t": "Icosa X Hedron",
+              "u": "https://app.icosa.pro/"
+            },
+            {
+              "t": "Shard",
+              "u": "https://shard.work/pulsechain"
+            },
+            {
+              "t": "Communis.app",
+              "u": "https://communis.app/"
+            },
+            {
+              "t": "Hex Ranking",
+              "u": "https://hexranking.com/"
+            },
+            {
+              "t": "$FUPA",
+              "u": "https://t.me/FUPA5555"
+            },
+            {
+              "t": "Myhex.app",
+              "u": "https://myhex.app/",
+              "d": "A premium, professional-grade interface for managing HEX stakes on PulseChain and Ethereum with real-time portfolio tracking and seamless stake lifecycle management."
+            },
+            {
+              "t": "SuperStake Dashboard",
+              "u": "https://psshdashboard.vercel.app/dashboard",
+              "d": "Show detailed $pSSH data of given PulseChain wallet address(es)"
+            },
+            {
+              "t": "Hexcavator",
+              "u": "https://www.hexcavator.app/"
+            },
+            {
+              "t": "Hexfire.io",
+              "u": "https://www.hexfire.io/"
+            },
+            {
+              "t": "Omega dao",
+              "u": "https://omegadao.finance/"
+            },
+            {
+              "t": "Hexcraft",
+              "u": "https://fightforhex.com/"
+            },
+            {
+              "t": "0xStakehouse",
+              "u": "https://0xstakehouse.io/"
+            },
+            {
+              "t": "HEX Stake Analyzer",
+              "u": "https://hexstakeanalyzer.github.io/Hex-Stake-Analyzer/"
+            },
+            {
+              "t": "HEXSearch.io",
+              "u": "https://hexsearch.io/",
+              "d": "HEXSearch.io is a web application that allows you to find the specific timeframe of a YouTube video where a word/phrase was mentioned."
+            },
+            {
+              "t": "Hex Combinator",
+              "u": "https://hexcombinator.com/"
+            },
+            {
+              "t": "App.hexpool.party",
+              "u": "https://app.hexpool.party/"
+            },
+            {
+              "t": "HELGO.io",
+              "u": "https://helgo.io/",
+              "d": "HEX Meme, made to pump HEX"
+            },
+            {
+              "t": "Poly.maximus.cash",
+              "u": "https://poly.maximus.cash/"
+            },
+            {
+              "t": "Hedron.today",
+              "u": "https://hedron.today/"
+            },
+            {
+              "t": "LookIntoMaxi",
+              "u": "https://lookintomaxi.com"
+            },
+            {
+              "t": "Hexstats.today",
+              "u": "https://hexstats.today/"
+            },
+            {
+              "t": "$0X369",
+              "u": "https://t.me/club369DAMP"
+            },
+            {
+              "t": "$DRAGON",
+              "u": "https://hexofthedragon.xyz/"
+            },
+            {
+              "t": "Hex1.club",
+              "u": "https://hex1.club/"
+            }
+          ]
+        },
+        {
+          "title": "Other/Tools",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "chain-brief",
+              "u": "https://ihelpmaybe.github.io/chain-brief/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Surveys & Slides",
+              "u": "https://ihelpmaybe.github.io/surveys/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HEX TV Guide",
+              "u": "https://ihelpmaybe.github.io/hex-tv-guide/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Heart's Archive",
+              "u": "https://ihelpmaybe.github.io/hearts-archive/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "PulseChain Garden",
+              "u": "https://ihelpmaybe.github.io/pulsechain-garden/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "SellHEX",
+              "u": "https://ihelpmaybe.github.io/SellHEX/#/school",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Project Pi Labs",
+              "u": "https://www.projectpilabs.com/"
+            },
+            {
+              "t": "369Guard",
+              "u": "https://369guard.com/"
+            },
+            {
+              "t": "VEO Validator Entropy Oracles",
+              "u": "https://www.pipools.xyz/veo/",
+              "d": "VEO - Validator Entropy Oracles for PulseChain"
+            },
+            {
+              "t": "HAIRYLABS (private PRC)",
+              "u": "https://hairylabs.io/labs/bytes"
+            },
+            {
+              "t": "Top.dextop.pro",
+              "u": "https://top.dextop.pro/"
+            },
+            {
+              "t": "Tipus (superchats)",
+              "u": "https://tipus.app/"
+            },
+            {
+              "t": "Sovereignblocks.io",
+              "u": "https://sovereignblocks.io/#stake?ref=PLSTART"
+            },
+            {
+              "t": "LUCID Analytics",
+              "u": "https://pulsechainanalytics.vercel.app/",
+              "d": "The reputation layer for PulseChain. Discover who actually knows what they're doing - track Prophet wallets, behavioral patterns, and smart money flow."
+            },
+            {
+              "t": "Pulse Domains",
+              "u": "https://app.pulse.domains?ref=plstart.pls"
+            },
+            {
+              "t": "TwitGram Bot ⚡",
+              "u": "https://t.me/TwitGram_Robot?start=VSL5HM"
+            },
+            {
+              "t": "dedaub",
+              "u": "https://app.dedaub.com/decompile?network=pulsechain"
+            },
+            {
+              "t": "Wick.pics",
+              "u": "https://wick.pics/"
+            },
+            {
+              "t": "Tagwall.io",
+              "u": "https://tagwall.io/?ref=0x52b0f3DCAa66f357EaD330C07a40ec6AB1000000",
+              "d": "An immutable 1,000,000-pixel on-chain graffiti wall. Live on PulseChain, Ethereum, Base, and BSC."
+            },
+            {
+              "t": "Valve.city (RPC)",
+              "u": "https://valve.city/",
+              "d": "Pay-per-call RPC for PulseChain and Ethereum. x402 receipts, msgboard support, no subscription. Settled onchain in PRVX."
+            },
+            {
+              "t": "LunarShard",
+              "u": "https://www.lunarshard.limo/"
+            },
+            {
+              "t": "CoinTool",
+              "u": "https://ct.app/"
+            },
+            {
+              "t": "Hellbox Comix",
+              "u": "https://hellboxcomix.com/",
+              "d": "An on-chain publishing house on PulseChain. Comics and books pressed straight onto the chain, owned by the wallet that pressed them -- starting with SciVive by Richard Heart, 5,555 copies, free, one per wallet."
+            },
+            {
+              "t": "Pulse Revoke",
+              "u": "https://pulserevoke.com/",
+              "d": "Launch the Pulse Revoke scanner. Review and revoke token and NFT approvals on PulseChain, BNB Smart Chain, Base, Polygon, Sonic Mainnet, Avalanche C-Chain, Mantle, Linea, Blast, Berachain, Celo, Gnosis, Unichain, World Chain, Robinhood Chain, Monad, Katana, Sei, Plasma, Abstract, Fraxtal, Taiko Mainnet, opBNB, Moonbeam, ApeChain, XDC Network, Ethereum Mainnet, Arbitrum One, Optimism, and HyperEVM without custody."
+            },
+            {
+              "t": "MyPulseChain",
+              "u": "https://mypulsechain.com/",
+              "d": "Your simplified gateway to the PulseChain ecosystem. Effortlessly buy, bridge, and swap tokens while tracking your portfolio stats with an intuitive, streamlined interface."
+            },
+            {
+              "t": "MegaSwap.io",
+              "u": "https://megaswap.io/"
+            },
+            {
+              "t": "Distributed MsgBoard",
+              "u": "https://msgboard.xyz/"
+            },
+            {
+              "t": "Smartcontractgui.xyz",
+              "u": "https://www.smartcontractgui.xyz/"
+            },
+            {
+              "t": "PulseChain RPC and Chain settings",
+              "u": "https://chainlist.org/chain/369"
+            },
+            {
+              "t": "Launchpad.pulsechain.com",
+              "u": "https://launchpad.pulsechain.com/"
+            },
+            {
+              "t": "On chain storage (PLS)",
+              "u": "https://gold-shared-kangaroo-378.mypinata.cloud/ipfs/QmTNLQQgRpoTwvNmjgGxNJpZs5qUnMAejCpf5MH7YhZRuX/#/369/"
+            },
+            {
+              "t": "HowToPulse",
+              "u": "https://www.howtopulse.com/",
+              "d": "HowToPulse.com mission is to provide top quality information, tools, news and updates about PulseChain, HEX and PulseX."
+            },
+            {
+              "t": "GoRealDefi",
+              "u": "https://gorealdefi.com/",
+              "d": "Verifiable Gateways for Official PulseChain Apps"
+            },
+            {
+              "t": "Pulsechainify",
+              "u": "https://pulsechainify.com/"
+            },
+            {
+              "t": "Trb-public.web.app",
+              "u": "https://trb-public.web.app/"
+            },
+            {
+              "t": "Pulsechaintour.com",
+              "u": "https://www.pulsechaintour.com/"
+            },
+            {
+              "t": "CoinLedger - Crypto Tax Software",
+              "u": "https://coinledger.io?fpr=plstart"
+            },
+            {
+              "t": "Strategic Giving for a Digital World – RS Griffin Foundation",
+              "u": "https://rsgfoundation.org/"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "type": "finance",
+          "links": [],
+          "symbols": [
+            "BTC-USD",
+            "ETH-USD",
+            "GC=F"
+          ]
+        }
+      ]
+    },
+    {
+      "width": 2,
+      "widgets": [
+        {
+          "title": "Wallets",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "PulseTEXT",
+              "u": "https://ihelpmaybe.github.io/pulsetext/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Just The Tip",
+              "u": "https://ihelpmaybe.github.io/Just-The-Tip/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Pulse Perch",
+              "u": "https://ihelpmaybe.github.io/pulse-trezor/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Internet Money",
+              "u": "https://internetmoney.io/"
+            },
+            {
+              "t": "OKX Wallet",
+              "u": "https://web3.okx.com/",
+              "d": "OKX Wallet is a universal crypto wallet available on multiple platforms, including app, web, and extension"
+            },
+            {
+              "t": "Trezor",
+              "u": "https://trezor.io/",
+              "d": "The safest cold storage wallets for crypto security and financial independence. Easily use, store, and protect Bitcoins."
+            },
+            {
+              "t": "ZKX Wallet",
+              "u": "https://zkxwallet.com/"
+            },
+            {
+              "t": "Ledger",
+              "u": "https://shop.ledger.com/?r=21b4476b35eb"
+            },
+            {
+              "t": "PulseChain RPC and Chain settings",
+              "u": "https://chainlist.org/chain/369"
+            },
+            {
+              "t": "WalletChan",
+              "u": "https://walletchan.com/"
+            },
+            {
+              "t": "Rabby",
+              "u": "https://rabby.io",
+              "d": "The game-changing wallet for Ethereum and all EVM chains"
+            },
+            {
+              "t": "MetaMask",
+              "u": "https://metamask.io/",
+              "d": "Secure and User-Friendly Crypto Wallet for NFTs and Digital Tokens. Dive into DeFi and Blockchain Seamlessly."
+            },
+            {
+              "t": "Cappy",
+              "u": "https://cappy.cash/",
+              "d": "An open-source wallet for PulseChain and Ethereum. Self-hosted infrastructure, real transaction simulation, native DeFi tools. Free for everyone, Pro for the regulars."
+            },
+            {
+              "t": "Chevron8 Network",
+              "u": "https://x.com/Chevron8Net"
+            }
+          ]
+        },
+        {
+          "title": "Prediction Markets",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Opuseco.com",
+              "u": "https://opuseco.com/r/plstart",
+              "d": "The Opus Ecosystem on PulseChain"
+            },
+            {
+              "t": "BoxBet Markets",
+              "u": "https://dextop.pro/boxbet/"
+            },
+            {
+              "t": "Polymarket",
+              "u": "https://polymarket.com/?r=plstart"
+            },
+            {
+              "t": "Kalshi",
+              "u": "https://kalshi.com/r/a0745074-2793-4af0-8446-9537dd08bcb5"
+            },
+            {
+              "t": "Novig",
+              "u": "https://share.novig.us/verification?referralCode=a28ec7"
+            },
+            {
+              "t": "Share.xyz",
+              "u": "https://share.xyz/r/whankfrite"
+            },
+            {
+              "t": "LibertySwap",
+              "u": "https://predict.libertyswap.finance/"
+            }
+          ]
+        },
+        {
+          "title": "Charts/Trackers",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "HEX daily stats",
+              "u": "https://ihelpmaybe.github.io/pulse-hex-daily/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "From The Bottom",
+              "u": "https://ihelpmaybe.github.io/thebestchart-archive/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "PulseTape",
+              "u": "https://ihelpmaybe.github.io/pulsetape/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "Pulse Heartbeat",
+              "u": "https://ihelpmaybe.github.io/pulse-heartbeat/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HSI Watch",
+              "u": "https://ihelpmaybe.github.io/HSI-watch/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "HEX Watch",
+              "u": "https://ihelpmaybe.github.io/hex-watch/",
+              "d": "ihelpmaybe · live",
+              "src": "ihmb"
+            },
+            {
+              "t": "plstart.eth.limo",
+              "u": "https://plstart.eth.limo/"
+            },
+            {
+              "t": "PLSFolio",
+              "u": "https://www.plsfolio.com/",
+              "d": "PLSfolio is the number one portfolio tracker for PulseChain blockchain."
+            },
+            {
+              "t": "SquirrelSwap Portfolio",
+              "u": "https://app.squirrelswap.pro/#/tools?tab=portfolio"
+            },
+            {
+              "t": "DexDenom",
+              "u": "https://dexdenom.com/"
+            },
+            {
+              "t": "PulseChain Stats",
+              "u": "https://www.pulsechainstats.com/"
+            },
+            {
+              "t": "PulseChain Info",
+              "u": "https://info.pulsex.win/"
+            },
+            {
+              "t": "PulseWatch",
+              "u": "https://www.pulsewatch.app/"
+            },
+            {
+              "t": "Pbank.info",
+              "u": "https://pbank.info/"
+            },
+            {
+              "t": "PulseChain Vitals",
+              "u": "https://pulse.9mm.pro/"
+            },
+            {
+              "t": "OKX Portfolio Tracker",
+              "u": "https://web3.okx.com/portfolio/0x36dc0ce90fd445fa57a15cb69fccb7635dafd718"
+            },
+            {
+              "t": "GasWithFriends",
+              "u": "https://gaswithfriends.com/",
+              "d": "Watch PulseChain and Ethereum move in real time. Every transaction is a person, and they fill up buses that represent blocks."
+            },
+            {
+              "t": "BandoX",
+              "u": "https://t.me/Bando_X_Bot"
+            },
+            {
+              "t": "Liquidity pools",
+              "u": "https://liquidity-pools.vercel.app/"
+            },
+            {
+              "t": "Pls369",
+              "u": "https://pls369.com/"
+            },
+            {
+              "t": "PlsCharts",
+              "u": "https://www.plscharts.com/"
+            },
+            {
+              "t": "PulseChain charts",
+              "u": "https://apphex.win/chain/"
+            },
+            {
+              "t": "Vouch LSD Dashboard",
+              "u": "https://app.vouch.run/dashboard/"
+            },
+            {
+              "t": "Dexscreener",
+              "u": "https://dexscreener.com/pulsechain/0xe56043671df55de5cdf8459710433c10324de0ae",
+              "d": "Realtime price charts and trading history on DEXes across Ethereum, BSC, Polygon, Avalanche, Fantom, Harmony, Cronos, Arbitrum, Optimism and more."
+            },
+            {
+              "t": "PulseBasis",
+              "u": "https://pulsebasis.netlify.app/"
+            },
+            {
+              "t": "GeckoTerminal",
+              "u": "https://www.geckoterminal.com/pulsechain/pools/0x19bb45a7270177e303dee6eaa6f5ad700812ba98",
+              "d": "Monitor your portfolio with our DeFi tracker tool. View crypto price, live charts, and transaction detail on decentralized exchanges across ETH, BSC, Polygon and more. Our DEX tracker is now tracking 114 networks, 824 dexes, 2.18M pools, and 1.93M token prices."
+            },
+            {
+              "t": "Deadybear.rip",
+              "u": "https://deadybear.rip/"
+            },
+            {
+              "t": "EtherDrops Bot",
+              "u": "https://t.me/fomo/app?startapp=ref_S6KX4"
+            },
+            {
+              "t": "LUCID Analytics",
+              "u": "https://pulsechainanalytics.vercel.app/",
+              "d": "The reputation layer for PulseChain. Discover who actually knows what they're doing - track Prophet wallets, behavioral patterns, and smart money flow."
+            },
+            {
+              "t": "Pulsechainwatch.com",
+              "u": "https://pulsechainwatch.com/",
+              "d": "Live PulseChain prices from the chain’s own liquidity, chain TVL and DEX volume, fear and greed, and watch-only portfolios. Never asks you to connect a wallet."
+            },
+            {
+              "t": "The Grays Dashboard",
+              "u": "https://ptgc-ufo.com/"
+            },
+            {
+              "t": "TwitGram Bot ⚡",
+              "u": "https://t.me/TwitGram_Robot?start=VSL5HM"
+            },
+            {
+              "t": "Liberty Swap Bridge Monitor",
+              "u": "https://t.me/LibertySwapBridgeMonitor"
+            },
+            {
+              "t": "Plsvision.com",
+              "u": "https://plsvision.com/"
+            },
+            {
+              "t": "Pulsechain Dashboard",
+              "u": "https://gitlab.com/pulsechain-lunagray/pulsechain-dashboard"
+            },
+            {
+              "t": "R3wardr",
+              "u": "https://r3wardr.vercel.app/"
+            },
+            {
+              "t": "ProveX Market Cap",
+              "u": "https://provexstats.vercel.app/",
+              "d": "Adjusted PRVX analytics"
+            },
+            {
+              "t": "Treasurysystem.win",
+              "u": "https://treasurysystem.win/"
+            },
+            {
+              "t": "PulseChain Gas Tracker",
+              "u": "https://chromewebstore.google.com/detail/pulsechain-gas-tracker/oaaeaggfokbmcpnlambcbkhljhbmjelj"
+            },
+            {
+              "t": "Spinetracker.vercel.app",
+              "u": "https://spinetracker.vercel.app/"
+            },
+            {
+              "t": "TradingView",
+              "u": "https://www.tradingview.com/",
+              "d": "Where the world charts, chats and trades markets. We're a supercharged super-charting platform and social network for traders and investors. Free to sign up."
+            },
+            {
+              "t": "Defi Llama",
+              "u": "https://defillama.com/chain/pulsechain",
+              "d": "DefiLlama is a DeFi TVL aggregator. It is committed to providing accurate data without ads or sponsored content, as well as transparency."
+            },
+            {
+              "t": "Token Volume Checker",
+              "u": "https://secretobank.com/volume/index.php"
+            },
+            {
+              "t": "L1quidity",
+              "u": "https://l1quidity.vercel.app/"
+            },
+            {
+              "t": "Liquidity interactions",
+              "u": "https://liquidity-interactions.vercel.app/"
+            },
+            {
+              "t": "PulseChainBubbles",
+              "u": "https://pulsechainbubbles.com/"
+            },
+            {
+              "t": "Phatty.io",
+              "u": "https://phatty.io/"
+            },
+            {
+              "t": "DEXTools",
+              "u": "https://www.dextools.io/",
+              "d": "DEXTools, the gateway to DEFI, real-time charts, history and all token info from blockchain."
+            },
+            {
+              "t": "Meth.house",
+              "u": "https://meth.house"
+            },
+            {
+              "t": "OG Printors Statistics (tg bot)",
+              "u": "https://t.me/OGPrintersStatistics"
+            },
+            {
+              "t": "Moralis",
+              "u": "https://moralis.com/"
+            },
+            {
+              "t": "Aggr",
+              "u": "https://v3.aggr.trade/",
+              "d": "Cryptocurrency market trades aggregator"
+            },
+            {
+              "t": "DeBank",
+              "u": "https://debank.com/claim?r=99923"
+            }
+          ]
+        },
+        {
+          "title": "LP Farms",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "PulseMachinery",
+              "u": "https://pulsemachinery.xyz/",
+              "d": "Industrial dApp for the GEARS token on PulseChain. Trade and manage GEARS via PulseX V2 with RainbowKit wallet support."
+            },
+            {
+              "t": "Hocus Pocus (multi-farm tool)",
+              "u": "https://app.hocuspocus.finance/farms"
+            },
+            {
+              "t": "$EMIT Farm",
+              "u": "https://emit.farm"
+            },
+            {
+              "t": "EMIT Farm Factory",
+              "u": "https://emit.farm/factory"
+            },
+            {
+              "t": "$IMPLS Vaults",
+              "u": "https://impls.finance"
+            },
+            {
+              "t": "NEXION Farms",
+              "u": "https://nexionpulse.com/farms"
+            },
+            {
+              "t": "NEXION V3 Farms",
+              "u": "https://nexionpulse.com/v3farms"
+            },
+            {
+              "t": "Nexion Farm Factory",
+              "u": "https://nexionpulse.com/farmexplorer",
+              "d": "Web site created using create-react-app"
+            },
+            {
+              "t": "SwitchX",
+              "u": "https://www.switchx.fi/",
+              "d": "SwitchX is a PulseChain concentrated liquidity protocol with finite emissions, adaptive fees, MEV recapture, automated liquidity vaults, and ve(3,3) governance."
+            },
+            {
+              "t": "RadonX",
+              "u": "https://radonx.xyz/",
+              "d": "Deposit PLS, stake RADX, stake LP, and buy lottery tickets through PulseFun-style RADONX dapps on PulseChain"
+            },
+            {
+              "t": "TruFarms.io",
+              "u": "https://trufarms.io/farms"
+            },
+            {
+              "t": "DexTop $GVR Farm",
+              "u": "https://dex.dextop.pro/earn"
+            },
+            {
+              "t": "$TIDE Pools",
+              "u": "https://0xtide.com/pools"
+            },
+            {
+              "t": "$PHUX Farms",
+              "u": "https://phux.io/#/pulse",
+              "d": "The PH Universe Xchange"
+            },
+            {
+              "t": "Actuator $ACTR",
+              "u": "https://app.actuator.finance/farms"
+            },
+            {
+              "t": "Omega dao",
+              "u": "https://omegadao.finance/",
+              "d": "OMEGA DAO is a premium DAO-driven DeFi protocol. Stake, govern, and grow with the elite."
+            },
+            {
+              "t": "Versa Vault",
+              "u": "https://versavault.io/",
+              "d": "VersaVault — borrow a USD stablecoin (VSD) against your crypto at 0% interest on PulseChain. Borrow, earn, and stay secure, all in one protocol."
+            },
+            {
+              "t": "INC Printer $PRINT",
+              "u": "https://incprinter.com/",
+              "d": "INC Printer, the decentralized borrowing protocol"
+            },
+            {
+              "t": "Ethos Farms",
+              "u": "https://ethosfarming.com/"
+            },
+            {
+              "t": "TrenchDEX INCTOSHI Farm",
+              "u": "https://trenchdex.exchange/inctoshi-farms"
+            },
+            {
+              "t": "UFO LP farms",
+              "u": "https://pulsechain.thegrayscurrency.com/ufo-reward"
+            },
+            {
+              "t": "Vox.finance",
+              "u": "https://vox.finance/",
+              "d": "Vox Finance is an innovative DeFi project created by independent developers that seeks to revolutionize the market by providing a community-led approach."
+            },
+            {
+              "t": "Kilobyte.farm",
+              "u": "https://kilobyte.farm/"
+            },
+            {
+              "t": "Pulseium Farms",
+              "u": "https://pulseium.com/farms"
+            },
+            {
+              "t": "$XUSD Vaults",
+              "u": "https://www.x-usd.net/Vault"
+            },
+            {
+              "t": "$INC Farm",
+              "u": "http://ipfs.app.pulsex.com/farms"
+            }
+          ]
+        },
+        {
+          "title": "Stake PLS for vPLS",
+          "type": "iframe",
+          "links": [],
+          "embed": "https://refwidget.vouch.run/?ref=12&theme=dark"
+        }
+      ]
+    },
+    {
+      "width": 2,
+      "widgets": [
+        {
+          "title": "Privacy",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "ProveX",
+              "u": "https://app.provex.com/",
+              "d": "Provex is a peer-to-peer fiat on/off ramp secured by zero-knowledge proofs — buy and sell crypto with cash, no custodian."
+            },
+            {
+              "t": "Boxman.dextop.pro",
+              "u": "https://boxman.dextop.pro/"
+            },
+            {
+              "t": "zkzx (Dextop frontend)",
+              "u": "https://app.dextop.pro/"
+            },
+            {
+              "t": "Laso Finance",
+              "u": "https://laso.finance?ref=k1z3fjb5eylmpqu6nme9",
+              "d": "Laso Finance: Convert stablecoins (USDC, USDT, DAI) to prepaid cards instantly. Multi-chain support: Ethereum, Solana, Stellar, Arbitrum, Base, Polygon, Optimism, BNB. Works with Apple Pay, Google Pay. FinCEN-registered MSB."
+            },
+            {
+              "t": "Houdiniswap",
+              "u": "https://app.houdiniswap.com/pointless/signup?referral_code=plstart",
+              "d": "Swap without a trace! Break the link between sending and receiving crypto wallets. You don't walk around with a nametag of your net worth in real life, so why should crypto be any different?"
+            },
+            {
+              "t": "Pulsera",
+              "u": "https://t.me/PulseraSniperbot?start=DP7TQH4J"
+            },
+            {
+              "t": "zkPULSE",
+              "u": "https://zkpulse.app/"
+            },
+            {
+              "t": "Liberty Swap",
+              "u": "https://libertyswap.finance/",
+              "d": "Fast and low-fee USDC decentralized exchange platform. Swap USDC securely and efficiently."
+            },
+            {
+              "t": "Near",
+              "u": "https://near.com/login?ref=84vqcuo3"
+            }
+          ]
+        },
+        {
+          "title": "Trading Bots",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Pulsera",
+              "u": "https://t.me/PulseraSniperbot?start=DP7TQH4J",
+              "d": "You can contact @PulseraSniperbot right away."
+            },
+            {
+              "t": "PLSXFUNSNIPER",
+              "u": "https://t.me/PLSXFUNSNIPER_bot?start=r_5254cvcb5j"
+            },
+            {
+              "t": "pgTradingBot",
+              "u": "https://t.me/PulseGuy_Bot?start=50947F38"
+            },
+            {
+              "t": "Prodigy Sniper Bot",
+              "u": "https://t.me/ProdigySniperBot?start=BE25Y2"
+            },
+            {
+              "t": "WenSwap Bot",
+              "u": "https://t.me/WenSwap_Bot?start=15708"
+            },
+            {
+              "t": "SquirrelBot",
+              "u": "https://t.me/SquirrelSwapBot"
+            },
+            {
+              "t": "Tax Haven",
+              "u": "https://taxhaven.pro/",
+              "d": "Tax Haven is a family of community vaults for tax tokens: each vault accumulates its main token, creates volume from volatility, stacks buy walls, and gathers reflections. Pick a vault, connect your wallet, and watch your stash grow."
+            },
+            {
+              "t": "Pulsexbot.com",
+              "u": "https://pulsexbot.com/#",
+              "d": "PulseXBot is the best automated grid trading bot for PulseChain. Trade EHEX, HEX, PLSX, PRVX, INC and WETH on PulseX DEX 24/7 with ATR-adaptive grid trading, RSI regime detection, DCA mode and trailing stop sells. Free 60-day trial. No coding required. Windows, Mac and Linux."
+            },
+            {
+              "t": "BullsEye",
+              "u": "https://t.me/Bullseyetradebot?start=ref=REF_688323752"
+            }
+          ]
+        },
+        {
+          "title": "CEXs",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Safetrade",
+              "u": "https://safetrade.com/"
+            },
+            {
+              "t": "Kanga",
+              "u": "https://trade.kanga.exchange/a/Cy3kuNQD"
+            }
+          ]
+        },
+        {
+          "title": "Community Chats",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Weekly Monster Thread",
+              "u": "https://x.com/CrypMvs",
+              "d": "Weekly Monster Thread on PulseChain.\nPlay - https://t.co/iLBzTfqLKl\nTradeBot - https://t.co/0saeDVKYCg"
+            },
+            {
+              "t": "Feine Network",
+              "u": "https://whop.com/feinenetwork/feinenetwork?a=0xwhankfrite"
+            },
+            {
+              "t": "Sunny's Pub 🍻",
+              "u": "https://t.me/sunnyspubv2"
+            },
+            {
+              "t": "DeFi Prince's Royal Lounge 👑",
+              "u": "https://t.me/DeFiPrincesRoyalLounge"
+            },
+            {
+              "t": "Degen Protocol™ 🐐",
+              "u": "https://t.me/Degen_Protocol",
+              "d": "Degen Protocol Headquarters!\t\t www.youtube.com/cryptoblacksheep\t\thttps://degenprotocol.io"
+            },
+            {
+              "t": "Degen Roundtable",
+              "u": "https://t.me/drtjoinnow"
+            },
+            {
+              "t": "The Kryptonite Show 🔥",
+              "u": "https://t.me/TheKryptoniteShow",
+              "d": "Superman's Crypto GEMS is a brand new Alpha Hub for PulseChain. Promoting New &amp; Fresh Protocols on Pulse.\t\tWe Provide Updated Lists and Opportunities With New Protocols, Farms, Tokens, Airdrops &amp; More!"
+            },
+            {
+              "t": "$ROB's Of Brothership🛸",
+              "u": "https://t.me/RichardsBrotherV2",
+              "d": "We started as a small guild in efforts to obtain acceptance of my Brother Richard Heart. Now we have 1 $ROB token. https://rob.dextop.pro/"
+            },
+            {
+              "t": "RH Pepe 🐸",
+              "u": "https://t.me/RichardHeartPepe"
+            },
+            {
+              "t": "EMIT 📡",
+              "u": "https://t.me/+pFak2DxSuwQ4NTg5"
+            },
+            {
+              "t": "Project Pi Labs",
+              "u": "https://t.me/ProjectPiLabs"
+            },
+            {
+              "t": "Vouch.run Official",
+              "u": "https://t.me/vouchrun"
+            },
+            {
+              "t": "PulseCabal9001",
+              "u": "https://www.pulsecabal9001.com/"
+            },
+            {
+              "t": "Pulse Bear 🐻",
+              "u": "https://t.me/pulsebear",
+              "d": "You've heard of hexbear, same same. Pulse will bring us to the promise land. Free flow of ideas."
+            },
+            {
+              "t": "Glass",
+              "u": "https://t.me/prc20GLASS"
+            },
+            {
+              "t": "Freedom Printers",
+              "u": "https://t.me/freedomprinters"
+            },
+            {
+              "t": "The Grays Currency",
+              "u": "https://t.me/thegrayscurrency",
+              "d": "Ticker: pTGC \t\tContract Address:\t0x94534eeee131840b1c0f61847c572228bdfdde93\t\tPTGC &amp; UFO are “fee on transaction tokens”. Fees on all buys, sells, transfers wallet to wallet and LP providing. UFO Ui bypasses fees for providing LP.\t\thttps://www.pulsetgc.com"
+            },
+            {
+              "t": "V.I.C. FOUNDATION 🦅",
+              "u": "https://t.me/VetsInCrypto"
+            },
+            {
+              "t": "SaintWolfVision",
+              "u": "https://t.me/saintwolfvision"
+            },
+            {
+              "t": "Αεί δω (Αδ)",
+              "u": "https://t.me/+yg38qErnpZA3YjRk"
+            },
+            {
+              "t": "Plstart",
+              "u": "https://t.me/plstartme"
+            },
+            {
+              "t": "Opportunity Of Finance $OOF",
+              "u": "https://t.me/OpportunityOfFinance_OOF",
+              "d": "https://twitter.com/SerJeetOOF"
+            },
+            {
+              "t": "The Camel Clan 🐫",
+              "u": "https://t.me/CamelClan"
+            },
+            {
+              "t": "The OverLords",
+              "u": "https://t.me/TheOverlordz"
+            },
+            {
+              "t": "The Council of LP",
+              "u": "https://t.me/CouncilofLP"
+            },
+            {
+              "t": "Hunters Diary",
+              "u": "https://t.me/HuntersGemDiary",
+              "d": "Enter at your own Peril"
+            },
+            {
+              "t": "Trade Brawl",
+              "u": "https://t.me/jointradebrawl"
+            },
+            {
+              "t": "PokéChain",
+              "u": "https://t.me/PokeChainPLS"
+            },
+            {
+              "t": "TruDeFi",
+              "u": "https://t.me/Tru_P2X"
+            },
+            {
+              "t": "~ Icaria Forge ~",
+              "u": "https://t.me/icariaforge"
+            },
+            {
+              "t": "Hex TG",
+              "u": "https://t.me/HEXcrypto",
+              "d": "We PROMOTE HEX here. This is the PROMOTIONAL chat."
+            },
+            {
+              "t": "PulseChain TG",
+              "u": "https://t.me/pulsechaincom"
+            },
+            {
+              "t": "Pulsex TG",
+              "u": "https://t.me/PulseXcom",
+              "d": "PulseX DEX on Pulsechain\tPulseX.com\tapp-pulsex.com"
+            },
+            {
+              "t": "OGWebChef Community",
+              "u": "https://t.me/ogwebchef888_community"
+            },
+            {
+              "t": "Pulsechain.forum",
+              "u": "https://www.pulsechain.forum/"
+            },
+            {
+              "t": "Underdog PRC20s",
+              "u": "https://t.me/UnderdogPRC20s"
+            },
+            {
+              "t": "PulseChain DAILY",
+              "u": "https://t.me/PulseChainDailyUnfiltered"
+            },
+            {
+              "t": "Leonidas Army ♆",
+              "u": "https://t.me/LeonidasArmy"
+            },
+            {
+              "t": "PulsePRC20Maxis",
+              "u": "https://t.me/PulsePRC20Maxis"
+            },
+            {
+              "t": "Official Krypto Pulse Illuminati",
+              "u": "https://t.me/CryptoChads420"
+            },
+            {
+              "t": "The Forge",
+              "u": "https://forgenfts.com/"
+            },
+            {
+              "t": "PLS POKER",
+              "u": "https://t.me/PLSPOKER"
+            },
+            {
+              "t": "WePulse",
+              "u": "https://t.me/WePulseChat"
+            },
+            {
+              "t": "r/Pulsechain",
+              "u": "https://www.reddit.com/r/Pulsechain/"
+            }
+          ]
+        },
+        {
+          "title": "Page Sponsors (ours)",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "ihelpmaybe",
+              "u": "https://ihelpmaybe.github.io/",
+              "d": "Hub for our PulseChain tools",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "Pulse Perch",
+              "u": "https://ihelpmaybe.github.io/pulse-trezor/",
+              "d": "Trezor wallet face for Pulse",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "SellHEX",
+              "u": "https://ihelpmaybe.github.io/SellHEX/#/school",
+              "d": "Sell school for HEX",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "PulseChain Garden",
+              "u": "https://ihelpmaybe.github.io/pulsechain-garden/",
+              "d": "Garden class / teach face",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "HEX Watch",
+              "u": "https://ihelpmaybe.github.io/hex-watch/",
+              "d": "Track HEX stakes",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "Just The Tip",
+              "u": "https://ihelpmaybe.github.io/Just-The-Tip/",
+              "d": "Tip + show stack",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "PulseTape",
+              "u": "https://ihelpmaybe.github.io/pulsetape/",
+              "d": "Tape / charts face",
+              "src": "ihmb-sponsor"
+            },
+            {
+              "t": "Pulse Heartbeat",
+              "u": "https://ihelpmaybe.github.io/pulse-heartbeat/",
+              "d": "Is PulseChain actually down?",
+              "src": "ihmb-sponsor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 2,
+      "widgets": [
+        {
+          "title": "Tokens/lists",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "RH PEPE",
+              "u": "https://rhpepe.com/"
+            },
+            {
+              "t": "Pump.tires",
+              "u": "https://pump.tires/",
+              "d": "The easiest way to create and launch coins on PulseChain"
+            },
+            {
+              "t": "PulseCoinList",
+              "u": "https://pulsecoinlist.com/ecosystem",
+              "d": "Your premier gateway to PulseChain. Discover the latest and best dapps, platforms, and innovative crypto projects on PulseChain."
+            },
+            {
+              "t": "$VOUCH",
+              "u": "https://app.vouch.run/dashboard/"
+            },
+            {
+              "t": "PulseCabal9001",
+              "u": "https://pump.tires/token/0xcd41baee57c9e3e79d761b76fb187fa34163c2af"
+            },
+            {
+              "t": "$A1A",
+              "u": "https://dexscreener.com/pulsechain/0xb2045a428b6661e7e16fa1aecd77ec03912828c7"
+            },
+            {
+              "t": "Opuseco.com",
+              "u": "https://opuseco.com/r/plstart"
+            },
+            {
+              "t": "$pTGC",
+              "u": "https://goptgc.com/#/ptgc-onboarding?referid=plstart"
+            },
+            {
+              "t": "TokenHaven (CVRE)",
+              "u": "https://www.tknhvn.com/"
+            },
+            {
+              "t": "HERO Token Dashboard",
+              "u": "https://dashboard.vicfoundation.com/"
+            },
+            {
+              "t": "$YEP",
+              "u": "https://www.yeponpulse.com/"
+            },
+            {
+              "t": "$SURF",
+              "u": "https://cryptoparadise.net/"
+            },
+            {
+              "t": "DrDoge",
+              "u": "https://drdoge.net/"
+            },
+            {
+              "t": "$RHINO",
+              "u": "https://rhinofi.win/"
+            },
+            {
+              "t": "$OOF",
+              "u": "https://t.me/OpportunityOfFinance_OOF"
+            },
+            {
+              "t": "SWARM",
+              "u": "https://www.swarmpulse.xyz/"
+            },
+            {
+              "t": "MORBIUS",
+              "u": "https://morbius.io/referrals?ref=61A0F2"
+            },
+            {
+              "t": "pStonks",
+              "u": "https://pstonks-yield-dashboard.vercel.app/"
+            },
+            {
+              "t": "Dynamic Impact Token $IMPACTOR",
+              "u": "https://dynamicimpacttoken.vercel.app/"
+            },
+            {
+              "t": "Wonderland",
+              "u": "https://wonderland.cool/"
+            },
+            {
+              "t": "PEWPEW",
+              "u": "https://pewswap.com/"
+            },
+            {
+              "t": "Icaria Forge",
+              "u": "https://forge.icaria.pro/"
+            },
+            {
+              "t": "🅳🅴🐻🅳🆈 BeaR",
+              "u": "https://t.me/DeaDYBeaR_rip"
+            },
+            {
+              "t": "CVRE",
+              "u": "https://www.cvrecrypto.com/"
+            },
+            {
+              "t": "JustInTimeCompiler Dashboard",
+              "u": "https://holycpls.vercel.app/"
+            },
+            {
+              "t": "CULL",
+              "u": "https://www.cullprotocol.app/"
+            },
+            {
+              "t": "Perpetual Bitcoin (PB)",
+              "u": "https://perpetualbitcoin.io/"
+            },
+            {
+              "t": "Pulsechain.fun",
+              "u": "https://pulsechain.fun/"
+            },
+            {
+              "t": "PulseNet eco",
+              "u": "https://pulsenet.xyz/"
+            },
+            {
+              "t": "Secretinitiative.com",
+              "u": "https://secretinitiative.com/"
+            },
+            {
+              "t": "Chai",
+              "u": "https://chai.money/"
+            },
+            {
+              "t": "XEN Crypto",
+              "u": "https://xen.network/pulse-chain"
+            },
+            {
+              "t": "Pulselorian",
+              "u": "https://pulselorian.com/"
+            },
+            {
+              "t": "Coine.io",
+              "u": "https://www.coine.io/?ref=plstart"
+            },
+            {
+              "t": "alien.pls",
+              "u": "https://www.pulsechainalien.tech/"
+            },
+            {
+              "t": "Solidx.win",
+              "u": "https://www.solidx.win/"
+            },
+            {
+              "t": "Icosaburn",
+              "u": "https://icosaburn.win/"
+            },
+            {
+              "t": "Finvesta eco",
+              "u": "https://www.finvesta.eco/"
+            },
+            {
+              "t": "Xburn.win",
+              "u": "https://xburn.win"
+            },
+            {
+              "t": "XUSD Vibratile Asset eco",
+              "u": "https://www.x-usd.net/"
+            }
+          ]
+        },
+        {
+          "title": "NFTs/Marketplaces",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "HairyLabs",
+              "u": "https://hairylabs.io/"
+            },
+            {
+              "t": "PulseMarket",
+              "u": "https://pulsemarket.app/"
+            },
+            {
+              "t": "Pulse Pepes",
+              "u": "https://pulsepepes.fun/?ref=0x19c1bb001faa97bd0a07ac75719f380787ae4759"
+            },
+            {
+              "t": "EMIT NFT",
+              "u": "https://emit.farm/nft"
+            },
+            {
+              "t": "Squirrels",
+              "u": "https://app.squirrelswap.pro/#/squirrels"
+            },
+            {
+              "t": "$DARK Matter",
+              "u": "https://agproject.io/",
+              "d": "Darker Matter — FuelCell Minting, Treasury, Jackpot & Incinerator Vault on PulseChain"
+            },
+            {
+              "t": "Hellbox Comix",
+              "u": "https://hellboxcomix.com/"
+            },
+            {
+              "t": "Pstonks.xyz",
+              "u": "https://pstonks.xyz/",
+              "d": "Mint, claim and trade the pStonks dividend-bearing NFT collection on PulseChain."
+            },
+            {
+              "t": "Pulsechain.gg",
+              "u": "https://pulsechain.gg/"
+            },
+            {
+              "t": "Pulse Domains",
+              "u": "https://app.pulse.domains?ref=plstart.pls"
+            },
+            {
+              "t": "Wick.pics",
+              "u": "https://wick.pics/"
+            },
+            {
+              "t": "Pulp Marketplace",
+              "u": "https://pulpmarket.app/"
+            },
+            {
+              "t": "TheStakerClass",
+              "u": "https://thestakerclass.com/market"
+            },
+            {
+              "t": "404.monster",
+              "u": "https://www.404.monster/"
+            }
+          ]
+        },
+        {
+          "title": "Shopping",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "The Pulsican Store",
+              "u": "https://pulsicanstore.com/plstartme"
+            },
+            {
+              "t": "Blunt.cash",
+              "u": "https://blunt.cash/?ref=pulse"
+            },
+            {
+              "t": "Defi Doodle Tablets",
+              "u": "https://defidoodles.com/"
+            },
+            {
+              "t": "The Grays Currency",
+              "u": "https://the-grays-currency.printify.me/"
+            },
+            {
+              "t": "CoinsBee",
+              "u": "https://www.coinsbee.com/",
+              "d": "Discover the world of cryptocurrency with CoinsBee. Buy gift cards with crypto for all brands, 200 + coins accepted. Start your crypto journey with us today!"
+            },
+            {
+              "t": "NOWPayments",
+              "u": "https://nowpayments.io/",
+              "d": "NOWPayments is the cryptocurrency payment gateway which allows businesses to accept BTC, ETH, XRP and other coins on their websites. Try out our fiat to crypto payment system!"
+            }
+          ]
+        },
+        {
+          "title": "Disclaimer",
+          "type": "notes",
+          "links": [],
+          "note": "DYOR\n\n**Pulse Me** is a local PulseChain start directory (seeded from plstart.me / start.me), plus finished ihelpmaybe tooling.\nNo token for Pulse Me. Original PLSTART also has no token.\n\nInformational only. No guarantee for listed third-party projects. Always research before interacting.\n"
+        },
+        {
+          "title": "Contact",
+          "type": "urllist",
+          "links": [
+            {
+              "t": "Twitter @WhankFrite",
+              "u": "https://x.com/WhankFrite",
+              "d": "https://t.co/BHdnO1bhR2 | R&D @Function_Island | #PulseChain"
+            },
+            {
+              "t": "Telegram @UpOnlyFW",
+              "u": "https://t.me/UpOnlyFW"
+            },
+            {
+              "t": "Github @0xWhankFrite",
+              "u": "https://github.com/0xWhankFrite",
+              "d": "R&D @ Function Island. 0xWhankFrite has 14 repositories available. Follow their code on GitHub."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "enriched": "2026-12-05",
+  "finishedOnly": [
+    "chain-brief",
+    "from-the-bottom",
+    "hearts-archive",
+    "hex-tv-guide",
+    "hex-watch",
+    "hsi-watch",
+    "hub",
+    "just-the-tip",
+    "pulse-heartbeat",
+    "pulse-hex-daily",
+    "pulse-perch",
+    "pulsechain-garden",
+    "pulsetape",
+    "pulsetext",
+    "sellhex",
+    "surveys"
+  ],
+  "healthRemoved": 38,
+  "healthChecked": "2026-12-05"
+}
