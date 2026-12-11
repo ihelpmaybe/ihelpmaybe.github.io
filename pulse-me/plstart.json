@@ -3,7 +3,7 @@
   "source": "https://start.me/p/gGQ09M/plstart-me",
   "owner": "ihelpmaybe",
   "cloned": "2026-11-30",
-  "linkCount": 479,
+  "linkCount": 480,
   "columns": [
     {
       "width": 2,
@@ -79,7 +79,7 @@
             },
             {
               "t": "Pulse Perch",
-              "u": "https://ihelpmaybe.github.io/pulse-trezor/",
+              "u": "https://ihelpmaybe.github.io/pulse-perch/",
               "d": "ihelpmaybe · live",
               "src": "ihmb"
             },
@@ -540,7 +540,7 @@
             },
             {
               "t": "Pulse Perch",
-              "u": "https://ihelpmaybe.github.io/pulse-trezor/",
+              "u": "https://ihelpmaybe.github.io/pulse-perch/",
               "d": "ihelpmaybe · live",
               "src": "ihmb"
             },
@@ -763,7 +763,7 @@
             },
             {
               "t": "Pulse Perch",
-              "u": "https://ihelpmaybe.github.io/pulse-trezor/",
+              "u": "https://ihelpmaybe.github.io/pulse-perch/",
               "d": "Trezor wallet face for Pulse",
               "src": "ihmb-sponsor"
             },
@@ -1247,7 +1247,7 @@
             },
             {
               "t": "Pulse Perch",
-              "u": "https://ihelpmaybe.github.io/pulse-trezor/",
+              "u": "https://ihelpmaybe.github.io/pulse-perch/",
               "d": "ihelpmaybe · live",
               "src": "ihmb"
             },
@@ -2017,7 +2017,7 @@
             },
             {
               "t": "Pulse Perch",
-              "u": "https://ihelpmaybe.github.io/pulse-trezor/",
+              "u": "https://ihelpmaybe.github.io/pulse-perch/",
               "d": "Trezor wallet face for Pulse",
               "src": "ihmb-sponsor"
             },
@@ -2335,22 +2335,32 @@
           "note": "DYOR\n\n**Pulse Me** is a local PulseChain start directory (seeded from plstart.me / start.me), plus finished ihelpmaybe tooling.\nNo token for Pulse Me. Original PLSTART also has no token.\n\nInformational only. No guarantee for listed third-party projects. Always research before interacting.\n"
         },
         {
-          "title": "Contact",
+          "title": "Contact (ihelpmaybe)",
           "type": "urllist",
           "links": [
             {
-              "t": "Twitter @WhankFrite",
-              "u": "https://x.com/WhankFrite",
-              "d": "https://t.co/BHdnO1bhR2 | R&D @Function_Island | #PulseChain"
+              "t": "X @StakeHEX5555",
+              "u": "https://x.com/StakeHEX5555",
+              "d": "ihelpmaybe on X",
+              "src": "ihmb"
             },
             {
-              "t": "Telegram @UpOnlyFW",
-              "u": "https://t.me/UpOnlyFW"
+              "t": "PulseChain Socials",
+              "u": "https://ihelpmaybe.github.io/socials/",
+              "d": "Directory",
+              "src": "ihmb"
             },
             {
-              "t": "Github @0xWhankFrite",
-              "u": "https://github.com/0xWhankFrite",
-              "d": "R&D @ Function Island. 0xWhankFrite has 14 repositories available. Follow their code on GitHub."
+              "t": "Surveys",
+              "u": "https://ihelpmaybe.github.io/surveys/",
+              "d": "Surveys",
+              "src": "ihmb"
+            },
+            {
+              "t": "ihelpmaybe Hub",
+              "u": "https://ihelpmaybe.github.io/",
+              "d": "Hub",
+              "src": "ihmb"
             }
           ]
         }

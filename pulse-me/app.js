@@ -23,14 +23,57 @@
     return t.value;
   }
 
-  function faviconUrl(href) {
+  function hostOf(href) {
     try {
-      const host = new URL(href).hostname;
-      if (!host || host === "127.0.0.1" || host === "localhost") return "";
-      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=32`;
+      return new URL(href).hostname || "";
     } catch (_) {
       return "";
     }
+  }
+
+  function faviconCandidates(href) {
+    const host = hostOf(href);
+    if (!host || host === "127.0.0.1" || host === "localhost") return [];
+    return [
+      `https://icons.duckduckgo.com/ip3/${host}.ico`,
+      `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=64`,
+    ];
+  }
+
+  function letterIcon(label) {
+    const span = document.createElement("span");
+    span.className = "fav letter";
+    const ch = String(label || "?").trim().charAt(0) || "?";
+    span.textContent = ch;
+    span.setAttribute("aria-hidden", "true");
+    return span;
+  }
+
+  function attachFavicon(a, href, label) {
+    const urls = faviconCandidates(href);
+    if (!urls.length) {
+      a.appendChild(letterIcon(label));
+      return;
+    }
+    const img = document.createElement("img");
+    img.className = "fav";
+    img.width = 16;
+    img.height = 16;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    let i = 0;
+    img.src = urls[0];
+    img.addEventListener("error", () => {
+      i += 1;
+      if (i < urls.length) {
+        img.src = urls[i];
+        return;
+      }
+      img.replaceWith(letterIcon(label));
+    });
+    a.appendChild(img);
   }
 
   function noteHtmlToNodes(note) {
@@ -86,28 +129,7 @@
     const label = decode(link.t || href);
     a.title = decode(link.d || label);
     a.dataset.hay = `${label} ${decode(link.d || "")} ${href}`.toLowerCase();
-
-    const icon = faviconUrl(href);
-    if (icon) {
-      const img = document.createElement("img");
-      img.className = "fav";
-      img.src = icon;
-      img.width = 14;
-      img.height = 14;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.referrerPolicy = "no-referrer";
-      img.addEventListener("error", () => {
-        img.classList.add("missing");
-      });
-      a.appendChild(img);
-    } else {
-      const ph = document.createElement("span");
-      ph.className = "fav ph";
-      a.appendChild(ph);
-    }
-
+    attachFavicon(a, href, label);
     const name = document.createElement("span");
     name.className = "name";
     name.textContent = label;
@@ -116,71 +138,106 @@
     return li;
   }
 
+  function widgetKind(title) {
+    const t = String(title || "").trim().toLowerCase();
+    if (t === "ihelpmaybe") return "ours-primary";
+    if (
+      t === "sponsored by ihelpmaybe" ||
+      t === "page sponsors (ours)"
+    ) {
+      return "ours-dup";
+    }
+    return "normal";
+  }
+
+  function buildWidget(w) {
+    const widget = document.createElement("section");
+    widget.className = "widget";
+    widget.dataset.type = w.type || "urllist";
+    const title = decode(w.title || "");
+    const kind = widgetKind(title);
+    if (kind === "ours-primary" || kind === "ours-dup") widget.classList.add("ours");
+
+    if (title) {
+      const h2 = document.createElement("h2");
+      h2.textContent = kind === "ours-primary" ? "ihelpmaybe tools" : title;
+      widget.appendChild(h2);
+    }
+
+    if (w.type === "notes") {
+      widget.appendChild(noteHtmlToNodes(w.note || ""));
+    } else if (w.type === "finance") {
+      const ul = document.createElement("ul");
+      ul.className = "finance";
+      for (const sym of w.symbols || []) {
+        const li = document.createElement("li");
+        li.textContent = String(sym);
+        ul.appendChild(li);
+      }
+      if (!(w.symbols || []).length) {
+        const li = document.createElement("li");
+        li.textContent = "No symbols in snapshot";
+        ul.appendChild(li);
+      }
+      widget.appendChild(ul);
+    } else if (w.type === "iframe") {
+      const href = safeUrl(w.embed || "");
+      if (href) {
+        const a = document.createElement("a");
+        a.className = "embed";
+        a.href = href;
+        a.rel = "noopener";
+        a.target = "_blank";
+        a.textContent = "Open embed →";
+        widget.appendChild(a);
+      }
+    } else {
+      const ul = document.createElement("ul");
+      for (const link of w.links || []) {
+        const li = makeRow(link);
+        if (!li) continue;
+        totalLinks += 1;
+        ul.appendChild(li);
+      }
+      widget.appendChild(ul);
+    }
+    return widget;
+  }
+
   function render() {
     board.replaceChildren();
     totalLinks = 0;
     const columns = Array.isArray(data.columns) ? data.columns : [];
 
-    for (const col of columns) {
+    const ours = [];
+    const restCols = columns.map((col) => {
+      const keep = [];
+      for (const w of col.widgets || []) {
+        const title = decode(w.title || "");
+        const kind = widgetKind(title);
+        if (kind === "ours-primary") {
+          ours.push(w);
+          continue;
+        }
+        if (kind === "ours-dup") continue; // one ours rail is enough
+        keep.push(w);
+      }
+      return { ...col, widgets: keep };
+    });
+
+    if (ours.length) {
+      const rail = document.createElement("div");
+      rail.className = "ours-rail";
+      rail.setAttribute("aria-label", "ihelpmaybe tools");
+      for (const w of ours) rail.appendChild(buildWidget(w));
+      board.appendChild(rail);
+    }
+
+    for (const col of restCols) {
+      if (!(col.widgets || []).length) continue;
       const colEl = document.createElement("div");
       colEl.className = "col";
-
-      for (const w of col.widgets || []) {
-        const widget = document.createElement("section");
-        widget.className = "widget";
-        widget.dataset.type = w.type || "urllist";
-        const title = decode(w.title || "");
-        if (/ihelpmaybe|sponsored by ihelpmaybe|page sponsors \(ours\)/i.test(title)) {
-          widget.classList.add("ours");
-        }
-
-        if (title) {
-          const h2 = document.createElement("h2");
-          h2.textContent = title;
-          widget.appendChild(h2);
-        }
-
-        if (w.type === "notes") {
-          widget.appendChild(noteHtmlToNodes(w.note || ""));
-        } else if (w.type === "finance") {
-          const ul = document.createElement("ul");
-          ul.className = "finance";
-          for (const sym of w.symbols || []) {
-            const li = document.createElement("li");
-            li.textContent = String(sym);
-            ul.appendChild(li);
-          }
-          if (!(w.symbols || []).length) {
-            const li = document.createElement("li");
-            li.textContent = "No symbols in snapshot";
-            ul.appendChild(li);
-          }
-          widget.appendChild(ul);
-        } else if (w.type === "iframe") {
-          const href = safeUrl(w.embed || "");
-          if (href) {
-            const a = document.createElement("a");
-            a.className = "embed";
-            a.href = href;
-            a.rel = "noopener";
-            a.target = "_blank";
-            a.textContent = "Open embed →";
-            widget.appendChild(a);
-          }
-        } else {
-          const ul = document.createElement("ul");
-          for (const link of w.links || []) {
-            const li = makeRow(link);
-            if (!li) continue;
-            totalLinks += 1;
-            ul.appendChild(li);
-          }
-          widget.appendChild(ul);
-        }
-
-        colEl.appendChild(widget);
-      }
-
+      for (const w of col.widgets || []) colEl.appendChild(buildWidget(w));
       board.appendChild(colEl);
     }
 
@@ -212,6 +269,10 @@
       const any = widget.querySelector("a.row:not(.hidden)");
       widget.classList.toggle("hidden", Boolean(q) && !any);
     }
+    for (const rail of board.querySelectorAll(".ours-rail")) {
+      const any = rail.querySelector(".widget:not(.hidden)");
+      rail.classList.toggle("hidden", Boolean(q) && !any);
+    }
     if (shownEl) {
       shownEl.textContent = q
         ? `${shown} shown · filter “${raw.trim()}”`
@@ -223,7 +284,7 @@
     qEl.addEventListener("input", () => applyFilter(qEl.value));
   }
 
-  fetch("./plstart.json?v=2026-12-11", { cache: "no-store" })
+  fetch("./plstart.json?v=2026-12-11b", { cache: "no-store" })
     .then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
@@ -236,8 +297,7 @@
       board.replaceChildren();
       const p = document.createElement("p");
       p.className = "ghost";
-      p.textContent =
-        "Could not load catalog.";
+      p.textContent = "Could not load catalog.";
       board.appendChild(p);
     });
 })();
