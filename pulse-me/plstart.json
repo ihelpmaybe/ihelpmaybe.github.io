@@ -42,7 +42,7 @@
             },
             {
               "t": "Publish0x",
-              "u": "https://www.publish0x.com?a=4QbY7yWnez"
+              "u": "https://www.publish0x.com/"
             },
             {
               "t": "Tree News",
@@ -54,7 +54,7 @@
             },
             {
               "t": "Venice AI",
-              "u": "https://venice.ai/chat?ref=mVnFdC"
+              "u": "https://venice.ai/chat"
             },
             {
               "t": "1Link",
@@ -62,7 +62,7 @@
             },
             {
               "t": "Openmarket.xyz",
-              "u": "https://openmarket.xyz",
+              "u": "https://openmarket.xyz/",
               "d": "OpenMarket is the market-intelligence terminal for all, unifying research, execution and post-trade in one workspace."
             }
           ]
@@ -193,7 +193,7 @@
             },
             {
               "t": "pCOIN",
-              "u": "https://www.pcoin.win/?ref=63"
+              "u": "https://www.pcoin.win/"
             },
             {
               "t": "CoreX — PulseChain, connected.",
@@ -210,11 +210,11 @@
             },
             {
               "t": "Sovereignblocks.io",
-              "u": "https://sovereignblocks.io/#stake?ref=PLSTART"
+              "u": "https://sovereignblocks.io/#stake"
             },
             {
               "t": "Blunt.cash",
-              "u": "https://blunt.cash/?ref=pulse"
+              "u": "https://blunt.cash/"
             },
             {
               "t": "HAIRYLABS (private PRC)",
@@ -293,7 +293,7 @@
             },
             {
               "t": "ChangeNow",
-              "u": "https://changenow.app.link/referral?link_id=98bfff15956173"
+              "u": "https://changenow.io/"
             },
             {
               "t": "Hyperlane",
@@ -301,11 +301,11 @@
             },
             {
               "t": "PulseChainRamp",
-              "u": "https://pulsechainramp.com?code=QV17JCDU"
+              "u": "https://pulsechainramp.com/"
             },
             {
               "t": "Houdiniswap",
-              "u": "https://app.houdiniswap.com/pointless/signup?referral_code=plstart",
+              "u": "https://app.houdiniswap.com/",
               "d": "Swap without a trace! Break the link between sending and receiving crypto wallets. You don't walk around with a nametag of your net worth in real life, so why should crypto be any different?"
             },
             {
@@ -320,7 +320,7 @@
             },
             {
               "t": "Nanswap",
-              "u": "https://nanswap.com/?r=33010407556"
+              "u": "https://nanswap.com/"
             },
             {
               "t": "Umbra",
@@ -328,7 +328,7 @@
             },
             {
               "t": "StealthEX",
-              "u": "https://stealthex.io/?ref=nCqCf8H4jr",
+              "u": "https://stealthex.io/",
               "d": "Find best crypto exchange rates: Bitcoin, Ethereum, Litecoin, XRP, Chainlink, and over 1400 cryptocurrencies are available for instant non-custodial exchange."
             },
             {
@@ -351,11 +351,11 @@
             },
             {
               "t": "Laso Finance",
-              "u": "https://laso.finance?ref=k1z3fjb5eylmpqu6nme9"
+              "u": "https://laso.finance/"
             },
             {
               "t": "ChangeNow",
-              "u": "https://changenow.app.link/referral?link_id=98bfff15956173",
+              "u": "https://changenow.io/",
               "d": "Buy bitcoin and exchange crypto instantly on ChangeNOW - the lowest fee crypto swap service. Enjoy fast, secure, and seamless transactions with a wide range of supported cryptocurrencies."
             },
             {
@@ -365,11 +365,11 @@
             },
             {
               "t": "PulseChainRamp",
-              "u": "https://pulsechainramp.com?code=QV17JCDU"
+              "u": "https://pulsechainramp.com/"
             },
             {
               "t": "StealthEX",
-              "u": "https://stealthex.io/?ref=nCqCf8H4jr"
+              "u": "https://stealthex.io/"
             },
             {
               "t": "Rampnow.io",
@@ -377,7 +377,7 @@
             },
             {
               "t": "CryptoRefills",
-              "u": "https://www.cryptorefills.com/?ref=cRogr7Pjt5"
+              "u": "https://www.cryptorefills.com/"
             },
             {
               "t": "Gibs.finance",
@@ -390,7 +390,7 @@
             },
             {
               "t": "Crypto.com",
-              "u": "https://referral.crypto.com/signup?r=bs2ejcfwnq"
+              "u": "https://crypto.com/"
             }
           ]
         }
@@ -440,7 +440,7 @@
             },
             {
               "t": "~=limit, +=more",
-              "u": "https://plstart.eth.limo"
+              "u": "https://plstart.eth.limo/"
             },
             {
               "t": "PulseSwap",
@@ -448,7 +448,7 @@
             },
             {
               "t": "PulseChainRamp",
-              "u": "https://pulsechainramp.com?code=QV17JCDU"
+              "u": "https://pulsechainramp.com/"
             },
             {
               "t": "Empseal",
@@ -478,7 +478,7 @@
             },
             {
               "t": "Pulsexbot.com",
-              "u": "https://pulsexbot.com/#"
+              "u": "https://pulsexbot.com/"
             },
             {
               "t": "PLSX Terminal",
@@ -491,7 +491,7 @@
             },
             {
               "t": "LUCID",
-              "u": "https://pulsechainanalytics.vercel.app/trade?ref=F434BZ"
+              "u": "https://pulsechainanalytics.vercel.app/trade"
             },
             {
               "t": "Sniper Swap",
@@ -574,7 +574,7 @@
             },
             {
               "t": "Opuseco.com",
-              "u": "https://opuseco.com/r/plstart",
+              "u": "https://opuseco.com/",
               "d": "The Opus Ecosystem on PulseChain"
             },
             {
@@ -591,7 +591,7 @@
             },
             {
               "t": "Index Factory",
-              "u": "https://www.indexfactory.win/#"
+              "u": "https://www.indexfactory.win/"
             },
             {
               "t": "PulseStrategy",
@@ -599,7 +599,7 @@
             },
             {
               "t": "MORBIUS",
-              "u": "https://morbius.io/referrals?ref=61A0F2"
+              "u": "https://morbius.io/"
             },
             {
               "t": "Internet Money Buy 'N Burn",
@@ -619,7 +619,7 @@
             },
             {
               "t": "Tagwall.io",
-              "u": "https://tagwall.io/?ref=0x52b0f3DCAa66f357EaD330C07a40ec6AB1000000",
+              "u": "https://tagwall.io/",
               "d": "An immutable 1,000,000-pixel on-chain graffiti wall. Live on PulseChain, Ethereum, Base, and BSC."
             },
             {
@@ -646,7 +646,7 @@
             },
             {
               "t": "Mineshafts",
-              "u": "https://mineshafts.xyz"
+              "u": "https://mineshafts.xyz/"
             },
             {
               "t": "DTGC.io",
@@ -654,7 +654,7 @@
             },
             {
               "t": "PulseBitcoin",
-              "u": "https://pulsebitcoin.app"
+              "u": "https://pulsebitcoin.app/"
             },
             {
               "t": "PulseLitecoin",
@@ -674,7 +674,7 @@
             },
             {
               "t": "Trade Brawl",
-              "u": "https://tradebrawl.com"
+              "u": "https://tradebrawl.com/"
             },
             {
               "t": "dexfinance",
@@ -713,7 +713,7 @@
             },
             {
               "t": "NATIVE STABLECOINS ⬇️",
-              "u": "https://plstart.me"
+              "u": "https://plstart.me/"
             },
             {
               "t": "Vault369",
@@ -733,7 +733,7 @@
             },
             {
               "t": "Liquid Loans (PLS)",
-              "u": "https://go.liquidloans.io"
+              "u": "https://go.liquidloans.io/"
             },
             {
               "t": "JDAI (Gold-Pegged)",
@@ -1019,7 +1019,7 @@
             },
             {
               "t": "LookIntoMaxi",
-              "u": "https://lookintomaxi.com"
+              "u": "https://lookintomaxi.com/"
             },
             {
               "t": "Hexstats.today",
@@ -1102,7 +1102,7 @@
             },
             {
               "t": "Sovereignblocks.io",
-              "u": "https://sovereignblocks.io/#stake?ref=PLSTART"
+              "u": "https://sovereignblocks.io/#stake"
             },
             {
               "t": "LUCID Analytics",
@@ -1111,11 +1111,11 @@
             },
             {
               "t": "Pulse Domains",
-              "u": "https://app.pulse.domains?ref=plstart.pls"
+              "u": "https://app.pulse.domains/"
             },
             {
               "t": "TwitGram Bot ⚡",
-              "u": "https://t.me/TwitGram_Robot?start=VSL5HM"
+              "u": "https://t.me/TwitGram_Robot"
             },
             {
               "t": "dedaub",
@@ -1127,7 +1127,7 @@
             },
             {
               "t": "Tagwall.io",
-              "u": "https://tagwall.io/?ref=0x52b0f3DCAa66f357EaD330C07a40ec6AB1000000",
+              "u": "https://tagwall.io/",
               "d": "An immutable 1,000,000-pixel on-chain graffiti wall. Live on PulseChain, Ethereum, Base, and BSC."
             },
             {
@@ -1202,7 +1202,7 @@
             },
             {
               "t": "CoinLedger - Crypto Tax Software",
-              "u": "https://coinledger.io?fpr=plstart"
+              "u": "https://coinledger.io/"
             },
             {
               "t": "Strategic Giving for a Digital World – RS Griffin Foundation",
@@ -1267,7 +1267,7 @@
             },
             {
               "t": "Ledger",
-              "u": "https://shop.ledger.com/?r=21b4476b35eb"
+              "u": "https://shop.ledger.com/"
             },
             {
               "t": "PulseChain RPC and Chain settings",
@@ -1299,7 +1299,7 @@
           "links": [
             {
               "t": "Opuseco.com",
-              "u": "https://opuseco.com/r/plstart",
+              "u": "https://opuseco.com/",
               "d": "The Opus Ecosystem on PulseChain"
             },
             {
@@ -1308,19 +1308,19 @@
             },
             {
               "t": "Polymarket",
-              "u": "https://polymarket.com/?r=plstart"
+              "u": "https://polymarket.com/"
             },
             {
               "t": "Kalshi",
-              "u": "https://kalshi.com/r/a0745074-2793-4af0-8446-9537dd08bcb5"
+              "u": "https://kalshi.com/"
             },
             {
               "t": "Novig",
-              "u": "https://novig.com/verification?referralCode=a28ec7"
+              "u": "https://novig.com/"
             },
             {
               "t": "Share.xyz",
-              "u": "https://share.xyz/r/whankfrite"
+              "u": "https://share.xyz/"
             },
             {
               "t": "LibertySwap",
@@ -1476,7 +1476,7 @@
             },
             {
               "t": "TwitGram Bot ⚡",
-              "u": "https://t.me/TwitGram_Robot?start=VSL5HM"
+              "u": "https://t.me/TwitGram_Robot"
             },
             {
               "t": "Liberty Swap Bridge Monitor",
@@ -1548,7 +1548,7 @@
             },
             {
               "t": "Meth.house",
-              "u": "https://meth.house"
+              "u": "https://meth.house/"
             },
             {
               "t": "OG Printors Statistics (tg bot)",
@@ -1565,7 +1565,7 @@
             },
             {
               "t": "DeBank",
-              "u": "https://debank.com/claim?r=99923"
+              "u": "https://debank.com/claim"
             }
           ]
         },
@@ -1584,7 +1584,7 @@
             },
             {
               "t": "$EMIT Farm",
-              "u": "https://emit.farm"
+              "u": "https://emit.farm/"
             },
             {
               "t": "EMIT Farm Factory",
@@ -1592,7 +1592,7 @@
             },
             {
               "t": "$IMPLS Vaults",
-              "u": "https://impls.finance"
+              "u": "https://impls.finance/"
             },
             {
               "t": "NEXION Farms",
@@ -1718,17 +1718,17 @@
             },
             {
               "t": "Laso Finance",
-              "u": "https://laso.finance?ref=k1z3fjb5eylmpqu6nme9",
+              "u": "https://laso.finance/",
               "d": "Laso Finance: Convert stablecoins (USDC, USDT, DAI) to prepaid cards instantly. Multi-chain support: Ethereum, Solana, Stellar, Arbitrum, Base, Polygon, Optimism, BNB. Works with Apple Pay, Google Pay. FinCEN-registered MSB."
             },
             {
               "t": "Houdiniswap",
-              "u": "https://app.houdiniswap.com/pointless/signup?referral_code=plstart",
+              "u": "https://app.houdiniswap.com/",
               "d": "Swap without a trace! Break the link between sending and receiving crypto wallets. You don't walk around with a nametag of your net worth in real life, so why should crypto be any different?"
             },
             {
               "t": "Pulsera",
-              "u": "https://t.me/PulseraSniperbot?start=DP7TQH4J"
+              "u": "https://t.me/PulseraSniperbot"
             },
             {
               "t": "zkPULSE",
@@ -1741,7 +1741,7 @@
             },
             {
               "t": "Near",
-              "u": "https://near.com/login?ref=84vqcuo3"
+              "u": "https://near.com/login"
             }
           ]
         },
@@ -1751,24 +1751,24 @@
           "links": [
             {
               "t": "Pulsera",
-              "u": "https://t.me/PulseraSniperbot?start=DP7TQH4J",
+              "u": "https://t.me/PulseraSniperbot",
               "d": "You can contact @PulseraSniperbot right away."
             },
             {
               "t": "PLSXFUNSNIPER",
-              "u": "https://t.me/PLSXFUNSNIPER_bot?start=r_5254cvcb5j"
+              "u": "https://t.me/PLSXFUNSNIPER_bot"
             },
             {
               "t": "pgTradingBot",
-              "u": "https://t.me/PulseGuy_Bot?start=50947F38"
+              "u": "https://t.me/PulseGuy_Bot"
             },
             {
               "t": "Prodigy Sniper Bot",
-              "u": "https://t.me/ProdigySniperBot?start=BE25Y2"
+              "u": "https://t.me/ProdigySniperBot"
             },
             {
               "t": "WenSwap Bot",
-              "u": "https://t.me/WenSwap_Bot?start=15708"
+              "u": "https://t.me/WenSwap_Bot"
             },
             {
               "t": "SquirrelBot",
@@ -1781,12 +1781,12 @@
             },
             {
               "t": "Pulsexbot.com",
-              "u": "https://pulsexbot.com/#",
+              "u": "https://pulsexbot.com/",
               "d": "PulseXBot is the best automated grid trading bot for PulseChain. Trade EHEX, HEX, PLSX, PRVX, INC and WETH on PulseX DEX 24/7 with ATR-adaptive grid trading, RSI regime detection, DCA mode and trailing stop sells. Free 60-day trial. No coding required. Windows, Mac and Linux."
             },
             {
               "t": "BullsEye",
-              "u": "https://t.me/Bullseyetradebot?start=ref=REF_688323752"
+              "u": "https://t.me/Bullseyetradebot"
             }
           ]
         },
@@ -1918,25 +1918,25 @@
           "links": [
             {
               "t": "HEX",
-              "u": "https://hex.com",
+              "u": "https://hex.com/",
               "d": "Official HEX",
               "src": "official"
             },
             {
               "t": "PulseChain",
-              "u": "https://pulsechain.com",
+              "u": "https://pulsechain.com/",
               "d": "Official PulseChain",
               "src": "official"
             },
             {
               "t": "PulseX",
-              "u": "https://pulsex.com",
+              "u": "https://pulsex.com/",
               "d": "Official PulseX",
               "src": "official"
             },
             {
               "t": "ProveX",
-              "u": "https://provex.com",
+              "u": "https://provex.com/",
               "d": "Official ProveX",
               "src": "official"
             }
@@ -2086,7 +2086,7 @@
             },
             {
               "t": "Pulse Pepes",
-              "u": "https://pulsepepes.fun/?ref=0x19c1bb001faa97bd0a07ac75719f380787ae4759"
+              "u": "https://pulsepepes.fun/"
             },
             {
               "t": "EMIT NFT",
@@ -2116,7 +2116,7 @@
             },
             {
               "t": "Pulse Domains",
-              "u": "https://app.pulse.domains?ref=plstart.pls"
+              "u": "https://app.pulse.domains/"
             },
             {
               "t": "Wick.pics",
@@ -2146,7 +2146,7 @@
             },
             {
               "t": "Blunt.cash",
-              "u": "https://blunt.cash/?ref=pulse"
+              "u": "https://blunt.cash/"
             },
             {
               "t": "Defi Doodle Tablets",
