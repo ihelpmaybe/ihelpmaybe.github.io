@@ -52,7 +52,10 @@
     { key: "PLSX", label: "$PLSX", tone: "plsx", token: "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab" },
     { key: "INC", label: "$INC", tone: "inc", token: "0x2fa878Ab3F87CC1C9737Fc071108F904C0B0C95d" },
     { key: "PRVX", label: "$PRVX", tone: "prvx", token: "0xf6f8Db0aBa00007681f8fAF16a0Fda1C9b030b11" },
-    { key: "pDAI", label: "$pDAI", tone: "pdai", token: "0x75C84Ca7eC3f14e4f53AcaBf6Edd628cD1b22Bc1" },
+    // State-fork DAI (same address as Ethereum DAI)
+    { key: "pDAI", label: "$pDAI", tone: "pdai", token: "0x6B175474E89094C44Da98b954EedeAC495271d0F" },
+    // Separate token (Good DAI) — not the state-fork pDAI
+    { key: "GoodDAI", label: "$GoodDAI", tone: "gooddai", token: "0x75C84Ca7eC3f14e4f53AcaBf6Edd628cD1b22Bc1" },
     { key: "pCOCK", label: "$pCOCK", tone: "pcock", token: "0xc10a4Ed9B4042222d69Ff0b374edDd47eD90Fc1F" },
   ];
   const TOKEN_TO_KEY = Object.fromEntries(
