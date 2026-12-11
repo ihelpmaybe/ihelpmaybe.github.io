@@ -3,7 +3,7 @@
   "source": "https://start.me/p/gGQ09M/plstart-me",
   "owner": "ihelpmaybe",
   "cloned": "2026-11-30",
-  "linkCount": 457,
+  "linkCount": 456,
   "columns": [
     {
       "width": 2,
@@ -1280,11 +1280,6 @@
             {
               "t": "WalletChan",
               "u": "https://walletchan.com/"
-            },
-            {
-              "t": "Rabby",
-              "u": "https://rabby.io",
-              "d": "The game-changing wallet for Ethereum and all EVM chains"
             },
             {
               "t": "MetaMask",
