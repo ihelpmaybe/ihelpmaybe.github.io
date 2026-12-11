@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "defaultForm": "",
   "defaultLabel": "This page",
   "prefillEntry": "",
@@ -10,7 +10,8 @@
     "questionnaires",
     "socials",
     "policy",
-    "about-crypto"
+    "about-crypto",
+    "pulse-me"
   ],
   "more": {
     "label": "All surveys",
