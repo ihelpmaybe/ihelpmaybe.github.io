@@ -523,6 +523,7 @@
     [/^\/HSI-watch\/?/i, "hsi-watch"],
     [/^\/pulse-alerts\/?/, "pulse-alerts"],
     [/^\/start\/?/, "ihmb-start"],
+    [/^\/pulse-me\/?/, "pulse-me"],
     [/^\/pulse-sandbox\/?/, "sandbox"],
     [/^\/hearts-archive\/?/, "hearts"],
     [/^\/hearts\/?/, "hearts"],
