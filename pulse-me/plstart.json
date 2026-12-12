@@ -167,6 +167,12 @@
               "src": "ihmb"
             },
             {
+              "t": "PulseChain Survey Bot",
+              "u": "https://t.me/PulseChainSurveyBot",
+              "d": "Take ihelpmaybe surveys in Telegram",
+              "src": "ihmb"
+            },
+            {
               "t": "chain-brief",
               "u": "https://ihelpmaybe.github.io/chain-brief/",
               "d": "ihelpmaybe · live",
@@ -1057,6 +1063,12 @@
               "src": "ihmb"
             },
             {
+              "t": "PulseChain Survey Bot",
+              "u": "https://t.me/PulseChainSurveyBot",
+              "d": "Take ihelpmaybe surveys in Telegram",
+              "src": "ihmb"
+            },
+            {
               "t": "HEX TV Guide",
               "u": "https://ihelpmaybe.github.io/hex-tv-guide/",
               "d": "ihelpmaybe · live",
@@ -1829,6 +1841,12 @@
               "t": "Surveys",
               "u": "https://ihelpmaybe.github.io/surveys/",
               "d": "Surveys",
+              "src": "ihmb"
+            },
+            {
+              "t": "PulseChain Survey Bot",
+              "u": "https://t.me/PulseChainSurveyBot",
+              "d": "Take ihelpmaybe surveys in Telegram",
               "src": "ihmb"
             },
             {

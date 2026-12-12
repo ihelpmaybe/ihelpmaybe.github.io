@@ -36,8 +36,8 @@ Also: one clear `<h1>`, add the URL to hub `sitemap.xml` + `llms.txt`, hub tile 
 
 ```html
 <div id="ihmb-footer"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=15" />
-<script src="https://ihelpmaybe.github.io/footer.js?v=15" defer></script>
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=16" />
+<script src="https://ihelpmaybe.github.io/footer.js?v=16" defer></script>
 ```
 
 Tip → `donate.json` (sign + deploy). Hub / Surveys / X → `social.json`. Details → [FOOTER.md](./FOOTER.md).
@@ -55,7 +55,7 @@ Shared black + cyan hero with mark toggle (HEX pink). Full drop-in → [kit/FACE
 <script src="https://ihelpmaybe.github.io/kit/face-theme.js?v=1" defer></script>
 ```
 
-Survey Telegram bot ([@PulseChainSurveyBot](https://t.me/PulseChainSurveyBot)) ships via the shared footer (`social.json` → `surveyBot`). Optional hero CTA snippet is in [kit/FACE-THEME.md](./kit/FACE-THEME.md).
+Survey Telegram bot ([@PulseChainSurveyBot](https://t.me/PulseChainSurveyBot)) is **not** in the shared footer — add it on Surveys / Pulse Me (or other product faces) when needed. See [kit/FACE-THEME.md](./kit/FACE-THEME.md).
 
 Optional companion: live prices / news bars → [kit/GUIDE-BARS.md](./kit/GUIDE-BARS.md).
 

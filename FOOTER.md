@@ -5,7 +5,8 @@ One footer for every public face: **tip jar · Hub · survey rail · Socials · 
 Survey rail (per page):
 - **`<Product> survey`** — that face’s feedback form (from `survey-by-site.json`)
 - **All surveys** — full surveys hub list
-- **Telegram bot** — [@PulseChainSurveyBot](https://t.me/PulseChainSurveyBot) (from `social.json` → `surveyBot`)
+
+Survey Telegram bot ([@PulseChainSurveyBot](https://t.me/PulseChainSurveyBot)) lives on the Surveys face + Pulse Me directory — not in the shared footer.
 
 Socials is a normal link to its own page (`/socials/`), not a popup.
 
@@ -40,7 +41,7 @@ Each public face gets **its own** Google Form titled about itself (e.g. “Pulse
 
 1. Run Apps Script `createAllFaceSurveys` in `surveys/builder-network/create-face-feedback-form.gs`
 2. Paste Logger `sites` (and `more`) into hub `survey-by-site.json`
-3. Push hub — footer shows **`<Product> survey`** · **All surveys** · **Telegram bot**
+3. Push hub — footer shows **`<Product> survey`** · **All surveys**
 
 Until those hrefs are pasted, the product link still appears but lands on the surveys hub with `?face=` / `?product=` as a temporary stand-in.
 
@@ -50,7 +51,6 @@ Until those hrefs are pasted, the product link still appears but lands on the su
 |------|------|
 | Tip address | donate.json (sign + deploy) |
 | Hub / X / socials page URL | social.json (`socials`) |
-| Survey Telegram bot | social.json (`surveyBot`) |
 | This-page + Demand/Talent map | survey-by-site.json |
 | X group join links on the socials page | social.json (`groupChats`) |
 | Look | footer.css |

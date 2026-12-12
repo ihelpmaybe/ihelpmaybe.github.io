@@ -62,9 +62,9 @@ Used by Surveys, Socials, and Pulse Me. Product grids/cards stay local.
 ## Survey Telegram bot
 
 Public bot: [@PulseChainSurveyBot](https://t.me/PulseChainSurveyBot)  
-Canonical URL lives in hub `social.json` → `surveyBot`. The shared footer mounts a **Telegram bot** link on every face automatically.
+Not in the shared footer. Link it on product faces that need it (Surveys hero CTA, Pulse Me **Other/Tools**).
 
-Optional hero CTA (product HTML):
+Optional hero CTA:
 
 ```html
 <p class="lede">… Or take any survey in Telegram.</p>
