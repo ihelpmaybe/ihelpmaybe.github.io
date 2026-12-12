@@ -31,9 +31,8 @@ html, body {
 body {
   display: grid;
   grid-template-columns: var(--rail-w) minmax(0, 1fr);
-  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
   grid-template-areas:
-    "rail news"
     "rail top"
     "rail main"
     "rail status"
@@ -47,17 +46,11 @@ body {
 
 .skip { grid-area: top; }
 .rail { grid-area: rail; }
-div.news,
-#lt-guide-bars { grid-area: news; }
 .top { grid-area: top; }
 .legend { display: none !important; }
 .workspace { grid-area: main; min-height: 0; height: 100%; }
 #status { grid-area: status; }
 #ihmb-footer { grid-area: foot; max-height: 9rem; overflow: auto; }
-
-div.news[hidden] {
-  display: none !important;
-}
 
 .skip {
   position: absolute;
@@ -182,16 +175,17 @@ div.news[hidden] {
 }
 
 .corr-side {
-  flex: 0 0 228px;
-  width: 228px;
-  max-width: 28vw;
+  flex: 0 0 260px;
+  width: 260px;
+  max-width: 32vw;
   min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   background: #05070b;
-  overflow: auto;
+  /* Children scroll — do not crush extremes into the picks strip */
+  overflow: hidden;
 }
 
 .corr-hover {
@@ -251,7 +245,7 @@ div.news[hidden] {
 }
 
 .corr-bar {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -259,8 +253,14 @@ div.news[hidden] {
   padding: 10px 10px 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   background: #05070b;
-  max-height: none;
-  overflow: visible;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* When extreme pairs are on, split the rail — picks stop eating the whole column */
+.corr-side:has(.corr-extremes:not([hidden])) .corr-bar {
+  flex: 0 1 40%;
+  max-height: 44%;
 }
 
 .corr-bar[hidden] {
@@ -331,107 +331,142 @@ div.news[hidden] {
 }
 
 .corr-extremes {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
-  gap: 6px;
-  padding: 8px 10px 10px;
+  gap: 8px;
+  padding: 10px;
   border-bottom: none;
   background: #05070b;
-  max-height: none;
-  min-height: 0;
-  overflow: auto;
+  min-height: 160px;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .corr-extremes[hidden] {
   display: none !important;
 }
 
+.corr-extremes-head {
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+  color: #8b93a7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.corr-extremes-head.is-mute {
+  margin-top: 6px;
+  color: #5c6578;
+}
+
 .corr-extreme {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 5px 8px;
-  border-radius: 8px;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
   color: #c5ccd8;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.25;
+  min-height: 40px;
   min-width: 0;
 }
 
 .corr-extreme.is-hi {
   border-color: rgba(0, 234, 62, 0.22);
-  opacity: 0.45;
+  opacity: 0.55;
 }
 
 .corr-extreme.is-lo {
-  border-color: rgba(235, 70, 80, 0.45);
+  border-color: rgba(235, 70, 80, 0.5);
+  background: rgba(235, 70, 80, 0.06);
 }
 
 .corr-extreme.is-mid {
-  border-color: rgba(120, 170, 255, 0.4);
+  border-color: rgba(120, 170, 255, 0.45);
+  background: rgba(120, 170, 255, 0.05);
 }
 
 .corr-extreme-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.35);
   color: #8b93a7;
   font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .corr-extreme.is-lo .corr-extreme-tag,
 .corr-extreme.is-mid .corr-extreme-tag {
-  color: #c5d4f0;
+  color: #d7e6ff;
+  border-color: rgba(120, 170, 255, 0.35);
 }
 
 .corr-extreme.is-hi .corr-extreme-tag {
   color: #6a7360;
+  border-color: rgba(0, 234, 62, 0.2);
 }
 
-.corr-extreme .r {
-  flex: 0 0 auto;
-  font-variant-numeric: tabular-nums;
-  color: #e8edf5;
-}
-
-.corr-extreme > span:nth-child(2) {
-  flex: 1 1 auto;
+.corr-extreme-pair {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #e8edf5;
+}
+
+.corr-extreme .r {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: #e8edf5;
+  white-space: nowrap;
 }
 
 @media (max-width: 900px) {
   .corr-side {
-    flex-basis: 156px;
-    width: 156px;
+    flex-basis: 180px;
+    width: 180px;
     max-width: 42vw;
   }
 }
 
 .corr-picks {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
   gap: 4px;
-  max-height: min(42vh, 320px);
-  overflow: auto;
-  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .corr-chip {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
-  padding: 3px 4px 3px 8px;
+  gap: 6px;
+  padding: 4px 4px 4px 8px;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.04);
@@ -440,6 +475,13 @@ div.news[hidden] {
   font-weight: 600;
   line-height: 1.2;
   min-width: 0;
+}
+
+.corr-chip > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .corr-chip button {
@@ -659,95 +701,6 @@ body.is-layout-heatmap .inspector {
 body.is-layout-heatmap .mode-btn#popToggle,
 body.is-layout-correlation .mode-btn#popToggle {
   display: none;
-}
-
-/* —— Legacy Banter news strip (div.news only — must not hit guide-bars b.news) —— */
-div.news {
-  --news-secs: 120s;
-  display: block;
-  padding: 0;
-  border-bottom: 1px solid var(--line);
-  background: #05070b;
-  overflow: hidden;
-  min-height: 40px;
-  position: relative;
-}
-
-div.news .news-track {
-  display: flex;
-  width: max-content;
-  align-items: center;
-  gap: 0;
-  padding: 7px 0;
-  animation: news-ticker var(--news-secs) linear infinite;
-  will-change: transform;
-}
-
-div.news:hover .news-track,
-div.news:focus-within .news-track {
-  animation-play-state: paused;
-}
-
-.news-seq {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 8px;
-  padding: 0 14px;
-}
-
-@keyframes news-ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.news-item {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  max-width: none;
-  padding: 5px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #0c1018;
-  color: var(--text);
-  text-decoration: none;
-  font-size: 12px;
-  line-height: 1.35;
-  white-space: nowrap;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-
-.news-item:hover {
-  border-color: #2a3548;
-  background: #121820;
-}
-
-.news-item:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.news-item.is-hot {
-  border-color: rgba(0, 234, 62, 0.35);
-}
-
-.news-src {
-  flex: 0 0 auto;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.news-title {
-  font-weight: 600;
 }
 
 .top {
@@ -1039,7 +992,7 @@ div.news:focus-within .news-track {
   :root { --rail-w: 56px; }
 
   body {
-    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
   }
 
   .rail-brand { font-size: 8px; letter-spacing: 0.08em; padding-bottom: 8px; }
@@ -1105,13 +1058,5 @@ div.news:focus-within .news-track {
 @media (prefers-reduced-motion: reduce) {
   .rail .mode,
   .view-tabs .layout,
-  .news-item,
   .mode-btn { transition: none; }
-  div.news .news-track {
-    animation: none;
-    transform: none;
-  }
-  div.news {
-    overflow-x: auto;
-  }
 }
