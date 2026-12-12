@@ -93,7 +93,9 @@
     requestAnimationFrame(() => {
       const width = track.scrollWidth / 2;
       if (!width) return;
-      const seconds = Math.max(18, Math.min(240, width / speed));
+      // Honor bars-config / editor px-per-sec. Do not cap duration — a short max
+      // makes long boards (full offline crawl) run much faster than the setting.
+      const seconds = Math.max(18, width / speed);
       track.style.animationDuration = seconds + "s";
     });
   }
