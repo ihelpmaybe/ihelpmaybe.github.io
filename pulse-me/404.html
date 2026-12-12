@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#05060d" />
+  <meta name="robots" content="noindex" />
+  <title>Not found — Pulse Me</title>
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #05060d;
+      color: #f2f5fb;
+      font-family: ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background:
+        radial-gradient(900px 520px at 12% -10%, rgba(72, 108, 255, 0.32), transparent 58%),
+        radial-gradient(700px 480px at 90% 0%, rgba(196, 72, 255, 0.16), transparent 52%),
+        radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%),
+        #05060d;
+    }
+    .card {
+      width: min(100%, 28rem);
+      padding: 1.6rem 1.5rem 1.4rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)),
+        rgba(16, 18, 28, 0.78);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      text-align: center;
+    }
+    .code {
+      margin: 0;
+      font-size: clamp(3rem, 12vw, 4.2rem);
+      font-weight: 850;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      background: linear-gradient(110deg, #fff 10%, #9ec2ff 55%, #e0b8ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    h1 {
+      margin: 0.55rem 0 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0.45rem 0 0;
+      color: #9aa4bb;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1.15rem;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #d7e3ff;
+      background: rgba(8, 10, 18, 0.55);
+    }
+    a.primary {
+      color: #eef4ff;
+      border-color: rgba(158, 194, 255, 0.5);
+      background: linear-gradient(180deg, rgba(100, 150, 255, 0.34), rgba(55, 85, 180, 0.2));
+    }
+    a:hover { border-color: rgba(255, 255, 255, 0.34); color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Page not found</h1>
+    <p>That path isn’t on Pulse Me. Head back to the directory.</p>
+    <div class="actions">
+      <a class="primary" href="/pulse-me/">Pulse Me</a>
+      <a href="https://ihelpmaybe.github.io/">Hub</a>
+    </div>
+  </main>
+</body>
+</html>
