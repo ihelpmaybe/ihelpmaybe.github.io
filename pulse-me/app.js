@@ -4,55 +4,6 @@
   const linkCountEl = document.getElementById("link-count");
   const shownEl = document.getElementById("shown");
 
-  const THEME_KEY = "pulse-me-theme";
-  const THEMES = {
-    pulse: {
-      mark: "./assets/pulsechain.png",
-      eyebrow: "PulseChain",
-      label: "Switch to HEX theme",
-    },
-    hex: {
-      mark: "./assets/hex-mark.png",
-      eyebrow: "HEX",
-      label: "Switch to PulseChain theme",
-    },
-  };
-
-  function applyTheme(theme) {
-    const next = theme === "hex" ? "hex" : "pulse";
-    const cfg = THEMES[next];
-    document.documentElement.setAttribute("data-theme", next);
-    const mark = document.getElementById("theme-mark");
-    const btn = document.getElementById("theme-toggle");
-    const eyebrow = document.getElementById("theme-eyebrow");
-    if (mark) mark.src = cfg.mark;
-    if (eyebrow) eyebrow.textContent = cfg.eyebrow;
-    if (btn) {
-      btn.setAttribute("aria-pressed", next === "hex" ? "true" : "false");
-      btn.setAttribute("aria-label", cfg.label);
-      btn.title = cfg.label;
-    }
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch (_) {}
-  }
-
-  function initTheme() {
-    let saved = "pulse";
-    try {
-      saved = localStorage.getItem(THEME_KEY) || "pulse";
-    } catch (_) {}
-    applyTheme(saved);
-    const btn = document.getElementById("theme-toggle");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme") === "hex" ? "hex" : "pulse";
-      applyTheme(cur === "hex" ? "pulse" : "hex");
-    });
-  }
-
-  initTheme();
-
   /** @type {{columns: any[], linkCount?: number, cloned?: string, enriched?: string, healthChecked?: string, owner?: string, title?: string}} */
   let data = { columns: [] };
   let totalLinks = 0;

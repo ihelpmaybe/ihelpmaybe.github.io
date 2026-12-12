@@ -1,6 +1,6 @@
 /**
  * Shared ihelpmaybe footer — tip jar + Hub + survey rail + Socials + X.
- * Survey rail: "<Product> survey" (that face only) · "All surveys" (hub list).
+ * Survey rail: "<Product> survey" · "All surveys" · "Telegram bot" (@PulseChainSurveyBot).
  * Host: https://ihelpmaybe.github.io/footer.js (+ footer.css · survey-by-site.json)
  *
  * Use:
@@ -19,6 +19,7 @@
   const FALLBACK_ADDR = "0x64fB4919D9336a059cbD5F4428E319d0F232F64d";
   const FALLBACK_LABEL = "Donate (PLS / PulseChain)";
   const FALLBACK_SURVEYS = HUB + "/surveys/";
+  const FALLBACK_SURVEY_BOT = "https://t.me/PulseChainSurveyBot";
   const FALLBACK_SOCIALS = HUB + "/socials/";
   const FALLBACK_X = "https://x.com/StakeHEX5555";
   const PUBKEY_B64 = "MCowBQYDK2VwAyEAL0vlzfs/pP7qrgq3K61S1MisC0YCCSTJuiOrrVXlw2w=";
@@ -76,6 +77,19 @@
       return u.href;
     } catch (_) {
       return FALLBACK_X;
+    }
+  }
+
+  function cleanTelegramUrl(raw, fallback) {
+    const href = String(raw || "").trim();
+    if (!href) return fallback;
+    try {
+      const u = new URL(href);
+      if (u.protocol !== "https:") return fallback;
+      if (u.hostname !== "t.me" && u.hostname !== "telegram.me") return fallback;
+      return u.href;
+    } catch (_) {
+      return fallback;
     }
   }
 
@@ -340,6 +354,10 @@
       return {
         hub: cleanHubUrl((data && data.hub) || HUB + "/", HUB + "/"),
         surveys: cleanHubUrl((data && data.surveys) || FALLBACK_SURVEYS, FALLBACK_SURVEYS),
+        surveyBot: cleanTelegramUrl(
+          (data && data.surveyBot) || FALLBACK_SURVEY_BOT,
+          FALLBACK_SURVEY_BOT
+        ),
         socials: cleanSocialsUrl((data && data.socials) || (data && data.chats)),
         xUrl: cleanXUrl((data && data.x && data.x.url) || FALLBACK_X),
         xHandle: (data && data.x && data.x.handle) || "@StakeHEX5555",
@@ -348,6 +366,7 @@
       return {
         hub: HUB + "/",
         surveys: FALLBACK_SURVEYS,
+        surveyBot: FALLBACK_SURVEY_BOT,
         socials: FALLBACK_SOCIALS,
         xUrl: FALLBACK_X,
         xHandle: "@StakeHEX5555",
@@ -356,7 +375,7 @@
   }
 
   function ensureCss() {
-    const href = HUB + "/footer.css?v=14";
+    const href = HUB + "/footer.css?v=15";
     const links = document.querySelectorAll('link[rel="stylesheet"][href*="footer.css"]');
     if (links.length) {
       for (let i = 0; i < links.length; i++) {
@@ -453,6 +472,16 @@
       moreA.textContent = "All surveys";
       moreA.setAttribute("title", "All surveys");
       rail.appendChild(moreA);
+      if (social.surveyBot) {
+        const botA = document.createElement("a");
+        botA.className = "ihmb-footer-link ihmb-footer-survey-bot";
+        botA.rel = "noopener noreferrer";
+        botA.target = "_blank";
+        botA.href = social.surveyBot;
+        botA.textContent = "Telegram bot";
+        botA.setAttribute("title", "Take surveys in Telegram (@PulseChainSurveyBot)");
+        rail.appendChild(botA);
+      }
     }
 
     if (tile && Array.isArray(tile.links) && downloads) {

@@ -194,6 +194,36 @@ body {
   line-height: 1.4;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: #041018;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, #222);
+  background: linear-gradient(180deg, #7af3ff, #00eaff 55%, #3b82f6);
+}
+
+.hero-cta:hover { filter: brightness(1.06); color: #000; }
+
+html[data-theme="hex"] .hero-cta {
+  color: #14010e;
+  border-color: color-mix(in srgb, #ff00ff 50%, #444);
+  background: linear-gradient(30deg, #ffdb01 0%, #ff851f 35%, #ff0f6f 70%, #f0f 100%);
+}
+
 .wall {
   flex: 1;
   padding: 1.15rem 1.5rem 2rem;

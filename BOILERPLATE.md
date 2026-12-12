@@ -36,13 +36,30 @@ Also: one clear `<h1>`, add the URL to hub `sitemap.xml` + `llms.txt`, hub tile 
 
 ```html
 <div id="ihmb-footer"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=4" />
-<script src="https://ihelpmaybe.github.io/footer.js?v=4" defer></script>
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=15" />
+<script src="https://ihelpmaybe.github.io/footer.js?v=15" defer></script>
 ```
 
 Tip → `donate.json` (sign + deploy). Hub / Surveys / X → `social.json`. Details → [FOOTER.md](./FOOTER.md).
 
-## 3. Visit pixel (write-only · private board)
+## 3. Face theme (Pulse / HEX hero)
+
+Shared black + cyan hero with mark toggle (HEX pink). Full drop-in → [kit/FACE-THEME.md](./kit/FACE-THEME.md).
+
+```html
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/kit/face-theme.css?v=1" />
+<!-- hero markup + #theme-toggle / #theme-mark / #theme-eyebrow — see FACE-THEME.md -->
+<script>
+  window.IHMB_FACE_THEME = { storageKey: "SLUG-theme" };
+</script>
+<script src="https://ihelpmaybe.github.io/kit/face-theme.js?v=1" defer></script>
+```
+
+Survey Telegram bot ([@PulseChainSurveyBot](https://t.me/PulseChainSurveyBot)) ships via the shared footer (`social.json` → `surveyBot`). Optional hero CTA snippet is in [kit/FACE-THEME.md](./kit/FACE-THEME.md).
+
+Optional companion: live prices / news bars → [kit/GUIDE-BARS.md](./kit/GUIDE-BARS.md).
+
+## 4. Visit pixel (write-only · private board)
 
 Pick a short `site=` slug (letters, digits, `-` / `_`). Register it in `project-progress/ANALYTICS.md` before lighting the board chip.
 
@@ -70,11 +87,12 @@ Public `js/visits-config.js` is write-only (`countUrl`). Sheet id + read key sta
 ## Ship checklist
 
 1. Head block (dark + SEO/OG)  
-2. Footer mount  
-3. Visit pixel + slug row in ANALYTICS.md  
-4. `hub-icons/<product>.svg` + hub tile  
-5. `sitemap.xml` + `llms.txt`  
-6. Flip board marks after verify (footer · SEO · analytics · share · tile · dark)
+2. Face theme (hero + optional guide bars)  
+3. Footer mount  
+4. Visit pixel + slug row in ANALYTICS.md  
+5. `hub-icons/<product>.svg` + hub tile  
+6. `sitemap.xml` + `llms.txt`  
+7. Flip board marks after verify (footer · SEO · analytics · share · tile · dark)
 
 ## Change once (hub)
 
@@ -83,4 +101,6 @@ Public `js/visits-config.js` is write-only (`countUrl`). Sheet id + read key sta
 | Tip address | `donate.json` (sign + deploy) |
 | Hub / X / Surveys | `social.json` |
 | Footer look | `footer.css` |
+| Face theme (hero / HEX) | `kit/face-theme.css` · `kit/face-theme.js` |
+| Guide bars | `kit/guide-bars.css` · `kit/guide-bars.js` |
 | Visits sheet / counter | `js/visits-config.js` |

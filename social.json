@@ -1,12 +1,13 @@
 {
   "v": 1,
-  "updated": "2026-12-05",
+  "updated": "2026-12-12",
   "x": {
     "handle": "@StakeHEX5555",
     "url": "https://x.com/StakeHEX5555"
   },
   "hub": "https://ihelpmaybe.github.io/",
   "surveys": "https://ihelpmaybe.github.io/surveys/",
+  "surveyBot": "https://t.me/PulseChainSurveyBot",
   "socials": "https://ihelpmaybe.github.io/socials/",
   "donate": "https://ihelpmaybe.github.io/donate.json",
   "groupChats": [
