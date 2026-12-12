@@ -215,8 +215,22 @@
         row: { ...row, href: safeHttpsUrl(row.href) },
       }));
 
-    // LIVE → SOON → offline so the YouTube board keeps circulating (never LIVE-only starvation).
-    const items = liveItems.concat(soonItems, offlineItems);
+    // LIVE + SOON take precedence. When both active and offline exist, alternate
+    // (active, offline, active, offline…) so people on air stay every other tick.
+    const priority = liveItems.concat(soonItems);
+    let items;
+    if (priority.length && offlineItems.length) {
+      items = [];
+      const slots = Math.max(priority.length, offlineItems.length);
+      for (let i = 0; i < slots; i++) {
+        items.push(priority[i % priority.length]);
+        items.push(offlineItems[i % offlineItems.length]);
+      }
+    } else if (priority.length) {
+      items = priority.slice();
+    } else {
+      items = offlineItems.slice();
+    }
 
     if (!items.length) {
       bar.hidden = true;
@@ -233,38 +247,46 @@
     bar.hidden = false;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function tickNode(item, hidden) {
+      const link = el("a", "tick");
+      link.href = item.row.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      if (item.mark) link.append(el("b", "", item.mark));
+      const text = item.row.title
+        ? item.row.name + " — " + item.row.title
+        : item.row.name;
+      link.append(document.createTextNode((item.mark ? " " : "") + text));
+      if (hidden) {
+        link.setAttribute("aria-hidden", "true");
+        link.tabIndex = -1;
+      }
+      return link;
+    }
+
+    if (reduce) {
+      // Prefer active rows; keep a short offline tail for context.
+      const shown = priority.length
+        ? priority.concat(offlineItems.slice(0, 8))
+        : offlineItems;
+      track.replaceChildren(...shown.map((item) => tickNode(item, false)));
+      applyCrawlSpeed(track, barSpeeds.live);
+      return;
+    }
+
     // Pad one half until it can fill an ultrawide bar, then duplicate for a seamless -50% loop.
     const minHalfTicks = 12;
-    const copies = reduce
-      ? 1
-      : Math.max(2, Math.ceil(minHalfTicks / Math.max(items.length, 1)));
+    const copies = Math.max(2, Math.ceil(minHalfTicks / Math.max(items.length, 1)));
     const half = [];
     for (let c = 0; c < copies; c++) {
-      for (const item of items) {
-        const link = el("a", "tick");
-        link.href = item.row.href;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        if (item.mark) link.append(el("b", "", item.mark));
-        const text = item.row.title
-          ? item.row.name + " — " + item.row.title
-          : item.row.name;
-        link.append(document.createTextNode((item.mark ? " " : "") + text));
-        if (c > 0) {
-          link.setAttribute("aria-hidden", "true");
-          link.tabIndex = -1;
-        }
-        half.push(link);
-      }
+      for (const item of items) half.push(tickNode(item, c > 0));
     }
-    const rest = reduce
-      ? []
-      : half.map((node) => {
-          const copy = node.cloneNode(true);
-          copy.setAttribute("aria-hidden", "true");
-          copy.tabIndex = -1;
-          return copy;
-        });
+    const rest = half.map((node) => {
+      const copy = node.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.tabIndex = -1;
+      return copy;
+    });
     track.replaceChildren(...half, ...rest);
     applyCrawlSpeed(track, barSpeeds.live);
   }
