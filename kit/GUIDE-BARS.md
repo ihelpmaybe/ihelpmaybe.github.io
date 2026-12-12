@@ -15,7 +15,7 @@ Editor Save publishes config + news to the Guide data files only. Kit JS/CSS upd
 ## Drop-in
 
 ```html
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/kit/guide-bars.css?v=2" />
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/kit/guide-bars.css?v=3" />
 <header class="board-chrome" id="lt-guide-bars" aria-label="Live prices and news">
   <div class="ticker" id="lt-live-bar" hidden>
     <div class="ticker-track" id="lt-live-track"></div>
@@ -36,7 +36,7 @@ Editor Save publishes config + news to the Guide data files only. Kit JS/CSS upd
     /* optional: showPrices: false on chart faces */
   };
 </script>
-<script src="https://ihelpmaybe.github.io/kit/guide-bars.js?v=2" defer></script>
+<script src="https://ihelpmaybe.github.io/kit/guide-bars.js?v=3" defer></script>
 ```
 
 Defaults already point at the Guide feed, shared config, and Paperboy. Override only when a face must hide a bar (`showPrices: false`) or when HEX TV Guide paints live itself (`feedFromHost: true`).

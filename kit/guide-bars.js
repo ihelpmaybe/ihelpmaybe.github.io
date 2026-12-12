@@ -45,25 +45,18 @@
   function chromeRoot() {
     return $("lt-guide-bars") || document.querySelector("header.board-chrome");
   }
+  // Keep in lockstep with live-ticker editor SYMBOL_KEYS (HEX · PLS · PLSX · INC · PRVX).
   const SYMBOL_META = [
     { key: "HEX", label: "$HEX", tone: "hex", token: "0x2b591e99afE9f32eAA6214f7B7629768c40Eeb39" },
-    { key: "eHEX", label: "$eHEX", tone: "ehex", token: "0x57fde0a71132198BBeC939B98976993d8D89D225" },
     { key: "PLS", label: "$PLS", tone: "pls", token: "0xA1077a294dDE1B09bB078844df40758a5D0f9a27" },
     { key: "PLSX", label: "$PLSX", tone: "plsx", token: "0x95B303987A60C71504D99Aa1b13B4DA07b0790ab" },
     { key: "INC", label: "$INC", tone: "inc", token: "0x2fa878Ab3F87CC1C9737Fc071108F904C0B0C95d" },
     { key: "PRVX", label: "$PRVX", tone: "prvx", token: "0xf6f8Db0aBa00007681f8fAF16a0Fda1C9b030b11" },
-    // State-fork DAI (same address as Ethereum DAI)
-    { key: "pDAI", label: "$pDAI", tone: "pdai", token: "0x6B175474E89094C44Da98b954EedeAC495271d0F" },
-    // Separate token (Good DAI) — not the state-fork pDAI
-    { key: "GoodDAI", label: "$GoodDAI", tone: "gooddai", token: "0x75C84Ca7eC3f14e4f53AcaBf6Edd628cD1b22Bc1" },
-    { key: "pCOCK", label: "$pCOCK", tone: "pcock", token: "0xc10a4Ed9B4042222d69Ff0b374edDd47eD90Fc1F" },
   ];
   const TOKEN_TO_KEY = Object.fromEntries(
     SYMBOL_META.map((s) => [s.token.toLowerCase(), s.key])
   );
-  const DEX_URL =
-    "https://api.dexscreener.com/latest/dex/tokens/" +
-    SYMBOL_META.map((s) => s.token).join(",");
+  const DEX_TOKEN_URL = "https://api.dexscreener.com/latest/dex/tokens/";
 
   /** @type {{ live: number, prices: number, news: number }} */
   let barSpeeds = { live: 36, prices: 44, news: 18 };
@@ -445,6 +438,53 @@
     return { paperboy: paperboyEnabled() };
   }
 
+  function absorbDexPairs(best, pairs, allowedKeys) {
+    for (const p of pairs || []) {
+      const addr = String(p?.baseToken?.address || "").toLowerCase();
+      const key = TOKEN_TO_KEY[addr];
+      if (!key || (allowedKeys && !allowedKeys.includes(key))) continue;
+      const liq = Number(p.liquidity?.usd || 0);
+      const prev = best.get(key);
+      if (prev && !(liq > prev.liq)) continue;
+      const change = Number(p.priceChange?.h24);
+      const dir = Number.isFinite(change)
+        ? change > 0
+          ? "up"
+          : change < 0
+            ? "down"
+            : "flat"
+        : "flat";
+      best.set(key, {
+        liq,
+        usd: p.priceUsd,
+        url: safeHttpsUrl(p.url) || "https://dexscreener.com/pulsechain/" + (p.pairAddress || ""),
+        dir,
+        change,
+      });
+    }
+  }
+
+  async function fetchDexBest(enabledKeys) {
+    const best = new Map();
+    // One DexScreener request per listed symbol. A single multi-token URL
+    // drops quieter markets when busy pools fill the reply.
+    const metas = SYMBOL_META.filter((s) => enabledKeys.includes(s.key));
+    await Promise.all(
+      metas.map(async (meta) => {
+        try {
+          const data = await fetch(DEX_TOKEN_URL + meta.token, { cache: "no-store" }).then((r) => {
+            if (!r.ok) throw new Error(String(r.status));
+            return r.json();
+          });
+          absorbDexPairs(best, data.pairs, enabledKeys);
+        } catch {
+          /* leave gap for this symbol */
+        }
+      })
+    );
+    return best;
+  }
+
   async function loadPrices() {
     const track = priceTrack();
     const priceWrap = track && track.closest(".price-ticker");
@@ -463,35 +503,7 @@
       return;
     }
     try {
-      const data = await fetch(DEX_URL, { cache: "no-store" }).then((r) => {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json();
-      });
-      const best = new Map();
-      for (const p of data.pairs || []) {
-        const addr = String(p?.baseToken?.address || "").toLowerCase();
-        const key = TOKEN_TO_KEY[addr];
-        if (!key || !enabledKeys.includes(key)) continue;
-        const liq = Number(p.liquidity?.usd || 0);
-        const prev = best.get(key);
-        if (!prev || liq > prev.liq) {
-          const change = Number(p.priceChange?.h24);
-          const dir = Number.isFinite(change)
-            ? change > 0
-              ? "up"
-              : change < 0
-                ? "down"
-                : "flat"
-            : "flat";
-          best.set(key, {
-            liq,
-            usd: p.priceUsd,
-            url: safeHttpsUrl(p.url) || "https://dexscreener.com/pulsechain/" + (p.pairAddress || ""),
-            dir,
-            change,
-          });
-        }
-      }
+      const best = await fetchDexBest(enabledKeys);
       const rows = enabledKeys
         .map((key) => {
           const meta = SYMBOL_META.find((s) => s.key === key);

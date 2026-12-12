@@ -192,6 +192,18 @@
 }
 
 .board-chrome .tick b.sym {
+  /* Gradient tones set background-image; without one, keep solid so labels never vanish. */
+  color: #fff;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+}
+
+.board-chrome .tick b.pls,
+.board-chrome .tick b.hex,
+.board-chrome .tick b.plsx,
+.board-chrome .tick b.inc,
+.board-chrome .tick b.prvx {
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -207,6 +219,10 @@
 
 .board-chrome .tick b.plsx {
   background-image: linear-gradient(90deg, #ff0008 0%, #00f878 100%);
+}
+
+.board-chrome .tick b.inc {
+  background-image: linear-gradient(90deg, #00ff55 0%, #00ff99 100%);
 }
 
 .board-chrome .tick b.prvx {
