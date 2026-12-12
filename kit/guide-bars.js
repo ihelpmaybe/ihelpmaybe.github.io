@@ -213,12 +213,8 @@
         row: { ...row, href: safeHttpsUrl(row.href) },
       }));
 
-    // Guide order: LIVE first, then SOON, then offline crawl when the board is quiet.
-    const items = liveItems.length
-      ? liveItems.concat(soonItems)
-      : soonItems.length
-        ? soonItems
-        : offlineItems;
+    // LIVE → SOON → offline so the YouTube board keeps circulating (never LIVE-only starvation).
+    const items = liveItems.concat(soonItems, offlineItems);
 
     if (!items.length) {
       bar.hidden = true;
@@ -235,9 +231,14 @@
     bar.hidden = false;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const shown = reduce ? items : items.concat(items);
-    track.replaceChildren(
-      ...shown.map((item, index) => {
+    // Pad one half until it can fill an ultrawide bar, then duplicate for a seamless -50% loop.
+    const minHalfTicks = 12;
+    const copies = reduce
+      ? 1
+      : Math.max(2, Math.ceil(minHalfTicks / Math.max(items.length, 1)));
+    const half = [];
+    for (let c = 0; c < copies; c++) {
+      for (const item of items) {
         const link = el("a", "tick");
         link.href = item.row.href;
         link.target = "_blank";
@@ -247,13 +248,22 @@
           ? item.row.name + " — " + item.row.title
           : item.row.name;
         link.append(document.createTextNode((item.mark ? " " : "") + text));
-        if (index >= items.length) {
+        if (c > 0) {
           link.setAttribute("aria-hidden", "true");
           link.tabIndex = -1;
         }
-        return link;
-      })
-    );
+        half.push(link);
+      }
+    }
+    const rest = reduce
+      ? []
+      : half.map((node) => {
+          const copy = node.cloneNode(true);
+          copy.setAttribute("aria-hidden", "true");
+          copy.tabIndex = -1;
+          return copy;
+        });
+    track.replaceChildren(...half, ...rest);
     applyCrawlSpeed(track, barSpeeds.live);
   }
 
