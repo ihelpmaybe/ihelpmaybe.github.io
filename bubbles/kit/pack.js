@@ -391,11 +391,14 @@
           return;
         }
         self.setFocus(d.id);
-        // Coarse pointers (phones): select + inspector only. Fine: open chart.
+        // Coarse / narrow overlay: pin inspector. Wide fine pointer: open chart.
         const coarse =
           typeof window.matchMedia === "function" &&
           window.matchMedia("(pointer: coarse)").matches;
-        if (coarse) self.onHover(d);
+        const overlay =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(max-width: 899px)").matches;
+        if (coarse || overlay) self.onHover(d);
         else self.onOpen(d);
       });
   };

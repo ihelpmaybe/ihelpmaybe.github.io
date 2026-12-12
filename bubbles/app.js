@@ -117,12 +117,23 @@
     return pack;
   }
 
+  /** Narrow layout: inspector overlays the map. Hover must not open it or the panel
+   * steals the pointer → leave → close → flash. Wide layout keeps a side panel. */
+  function inspectorOverlaysMap() {
+    return (
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(max-width: 899px)").matches
+    );
+  }
+
   function onMapHover(row) {
     if (!row || !bundle) {
       hoverLine = "";
       const surf = activeSurface();
-      if (!surf.focusId) clearInspector();
-      else {
+      if (!surf.focusId) {
+        // Overlay mode: hover never owns the panel — leave it alone unless pinned.
+        if (!inspectorOverlaysMap()) clearInspector();
+      } else {
         const keep =
           (surf.shown || []).find(function (d) {
             return d.id === surf.focusId;
@@ -137,13 +148,18 @@
     }
     const adapter = adapterFor(mode);
     hoverLine = adapter.hoverText(row, els.window.value);
-    paintInspector(adapter.inspect(row, els.window.value));
+    // Overlay: status + bubble glow only. Click pins the inspector (focusId).
+    if (!inspectorOverlaysMap() || activeSurface().focusId === row.id) {
+      paintInspector(adapter.inspect(row, els.window.value));
+    }
     showStatus();
   }
 
   function onMapOpen(row) {
     if (!row) return;
     paintInspector(adapterFor(mode).inspect(row, els.window.value));
+    // Overlay: keep the panel; chart is the inspector link (hover/open fight otherwise).
+    if (inspectorOverlaysMap()) return;
     if (layout === "bubbles" && row.href) {
       window.open(row.href, "_blank", "noopener,noreferrer");
     }
@@ -214,24 +230,23 @@
     }
     function chip(p, kind, label) {
       return (
-        '<span class="corr-extreme is-' +
+        '<div class="corr-extreme is-' +
         kind +
-        '" title="' +
+        '" role="listitem" title="' +
         F.esc((label ? label + " · " : "") + p.a + " × " + p.b) +
         '"><span class="corr-extreme-tag">' +
         F.esc(label || "") +
-        "</span><span>" +
+        '</span><span class="corr-extreme-pair">' +
         F.esc(p.a) +
         " × " +
         F.esc(p.b) +
         '</span><span class="r">' +
         (Number.isFinite(p.r) ? (p.r >= 0 ? "+" : "") + p.r.toFixed(2) : "n/a") +
-        "</span></span>"
+        "</span></div>"
       );
     }
     // Opportunities first (opposite + independent); clones last and muted
-    els.corrExtremes.hidden = false;
-    els.corrExtremes.innerHTML =
+    const look =
       lo
         .slice(0, 5)
         .map(function (p) {
@@ -243,13 +258,21 @@
         .map(function (p) {
           return chip(p, "mid", "look");
         })
-        .join("") +
-      hi
-        .slice(0, 3)
-        .map(function (p) {
-          return chip(p, "hi", "skip");
-        })
         .join("");
+    const skip = hi
+      .slice(0, 3)
+      .map(function (p) {
+        return chip(p, "hi", "skip");
+      })
+      .join("");
+    els.corrExtremes.hidden = false;
+    els.corrExtremes.innerHTML =
+      (look
+        ? '<div class="corr-extremes-head">Opportunities</div>' + look
+        : "") +
+      (skip
+        ? '<div class="corr-extremes-head is-mute">Clones · skip</div>' + skip
+        : "");
   }
 
   function setStatus(text) {
