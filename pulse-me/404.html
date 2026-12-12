@@ -1,19 +1,29 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="en" style="background:#000;color-scheme:dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#05060d" />
+  <meta name="theme-color" content="#000000" />
   <meta name="robots" content="noindex" />
   <title>Not found — Pulse Me</title>
+  <link rel="icon" href="./assets/favicon.png" type="image/png" />
   <style>
+    :root {
+      --bg: #000;
+      --fg: #e8e8e8;
+      --muted: #8a8a8a;
+      --line: #1c2a32;
+      --accent: #00eaff;
+      --font: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
     html, body {
       margin: 0;
       min-height: 100%;
-      background: #05060d;
-      color: #f2f5fb;
-      font-family: ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
     }
     body {
       min-height: 100vh;
@@ -21,30 +31,57 @@
       place-items: center;
       padding: 1.5rem;
       background:
-        radial-gradient(900px 520px at 12% -10%, rgba(72, 108, 255, 0.32), transparent 58%),
-        radial-gradient(700px 480px at 90% 0%, rgba(196, 72, 255, 0.16), transparent 52%),
-        radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%),
-        #05060d;
+        radial-gradient(900px 280px at 8% -30%, rgba(0, 234, 255, 0.18), transparent 55%),
+        radial-gradient(700px 240px at 92% 0%, rgba(59, 130, 246, 0.16), transparent 50%),
+        linear-gradient(180deg, #041018 0%, #000 78%);
     }
     .card {
+      position: relative;
+      overflow: hidden;
       width: min(100%, 28rem);
       padding: 1.6rem 1.5rem 1.4rem;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      border: 1px solid var(--line);
       background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)),
-        rgba(16, 18, 28, 0.78);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(16px);
+        linear-gradient(165deg, rgba(0, 234, 255, 0.06), transparent 42%),
+        #070b0d;
       text-align: center;
     }
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent), #3b82f6);
+    }
+    .mark {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 0.85rem;
+      border-radius: 14px;
+      object-fit: contain;
+      background: #000;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, #222);
+      box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 28%, transparent);
+      display: block;
+    }
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
     .code {
-      margin: 0;
-      font-size: clamp(3rem, 12vw, 4.2rem);
-      font-weight: 850;
-      letter-spacing: -0.06em;
+      margin: 0.2rem 0 0;
+      font-size: clamp(2.6rem, 10vw, 3.6rem);
+      font-weight: 750;
+      letter-spacing: -0.04em;
       line-height: 1;
-      background: linear-gradient(110deg, #fff 10%, #9ec2ff 55%, #e0b8ff 100%);
+      background: linear-gradient(105deg, #fff 10%, #b8f7ff 45%, #00eaff 78%, #3b82f6 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -57,7 +94,7 @@
     }
     p {
       margin: 0.45rem 0 0;
-      color: #9aa4bb;
+      color: #9bb0b8;
       font-size: 0.92rem;
       line-height: 1.45;
     }
@@ -77,20 +114,24 @@
       border-radius: 999px;
       text-decoration: none;
       font-size: 0.86rem;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--line);
       color: #d7e3ff;
-      background: rgba(8, 10, 18, 0.55);
+      background: #0c1418;
     }
     a.primary {
-      color: #eef4ff;
-      border-color: rgba(158, 194, 255, 0.5);
-      background: linear-gradient(180deg, rgba(100, 150, 255, 0.34), rgba(55, 85, 180, 0.2));
+      color: #041018;
+      border-color: color-mix(in srgb, var(--accent) 55%, #222);
+      background: linear-gradient(180deg, #7af3ff, #00eaff 55%, #3b82f6);
+      font-weight: 700;
     }
-    a:hover { border-color: rgba(255, 255, 255, 0.34); color: #fff; }
+    a:hover { border-color: color-mix(in srgb, var(--accent) 50%, #444); color: #fff; }
+    a.primary:hover { color: #000; }
   </style>
 </head>
 <body>
   <main class="card">
+    <img class="mark" src="./assets/pulsechain.png" width="56" height="56" alt="" />
+    <p class="eyebrow">Pulse Me</p>
     <p class="code" aria-hidden="true">404</p>
     <h1>Page not found</h1>
     <p>That path isn’t on Pulse Me. Head back to the directory.</p>
