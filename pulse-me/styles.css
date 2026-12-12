@@ -78,10 +78,9 @@ body > * {
   z-index: 1;
 }
 
-/* Modular Live Ticker bars (guide-bars.css) — sticky under the top of the page. */
+/* Modular Live Ticker bars — scrolls away with the page (not pinned). */
 .pulse-me-feed.board-chrome {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 40;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
