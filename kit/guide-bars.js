@@ -193,13 +193,14 @@
         row: { ...row, href: safeHttpsUrl(row.href) },
       }));
 
+    // Same law as Guide UPCOMING: any future start (no 12h cap). Host splitBoard
+    // already owns due→live promotion; this chrome must not invent a second window.
     const soonItems = (src.upcoming || [])
       .map((row) => ({ ...row, _start: Date.parse(row.start || "") }))
       .filter(
         (row) =>
           Number.isFinite(row._start) &&
           row._start >= now &&
-          row._start - now <= UPCOMING_WINDOW_MS &&
           safeHttpsUrl(row.href)
       )
       .sort((a, b) => a._start - b._start)
