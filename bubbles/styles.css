@@ -665,6 +665,56 @@ body {
   height: 100%;
 }
 
+/*
+ * Correlation: no inner matrix scrollbar — grow the app frame and scroll the page.
+ * Bubbles/heat keep the locked viewport + their own pan hosts.
+ */
+body.is-layout-correlation .app-frame {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+  grid-template-rows: auto auto auto;
+}
+
+body.is-layout-correlation .workspace {
+  height: auto;
+  min-height: 0;
+}
+
+body.is-layout-correlation .corr-stage {
+  height: auto;
+  min-height: 0;
+  flex: 0 0 auto;
+}
+
+body.is-layout-correlation .corr-main {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 0;
+}
+
+body.is-layout-correlation .corr-host,
+body.is-layout-correlation .corr-stage .corr-host {
+  position: relative;
+  inset: auto;
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+body.is-layout-correlation .corr-wrap {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+body.is-layout-correlation .corr-fallback {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
 .corr-main > .empty {
   position: absolute;
   inset: 0;
