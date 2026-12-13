@@ -1,6 +1,10 @@
 # Shared footer (hub)
 
-One footer for every public face: **tip jar · Hub · survey rail · Socials · X**.
+One footer for every public face: **tip jar · Hub · survey rail · Socials · X**, then a **flat wrap of app links** (no category headers) from `hub-nav.json`.
+
+Keep products current in `hub-nav.json` — do not hardcode a second list in `footer.js`.
+
+**Layout law (host apps):** do **not** flex-shrink the product shell to fit the footer. Give the main desk `min-height: 100dvh`, put `#ihmb-footer` **after** it, let `body` scroll. Squishing `.shell` for footer chrome is forbidden.
 
 Survey rail (per page):
 - **`<Product> survey`** — that face’s feedback form (from `survey-by-site.json`)
@@ -27,11 +31,28 @@ Hub always links back to https://ihelpmaybe.github.io/
 
 ```html
 <div id="ihmb-footer" data-ihmb-site="perch"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=14" />
-<script src="https://ihelpmaybe.github.io/footer.js" defer></script>
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=25" />
+<script src="https://ihelpmaybe.github.io/footer.js?v=25" defer></script>
 ```
 
 Skip the tip jar on one page: put `data-ihmb-no-donate` on `#ihmb-footer` (or on `body`).
+
+Local **hub tree** preview only: put `data-ihmb-hub-preview` on `<html>` so JSON/CSS load same-origin. Product desks on `127.0.0.1` must **not** set that — they keep using the live hub assets.
+
+## Hardening (one file, all faces)
+
+Bug resistance lives in **hub `footer.js`**, not in each app:
+
+1. `hubBase()` follows the **script URL**, not the page host.
+2. `assetBase()` refuses loopback product origins even if someone reverts `hubBase`.
+3. File header **DO NOT TAMPER** block — agents must not “simplify” back to `location.origin`.
+4. Console warn if override fires.
+
+**Do not** audit fifty apps for this bug after a hub push — they already load the CDN script. Thin check only for **vendored** `footer.js` copies / SRI pins (e.g. hex-clout).
+
+## Broken on a local product desk?
+
+Usual cause (not CSS mystery): old `hubBase` treated every `localhost` **page** as the hub → `ensureCss` rewrote CSS to `http://127.0.0.1:<product-port>/footer.css` → **404**. Curl that URL before inventing layout fixes. See `.cursor/rules/footer-local-desk.mdc`.
 
 Override this-page survey URL: `data-ihmb-survey="https://docs.google.com/forms/d/e/…/viewform"` on body or `#ihmb-footer`.
 

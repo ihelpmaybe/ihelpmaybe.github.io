@@ -10,21 +10,73 @@
  *
  * Or set data-ihmb-footer on <body> to auto-append a mount.
  * Optional: data-ihmb-survey="https://…" on body/#ihmb-footer overrides this-page form.
+ *
+ * === DO NOT TAMPER (agents) ===
+ * - NEVER make hubBase() return location.origin just because the page is localhost.
+ *   That 404s footer.css / donate.json on every product desk and looks like a “broken footer.”
+ * - Asset origin follows this script’s URL, or PUB. Hub-tree local preview needs
+ *   data-ihmb-hub-preview on <html>. See FOOTER.md · .cursor/rules/footer-local-desk.mdc
+ * - One shared file — do not invent per-app footer kits.
+ * - After editing: bump ?v= · sync kit/footer.js · push hub · update SRI pins (hex-clout).
  */
 (function () {
   const PUB = "https://ihelpmaybe.github.io";
-  /** Same-origin when previewing the hub tree locally; live Pages stays on PUB. */
+
+  function wantsHubPreview() {
+    try {
+      return (
+        document.documentElement.hasAttribute("data-ihmb-hub-preview") ||
+        (document.body &&
+          document.body.hasAttribute("data-ihmb-hub-preview"))
+      );
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isLoopbackHost(hostname) {
+    return hostname === "127.0.0.1" || hostname === "localhost";
+  }
+
+  /**
+   * Asset origin for donate/social/survey JSON, footer.css rewrite, visit pixel.
+   * Derive from the footer.js script URL — NOT the page host.
+   */
   function hubBase() {
     try {
-      const host = location.hostname;
-      if (host === "127.0.0.1" || host === "localhost") return location.origin;
+      const scripts = document.getElementsByTagName("script");
+      for (let i = 0; i < scripts.length; i++) {
+        const src = scripts[i].src || "";
+        if (!/\/footer\.js(\?|#|$)/i.test(src)) continue;
+        const u = new URL(src, location.href);
+        if (u.hostname === "ihelpmaybe.github.io") return PUB;
+        if (isLoopbackHost(u.hostname)) {
+          if (wantsHubPreview()) return u.origin;
+          return PUB;
+        }
+        return u.origin;
+      }
     } catch (_) {}
     return PUB;
   }
+
+  /** Refuse product-port CSS/JSON even if hubBase is edited back to page origin. */
+  function assetBase() {
+    try {
+      if (!HUB || HUB === PUB) return PUB;
+      const u = new URL(HUB);
+      if (isLoopbackHost(u.hostname) && !wantsHubPreview()) return PUB;
+      return HUB;
+    } catch (_) {
+      return PUB;
+    }
+  }
+
   const HUB = hubBase();
-  const DONATE_URL = HUB + "/donate.json";
-  const SOCIAL_URL = HUB + "/social.json";
-  const SURVEY_MAP_URL = HUB + "/survey-by-site.json";
+  const ASSETS = assetBase();
+  const DONATE_URL = ASSETS + "/donate.json";
+  const SOCIAL_URL = ASSETS + "/social.json";
+  const SURVEY_MAP_URL = ASSETS + "/survey-by-site.json";
   const FALLBACK_ADDR = "0x64fB4919D9336a059cbD5F4428E319d0F232F64d";
   const FALLBACK_LABEL = "Donate (PLS / PulseChain)";
   const FALLBACK_SURVEYS = PUB + "/surveys/";
@@ -242,41 +294,133 @@
     }
   }
 
-  async function resolveHubNavTile() {
+  let hubNavCache = null;
+  let hubNavInflight = null;
+
+  async function loadHubNav() {
+    if (hubNavCache) return hubNavCache;
+    if (hubNavInflight) return hubNavInflight;
     const ctrl = new AbortController();
     const timer = setTimeout(function () {
       ctrl.abort();
     }, 2500);
-    try {
-      const res = await fetch(HUB + "/hub-nav.json", {
-        signal: ctrl.signal,
-        cache: "no-store",
-      });
-      if (!res.ok) return null;
-      const data = await res.json();
-      if (!data || data.v !== 1 || !Array.isArray(data.sections)) return null;
-      const slug = siteSlug();
-      const path = (location.pathname || "/").replace(/\/index\.html$/i, "/");
-      for (let s = 0; s < data.sections.length; s++) {
-        const tiles = data.sections[s].tiles || [];
-        for (let i = 0; i < tiles.length; i++) {
-          const t = tiles[i];
-          if (!t) continue;
-          if (slug && t.visitSlug === slug) return t;
-          const paths = Array.isArray(t.paths) ? t.paths : [];
-          for (let p = 0; p < paths.length; p++) {
-            const cand = String(paths[p] || "");
-            if (!cand) continue;
-            if (path === cand || path.indexOf(cand) === 0) return t;
-          }
+    hubNavInflight = (async function () {
+      try {
+        const res = await fetch(ASSETS + "/hub-nav.json", {
+          signal: ctrl.signal,
+          cache: "no-store",
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (!data || data.v !== 1 || !Array.isArray(data.sections)) return null;
+        hubNavCache = data;
+        return data;
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+        hubNavInflight = null;
+      }
+    })();
+    return hubNavInflight;
+  }
+
+  function findHubNavTile(data) {
+    if (!data || !Array.isArray(data.sections)) return null;
+    const slug = siteSlug();
+    const path = (location.pathname || "/").replace(/\/index\.html$/i, "/");
+    for (let s = 0; s < data.sections.length; s++) {
+      const tiles = data.sections[s].tiles || [];
+      for (let i = 0; i < tiles.length; i++) {
+        const t = tiles[i];
+        if (!t) continue;
+        if (slug && t.visitSlug === slug) return t;
+        const paths = Array.isArray(t.paths) ? t.paths : [];
+        for (let p = 0; p < paths.length; p++) {
+          const cand = String(paths[p] || "");
+          if (!cand) continue;
+          if (path === cand || path.indexOf(cand) === 0) return t;
         }
       }
-      return null;
+    }
+    return null;
+  }
+
+  function cleanAppHref(raw) {
+    const href = String(raw || "").trim();
+    if (!href) return null;
+    try {
+      const u = new URL(href);
+      if (u.protocol !== "https:") return null;
+      if (u.hostname !== "ihelpmaybe.github.io") return null;
+      return u.href;
     } catch (_) {
       return null;
-    } finally {
-      clearTimeout(timer);
     }
+  }
+
+  function tileLiveHref(tile) {
+    if (!tile) return null;
+    const direct = cleanAppHref(tile.href);
+    if (direct) return direct;
+    const links = Array.isArray(tile.links) ? tile.links : [];
+    for (let i = 0; i < links.length; i++) {
+      const L = links[i];
+      if (!L) continue;
+      if (L.kind === "live" || L.kind === "demo") {
+        const h = cleanAppHref(L.href);
+        if (h) return h;
+      }
+    }
+    return null;
+  }
+
+  function paintAppsNav(root, nav) {
+    if (!root) return;
+    const map = document.createElement("nav");
+    map.className = "ihmb-footer-apps-map";
+    map.setAttribute("aria-label", "All apps");
+
+    const slug = siteSlug();
+    const allHref = cleanHubUrl(
+      (nav && nav.allApps) || PUB + "/#work",
+      PUB + "/#work"
+    );
+    const grid = document.createElement("div");
+    grid.className = "ihmb-footer-apps-grid";
+    const seen = Object.create(null);
+
+    if (nav && Array.isArray(nav.sections)) {
+      for (let s = 0; s < nav.sections.length; s++) {
+        const section = nav.sections[s];
+        if (!section) continue;
+        const tiles = Array.isArray(section.tiles) ? section.tiles : [];
+        for (let i = 0; i < tiles.length; i++) {
+          const tile = tiles[i];
+          const href = tileLiveHref(tile);
+          if (!href || seen[href]) continue;
+          seen[href] = true;
+          const a = document.createElement("a");
+          a.className = "ihmb-footer-apps-item";
+          a.href = href;
+          a.rel = "noopener";
+          a.textContent = String(tile.name || tile.id || "App").trim() || "App";
+          if (slug && tile.visitSlug && tile.visitSlug === slug) {
+            a.setAttribute("aria-current", "page");
+          }
+          grid.appendChild(a);
+        }
+      }
+    }
+
+    const allA = document.createElement("a");
+    allA.className = "ihmb-footer-apps-item ihmb-footer-apps-all";
+    allA.href = allHref;
+    allA.rel = "noopener";
+    allA.textContent = "All on Hub";
+    grid.appendChild(allA);
+    map.appendChild(grid);
+    root.appendChild(map);
   }
 
   async function verifyDonateSig(v, updated, address, label, sigB64) {
@@ -347,7 +491,7 @@
       if (!res.ok) throw new Error("social");
       const data = await res.json();
       return {
-        hub: cleanHubUrl((data && data.hub) || HUB + "/", HUB + "/"),
+        hub: cleanHubUrl((data && data.hub) || PUB + "/", PUB + "/"),
         surveys: cleanHubUrl((data && data.surveys) || FALLBACK_SURVEYS, FALLBACK_SURVEYS),
         socials: cleanSocialsUrl((data && data.socials) || (data && data.chats)),
         xUrl: cleanXUrl((data && data.x && data.x.url) || FALLBACK_X),
@@ -355,7 +499,7 @@
       };
     } catch (_) {
       return {
-        hub: HUB + "/",
+        hub: PUB + "/",
         surveys: FALLBACK_SURVEYS,
         socials: FALLBACK_SOCIALS,
         xUrl: FALLBACK_X,
@@ -364,8 +508,28 @@
     }
   }
 
+  function cssHref() {
+    // Local script (hub preview or desk vendor) → CSS beside that script.
+    // CDN script → live hub CSS. Never rewrite a local desk onto a stale CDN sheet mid-preview.
+    try {
+      const scripts = document.getElementsByTagName("script");
+      for (let i = 0; i < scripts.length; i++) {
+        const src = scripts[i].src || "";
+        if (!/\/footer\.js(\?|#|$)/i.test(src)) continue;
+        const u = new URL(src, location.href);
+        if (isLoopbackHost(u.hostname)) {
+          return u.href.replace(/footer\.js(\?[^#]*)?(#.*)?$/i, "footer.css?v=25");
+        }
+        if (u.hostname === "ihelpmaybe.github.io") {
+          return PUB + "/footer.css?v=25";
+        }
+      }
+    } catch (_) {}
+    return ASSETS + "/footer.css?v=25";
+  }
+
   function ensureCss() {
-    const href = HUB + "/footer.css?v=17";
+    const href = cssHref();
     const links = document.querySelectorAll('link[rel="stylesheet"][href*="footer.css"]');
     if (links.length) {
       for (let i = 0; i < links.length; i++) {
@@ -407,7 +571,8 @@
     const social = await resolveSocial();
     const surveyRail = await resolveSurveyRail();
     const tip = showDonate ? await resolveDonate() : null;
-    const tile = await resolveHubNavTile();
+    const nav = await loadHubNav();
+    const tile = findHubNavTile(nav);
     root.className = "ihmb-footer";
     root.setAttribute("role", "contentinfo");
     root.innerHTML =
@@ -433,11 +598,12 @@
     const downloads = root.querySelector(".ihmb-footer-downloads");
     const start = root.querySelector(".ihmb-footer-start");
 
-    hubA.href = (social && social.hub) || HUB + "/";
+    hubA.href = (social && social.hub) || PUB + "/";
     socialsA.href = social.socials;
     xA.href = social.xUrl;
     xA.textContent = "X";
     xA.setAttribute("title", social.xHandle);
+    paintAppsNav(root, nav);
 
     if (rail && surveyRail) {
       if (surveyRail.product && surveyRail.product.href) {
@@ -606,18 +772,29 @@
       return s;
     }
     function loadPixel() {
-      load(HUB + "/js/visit-pixel.js?v=4", { "data-site": site });
+      load(ASSETS + "/js/visit-pixel.js?v=4", { "data-site": site });
     }
     if (window.IHMB_VISITS) {
       loadPixel();
       return;
     }
-    const cfg = load(HUB + "/js/visits-config.js?v=4");
+    const cfg = load(ASSETS + "/js/visits-config.js?v=4");
     cfg.onload = loadPixel;
     cfg.onerror = loadPixel;
   }
 
   function boot() {
+    try {
+      if (HUB !== ASSETS) {
+        console.warn(
+          "[ihmb-footer] refused product-loopback asset origin",
+          HUB,
+          "→",
+          ASSETS,
+          "(FOOTER.md · do not set hubBase to page origin)"
+        );
+      }
+    } catch (_) {}
     const root = mountEl();
     if (!root) return;
     paint(root);
