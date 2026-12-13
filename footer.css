@@ -1,4 +1,5 @@
 /* Shared ihelpmaybe site footer — GitHub left · tip/Hub/surveys/Socials/X cluster */
+#ihmb-footer,
 .ihmb-footer {
   display: flex;
   flex-wrap: wrap;
@@ -17,8 +18,10 @@
   color: #9a9a9a;
   background: transparent;
   position: relative;
-  /* Host apps: keep product shell at 100dvh; scroll body to reach this footer. */
+  /* Host apps: product shell stays 100dvh; body scrolls to footer. Never scroll the footer itself. */
   flex: 0 0 auto;
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 .ihmb-footer-start {

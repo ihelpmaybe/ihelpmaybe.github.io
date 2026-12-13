@@ -31,8 +31,8 @@ Hub always links back to https://ihelpmaybe.github.io/
 
 ```html
 <div id="ihmb-footer" data-ihmb-site="perch"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=25" />
-<script src="https://ihelpmaybe.github.io/footer.js?v=25" defer></script>
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=26" />
+<script src="https://ihelpmaybe.github.io/footer.js?v=26" defer></script>
 ```
 
 Skip the tip jar on one page: put `data-ihmb-no-donate` on `#ihmb-footer` (or on `body`).
