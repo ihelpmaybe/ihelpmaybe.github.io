@@ -666,14 +666,19 @@ body {
 }
 
 /*
- * Correlation: no inner matrix scrollbar — grow the app frame and scroll the page.
- * Bubbles/heat keep the locked viewport + their own pan hosts.
+ * Correlation: hug content + page scroll. Do not keep a 100dvh frame that leaves
+ * a dead purple band under a short matrix. Bubbles/heat stay locked.
  */
 body.is-layout-correlation .app-frame {
   height: auto;
-  min-height: 100dvh;
+  min-height: 0;
   overflow: visible;
   grid-template-rows: auto auto auto;
+}
+
+body.is-layout-correlation .rail {
+  align-self: stretch;
+  min-height: 100%;
 }
 
 body.is-layout-correlation .workspace {
@@ -715,19 +720,25 @@ body.is-layout-correlation .corr-fallback {
   height: auto;
 }
 
-/* Corr chrome: one compact toolbar row — never a wrapped multi-deck header */
+/* Corr toolbar: one short strip — labels inline/hidden, no stacked decks */
 body.is-layout-correlation .top {
   flex-wrap: nowrap;
   align-items: center;
-  gap: 8px 12px;
-  padding: 6px 12px;
+  gap: 6px 10px;
+  padding: 4px 10px;
+  min-height: 0;
+}
+
+body.is-layout-correlation .view-tabs .layout {
+  min-height: 32px;
+  padding: 5px 11px;
 }
 
 body.is-layout-correlation .controls {
   flex-wrap: nowrap;
   flex: 1 1 auto;
   justify-content: flex-end;
-  align-items: end;
+  align-items: center;
   gap: 6px 8px;
   min-width: 0;
   overflow-x: auto;
@@ -737,15 +748,34 @@ body.is-layout-correlation .controls {
 }
 
 body.is-layout-correlation .controls .ctrl {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
   flex: 0 0 auto;
 }
 
-body.is-layout-correlation .controls select {
-  max-width: 9.5rem;
+body.is-layout-correlation .controls .ctrl > span {
+  display: none;
 }
 
-body.is-layout-correlation #q {
-  display: none;
+body.is-layout-correlation .controls select,
+body.is-layout-correlation .corr-settings-btn,
+body.is-layout-correlation .seg-btn,
+body.is-layout-correlation .icon-btn {
+  min-height: 32px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+body.is-layout-correlation .controls select {
+  max-width: 9rem;
+}
+
+body.is-layout-correlation #q,
+body.is-layout-correlation #boardRestore,
+body.is-layout-correlation #popToggle {
+  display: none !important;
 }
 
 .corr-main > .empty {
