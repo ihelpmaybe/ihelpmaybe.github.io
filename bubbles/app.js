@@ -1657,11 +1657,6 @@
     if (els.corrSettingsSlot) {
       els.corrSettingsSlot.hidden = layout !== "correlation";
     }
-    const sizeWrap = document.getElementById("sizeWrap");
-    if (sizeWrap) {
-      // Matrix cells are not sized by the bubble Size metric — keep the toolbar thin.
-      sizeWrap.hidden = layout === "correlation";
-    }
     if (layout === "correlation") {
       setCorrLookback(corrLookback || "d7");
       if (els.corrHover) {

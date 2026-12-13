@@ -42,22 +42,27 @@
 html, body {
   margin: 0;
   width: 100%;
-  height: auto;
-  min-height: 100%;
-  min-height: 100dvh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  height: 100%;
+  height: 100dvh;
   color: var(--text);
   font: 500 14px/1.45 var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
 body {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "rail top"
+    "rail main"
+    "rail status"
+    "rail foot";
   width: 100%;
+  height: 100%;
+  height: 100dvh;
   max-width: 100%;
-  min-height: 100dvh;
+  overflow: hidden;
   /* HEX.com-style magenta shell (From The Bottom default) */
   --brand: #ff00ff;
   --brand-soft: rgba(255, 0, 255, 0.4);
@@ -69,35 +74,13 @@ body {
   background-attachment: fixed;
 }
 
-/* First screen = full map. Footer sits below; page scrolls. Never shrink the map for chrome. */
-.app-frame {
-  flex: 0 0 auto;
-  display: grid;
-  grid-template-columns: var(--rail-w) minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas:
-    "rail top"
-    "rail main"
-    "rail status";
-  width: 100%;
-  max-width: 100%;
-  min-height: 100dvh;
-  height: 100dvh;
-  overflow: hidden;
-}
-
 .skip { grid-area: top; }
 .rail { grid-area: rail; }
 .top { grid-area: top; }
 .legend { display: none !important; }
 .workspace { grid-area: main; min-height: 0; height: 100%; }
 #status { grid-area: status; }
-#ihmb-footer {
-  flex: 0 0 auto;
-  width: 100%;
-  max-height: none;
-  overflow: visible;
-}
+#ihmb-footer { grid-area: foot; max-height: 9rem; overflow: auto; }
 
 .skip {
   position: absolute;
@@ -235,15 +218,15 @@ body {
 
 .corr-settings-btn {
   appearance: none;
+  box-sizing: border-box;
+  height: 36px;
   min-height: 36px;
-  padding: 7px 12px;
+  padding: 0 12px;
   border-radius: 12px;
   border: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.42);
   color: var(--text);
-  font: inherit;
-  font-weight: 650;
-  font-size: 13px;
+  font: 650 13px/1 var(--font-body);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -665,119 +648,6 @@ body {
   height: 100%;
 }
 
-/*
- * Correlation: hug content + page scroll. Do not keep a 100dvh frame that leaves
- * a dead purple band under a short matrix. Bubbles/heat stay locked.
- */
-body.is-layout-correlation .app-frame {
-  height: auto;
-  min-height: 0;
-  overflow: visible;
-  grid-template-rows: auto auto auto;
-}
-
-body.is-layout-correlation .rail {
-  align-self: stretch;
-  min-height: 100%;
-}
-
-body.is-layout-correlation .workspace {
-  height: auto;
-  min-height: 0;
-}
-
-body.is-layout-correlation .corr-stage {
-  height: auto;
-  min-height: 0;
-  flex: 0 0 auto;
-}
-
-body.is-layout-correlation .corr-main {
-  flex: 0 0 auto;
-  height: auto;
-  min-height: 0;
-}
-
-body.is-layout-correlation .corr-host,
-body.is-layout-correlation .corr-stage .corr-host {
-  position: relative;
-  inset: auto;
-  flex: 0 0 auto;
-  height: auto;
-  min-height: 0;
-  overflow: visible;
-}
-
-body.is-layout-correlation .corr-wrap {
-  height: auto;
-  min-height: 0;
-  overflow: visible;
-}
-
-body.is-layout-correlation .corr-fallback {
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-}
-
-/* Corr toolbar: one short strip — labels inline/hidden, no stacked decks */
-body.is-layout-correlation .top {
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 6px 10px;
-  padding: 4px 10px;
-  min-height: 0;
-}
-
-body.is-layout-correlation .view-tabs .layout {
-  min-height: 32px;
-  padding: 5px 11px;
-}
-
-body.is-layout-correlation .controls {
-  flex-wrap: nowrap;
-  flex: 1 1 auto;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 6px 8px;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-}
-
-body.is-layout-correlation .controls .ctrl {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 6px;
-  flex: 0 0 auto;
-}
-
-body.is-layout-correlation .controls .ctrl > span {
-  display: none;
-}
-
-body.is-layout-correlation .controls select,
-body.is-layout-correlation .corr-settings-btn,
-body.is-layout-correlation .seg-btn,
-body.is-layout-correlation .icon-btn {
-  min-height: 32px;
-  padding-top: 5px;
-  padding-bottom: 5px;
-}
-
-body.is-layout-correlation .controls select {
-  max-width: 9rem;
-}
-
-body.is-layout-correlation #q,
-body.is-layout-correlation #boardRestore,
-body.is-layout-correlation #popToggle {
-  display: none !important;
-}
-
 .corr-main > .empty {
   position: absolute;
   inset: 0;
@@ -942,19 +812,24 @@ body.is-layout-correlation .mode-btn#popToggle {
 
 .top {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 14px;
+  flex-wrap: nowrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 10px 14px 12px;
   border-bottom: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.38);
   backdrop-filter: blur(10px);
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .view-tabs {
   display: inline-flex;
   flex: 0 0 auto;
+  align-self: flex-end;
+  height: 36px;
   border: 1px solid var(--line);
   border-radius: 999px;
   overflow: hidden;
@@ -967,11 +842,13 @@ body.is-layout-correlation .mode-btn#popToggle {
   border-right: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
-  padding: 8px 14px;
+  padding: 0 14px;
   font: inherit;
   font-weight: 650;
   font-size: 13px;
-  min-height: 36px;
+  height: 100%;
+  min-height: 0;
+  line-height: 1;
   cursor: pointer;
   transition: color 0.15s ease, background 0.15s ease;
 }
@@ -999,37 +876,72 @@ body.is-layout-correlation .mode-btn#popToggle {
 
 .controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: end;
+  flex-wrap: nowrap;
+  gap: 10px;
+  align-items: flex-end;
   margin-left: auto;
+  min-width: 0;
 }
 
 .ctrl {
-  display: grid;
-  gap: 2px;
-  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
   color: var(--muted);
 }
 .ctrl[hidden] { display: none !important; }
 
-.ctrl select,
-#q,
+.ctrl-label {
+  display: block;
+  height: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Visible fields only — never restyle the hidden window <select> */
+.ctrl > select:not(.sr-only),
+.ctrl-search #q,
 .icon-btn {
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
   background: rgba(0, 0, 0, 0.42);
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 7px 10px;
-  font-family: var(--font-body);
-  font: inherit;
-  min-height: 36px;
+  padding: 0 12px;
+  font: 650 13px/1 var(--font-body);
 }
 
-#q {
-  flex: 1 1 11rem;
+.ctrl > select:not(.sr-only) {
+  min-width: 7.5rem;
+  max-width: 11rem;
+}
+
+.ctrl-search {
+  flex: 0 1 12rem;
+}
+.ctrl-search #q {
+  width: 100%;
   min-width: 8rem;
-  max-width: 24rem;
+}
+
+.ctrl-actions {
+  flex: 0 0 auto;
+}
+.ctrl-action-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
 }
 
 .icon-btn {
@@ -1038,19 +950,23 @@ body.is-layout-correlation .mode-btn#popToggle {
   cursor: pointer;
   font-size: 16px;
   line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
-.icon-btn:hover { border-color: #2a3548; }
-.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon-btn:hover { border-color: rgba(255, 93, 142, 0.45); }
+.icon-btn:focus-visible { outline: 2px solid #ffeef1; outline-offset: 2px; }
 
 .mode-btn {
   appearance: none;
+  box-sizing: border-box;
   border: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.42);
   color: var(--muted);
   border-radius: 12px;
-  padding: 7px 12px;
-  font: inherit;
-  font-weight: 650;
+  padding: 0 12px;
+  font: 650 13px/1 var(--font-body);
+  height: 36px;
   min-height: 36px;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
@@ -1065,19 +981,27 @@ body.is-layout-correlation .mode-btn#popToggle {
 }
 
 .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  max-height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  background: transparent !important;
+  appearance: none !important;
+  pointer-events: none !important;
 }
 
 .seg {
   display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: 36px;
   border: 1px solid var(--line);
   border-radius: 999px;
   overflow: hidden;
@@ -1090,11 +1014,10 @@ body.is-layout-correlation .mode-btn#popToggle {
   border-right: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
-  padding: 7px 10px;
-  font: inherit;
-  font-weight: 650;
-  font-size: 12px;
-  min-height: 34px;
+  padding: 0 12px;
+  font: 650 12px/1 var(--font-body);
+  height: 100%;
+  min-height: 0;
   cursor: pointer;
 }
 .seg-btn:last-child { border-right: 0; }
@@ -1286,7 +1209,9 @@ body.is-layout-correlation .mode-btn#popToggle {
   .rail .mode { padding: 8px 2px; border-radius: 10px; }
   .rail .mode-lbl { font-size: 9px; }
   .rail .mode-ico { font-size: 16px; }
-  .view-tabs .layout { padding: 7px 10px; font-size: 12px; }
+  .view-tabs .layout { padding: 0 10px; font-size: 12px; }
+  .top { align-items: flex-end; }
+  .controls { gap: 8px; }
 
   .workspace {
     grid-template-columns: 1fr;
