@@ -715,6 +715,39 @@ body.is-layout-correlation .corr-fallback {
   height: auto;
 }
 
+/* Corr chrome: one compact toolbar row — never a wrapped multi-deck header */
+body.is-layout-correlation .top {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 6px 12px;
+}
+
+body.is-layout-correlation .controls {
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  align-items: end;
+  gap: 6px 8px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+body.is-layout-correlation .controls .ctrl {
+  flex: 0 0 auto;
+}
+
+body.is-layout-correlation .controls select {
+  max-width: 9.5rem;
+}
+
+body.is-layout-correlation #q {
+  display: none;
+}
+
 .corr-main > .empty {
   position: absolute;
   inset: 0;
