@@ -931,6 +931,7 @@
               token: row.address,
               priceUsd: row.priceUsd,
               altPairs: row.altPairs || [],
+              allowToken: pack.mode === "pumptires",
             });
             if (pts && pts.length >= 12) {
               pack.seriesById[row.id] = pts;
@@ -1199,8 +1200,9 @@
               token: row.address,
               priceUsd: row.priceUsd,
               altPairs: row.altPairs || [],
-              // Token OHLCV serializes the desk and starves Pump Corr — pool/disk only here
-              allowToken: false,
+              // Pulse Pump pairs often fail pool OHLCV vs USD ref — token path fills the matrix.
+              // Keep token off for Pulse/Global corr (pool/disk is enough and stays fast).
+              allowToken: m === "pumptires",
             });
             if (pts && pts.length >= 12) {
               seriesById[row.id] = pts;
