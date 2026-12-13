@@ -36,12 +36,14 @@
     faceTitle: document.querySelector(".face-title"),
     inspEmpty: document.querySelector(".insp-empty"),
     inspBody: document.querySelector(".insp-body"),
+    inspClose: document.getElementById("inspClose"),
     inspImg: document.getElementById("inspImg"),
     inspTitle: document.getElementById("inspTitle"),
     inspSub: document.getElementById("inspSub"),
     inspSpark: document.getElementById("inspSpark"),
     inspStats: document.getElementById("inspStats"),
     inspLink: document.getElementById("inspLink"),
+    inspector: document.getElementById("inspector"),
     breadth: document.getElementById("breadth"),
     windowSeg: document.getElementById("windowSeg"),
     workspace: document.querySelector(".workspace"),
@@ -131,8 +133,8 @@
       hoverLine = "";
       const surf = activeSurface();
       if (!surf.focusId) {
-        // Overlay mode: hover never owns the panel — leave it alone unless pinned.
-        if (!inspectorOverlaysMap()) clearInspector();
+        // Hover never pins on overlay; no focus → panel must be closed (Close / retap / empty tap).
+        clearInspector();
       } else {
         const keep =
           (surf.shown || []).find(function (d) {
@@ -501,8 +503,18 @@
   function clearInspector() {
     els.inspEmpty.hidden = false;
     els.inspBody.hidden = true;
+    if (els.inspClose) els.inspClose.hidden = true;
     paintSpark(null);
     if (els.workspace) els.workspace.classList.remove("has-pick");
+  }
+
+  function dismissInspector() {
+    pack.setFocus(null);
+    if (heat && heat.setFocus) heat.setFocus(null);
+    if (corr && corr.setFocus) corr.setFocus(null);
+    hoverLine = "";
+    clearInspector();
+    showStatus();
   }
 
   let sparkGen = 0;
@@ -514,6 +526,7 @@
     }
     els.inspEmpty.hidden = true;
     els.inspBody.hidden = false;
+    if (els.inspClose) els.inspClose.hidden = !inspectorOverlaysMap();
     if (els.workspace) els.workspace.classList.add("has-pick");
     els.inspTitle.textContent = info.title || "";
     els.inspSub.textContent = info.sub || "";
@@ -1803,7 +1816,33 @@
     }
   });
 
+  if (els.inspClose) {
+    els.inspClose.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      dismissInspector();
+    });
+  }
+
+  // Mobile sheet: tap empty map (not a bubble) to put the panel away.
+  if (els.stage) {
+    els.stage.addEventListener(
+      "pointerdown",
+      function (e) {
+        if (!inspectorOverlaysMap()) return;
+        if (!els.workspace || !els.workspace.classList.contains("has-pick")) return;
+        if (e.target.closest && e.target.closest("g.node")) return;
+        dismissInspector();
+      },
+      true
+    );
+  }
+
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && els.workspace && els.workspace.classList.contains("has-pick")) {
+      dismissInspector();
+      return;
+    }
     if (e.key === "/" && document.activeElement !== els.q) {
       e.preventDefault();
       els.q.focus();

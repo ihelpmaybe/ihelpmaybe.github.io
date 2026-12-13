@@ -913,6 +913,30 @@ body.is-layout-correlation .mode-btn#popToggle {
   background: var(--panel);
   padding: 12px 14px;
   overflow: auto;
+  position: relative;
+}
+
+.insp-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  min-height: 44px;
+  min-width: 72px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #121820;
+  color: var(--text);
+  font: 600 13px/1.2 ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.insp-close:active {
+  background: #1a2230;
+}
+.insp-close[hidden] {
+  display: none !important;
 }
 
 .insp-empty {
@@ -926,6 +950,7 @@ body.is-layout-correlation .mode-btn#popToggle {
   gap: 10px;
   align-items: center;
   margin-bottom: 12px;
+  padding-right: 84px;
 }
 
 #inspImg {

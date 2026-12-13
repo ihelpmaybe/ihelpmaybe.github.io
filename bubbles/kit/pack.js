@@ -390,14 +390,19 @@
           self.onHover(null);
           return;
         }
-        self.setFocus(d.id);
-        // Coarse / narrow overlay: pin inspector. Wide fine pointer: open chart.
+        // Coarse / narrow overlay: pin inspector (tap again to close). Wide fine: open chart.
         const coarse =
           typeof window.matchMedia === "function" &&
           window.matchMedia("(pointer: coarse)").matches;
         const overlay =
           typeof window.matchMedia === "function" &&
           window.matchMedia("(max-width: 899px)").matches;
+        if ((coarse || overlay) && self.focusId === d.id) {
+          self.setFocus(null);
+          self.onHover(null);
+          return;
+        }
+        self.setFocus(d.id);
         if (coarse || overlay) self.onHover(d);
         else self.onOpen(d);
       });
