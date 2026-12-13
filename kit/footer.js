@@ -518,14 +518,14 @@
         if (!/\/footer\.js(\?|#|$)/i.test(src)) continue;
         const u = new URL(src, location.href);
         if (isLoopbackHost(u.hostname)) {
-          return u.href.replace(/footer\.js(\?[^#]*)?(#.*)?$/i, "footer.css?v=26");
+          return u.href.replace(/footer\.js(\?[^#]*)?(#.*)?$/i, "footer.css?v=27");
         }
         if (u.hostname === "ihelpmaybe.github.io") {
-          return PUB + "/footer.css?v=26";
+          return PUB + "/footer.css?v=27";
         }
       }
     } catch (_) {}
-    return ASSETS + "/footer.css?v=26";
+    return ASSETS + "/footer.css?v=27";
   }
 
   function ensureCss() {

@@ -31,8 +31,8 @@ Hub always links back to https://ihelpmaybe.github.io/
 
 ```html
 <div id="ihmb-footer" data-ihmb-site="perch"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=26" />
-<script src="https://ihelpmaybe.github.io/footer.js?v=26" defer></script>
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=27" />
+<script src="https://ihelpmaybe.github.io/footer.js?v=27" defer></script>
 ```
 
 Skip the tip jar on one page: put `data-ihmb-no-donate` on `#ihmb-footer` (or on `body`).
@@ -41,12 +41,13 @@ Local **hub tree** preview only: put `data-ihmb-hub-preview` on `<html>` so JSON
 
 ## Hardening (one file, all faces)
 
-Bug resistance lives in **hub `footer.js`**, not in each app:
+Bug resistance lives in **hub `footer.js` / `footer.css`**, not in each app:
 
 1. `hubBase()` follows the **script URL**, not the page host.
 2. `assetBase()` refuses loopback product origins even if someone reverts `hubBase`.
 3. File header **DO NOT TAMPER** block — agents must not “simplify” back to `location.origin`.
 4. Console warn if override fires.
+5. `footer.css` resets host `button { width: 100% }` / global `a` color so Copy + links stay a compact rail.
 
 **Do not** audit fifty apps for this bug after a hub push — they already load the CDN script. Thin check only for **vendored** `footer.js` copies / SRI pins (e.g. hex-clout).
 
