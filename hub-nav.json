@@ -668,31 +668,7 @@
     {
       "id": "other",
       "label": "Other",
-      "tiles": [
-        {
-          "id": "pulse-alerts",
-          "visitSlug": "pulse-alerts",
-          "paths": [
-            "/pulse-alerts/"
-          ],
-          "name": "Pulse Automation",
-          "desc": "Your own Telegram bot — ping on big PulseX / HEX swaps",
-          "href": "https://ihelpmaybe.github.io/pulse-alerts/",
-          "icon": "/hub-icons/kit-pulse-alerts.svg",
-          "links": [
-            {
-              "kind": "live",
-              "label": "Live",
-              "href": "https://ihelpmaybe.github.io/pulse-alerts/"
-            },
-            {
-              "kind": "github",
-              "label": "GitHub",
-              "href": "https://github.com/ihelpmaybe/pulse-alerts"
-            }
-          ]
-        }
-      ]
+      "tiles": []
     }
   ]
 }
