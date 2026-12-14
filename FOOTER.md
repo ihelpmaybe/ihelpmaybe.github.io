@@ -1,6 +1,6 @@
 # Shared footer (hub)
 
-One footer for every public face: **tip jar · Hub · survey rail · Socials · X**, then a **flat wrap of app links** (no category headers) from `hub-nav.json`.
+One footer for every public face: **Hub · survey rail · Socials · X**, then a **flat wrap of app links** (no category headers) from `hub-nav.json`. Public tip jar retired.
 
 Keep products current in `hub-nav.json` — do not hardcode a second list in `footer.js`.
 
@@ -24,18 +24,15 @@ Hub always links back to https://ihelpmaybe.github.io/
 - https://ihelpmaybe.github.io/footer.css
 - https://ihelpmaybe.github.io/survey-by-site.json
 - https://ihelpmaybe.github.io/social.json
-- https://ihelpmaybe.github.io/donate.json
 - https://ihelpmaybe.github.io/socials/
 
 ## Drop-in
 
 ```html
 <div id="ihmb-footer" data-ihmb-site="perch"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=27" />
-<script src="https://ihelpmaybe.github.io/footer.js?v=27" defer></script>
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=28" />
+<script src="https://ihelpmaybe.github.io/footer.js?v=28" defer></script>
 ```
-
-Skip the tip jar on one page: put `data-ihmb-no-donate` on `#ihmb-footer` (or on `body`).
 
 Local **hub tree** preview only: put `data-ihmb-hub-preview` on `<html>` so JSON/CSS load same-origin. Product desks on `127.0.0.1` must **not** set that — they keep using the live hub assets.
 
@@ -71,9 +68,7 @@ Until those hrefs are pasted, the product link still appears but lands on the su
 
 | Want | Edit |
 |------|------|
-| Tip address | donate.json (sign + deploy) |
 | Hub / X / socials page URL | social.json (`socials`) |
 | This-page + Demand/Talent map | survey-by-site.json |
 | X group join links on the socials page | social.json (`groupChats`) |
 | Look | footer.css |
-| No tip on one face | `data-ihmb-no-donate` on the mount |

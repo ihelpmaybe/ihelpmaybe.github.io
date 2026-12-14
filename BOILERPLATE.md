@@ -36,11 +36,11 @@ Also: one clear `<h1>`, add the URL to hub `sitemap.xml` + `llms.txt`, hub tile 
 
 ```html
 <div id="ihmb-footer"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=27" />
-<script src="https://ihelpmaybe.github.io/footer.js?v=27" defer></script>
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=28" />
+<script src="https://ihelpmaybe.github.io/footer.js?v=28" defer></script>
 ```
 
-Tip → `donate.json` (sign + deploy). Hub / Surveys / X → `social.json`. Details → [FOOTER.md](./FOOTER.md).
+Hub / Surveys / X → `social.json`. Public tip jar retired. Details → [FOOTER.md](./FOOTER.md).
 
 ## 3. Face theme (Pulse / HEX hero)
 
@@ -98,7 +98,6 @@ Public `js/visits-config.js` is write-only (`countUrl`). Sheet id + read key sta
 
 | Want | Edit |
 |------|------|
-| Tip address | `donate.json` (sign + deploy) |
 | Hub / X / Surveys | `social.json` |
 | Footer look | `footer.css` |
 | Face theme (hero / HEX) | `kit/face-theme.css` · `kit/face-theme.js` |
