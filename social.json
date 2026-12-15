@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "x": {
     "handle": "@StakeHEX5555",
     "url": "https://x.com/StakeHEX5555"
@@ -8,6 +8,10 @@
   "hub": "https://ihelpmaybe.github.io/",
   "surveys": "https://ihelpmaybe.github.io/surveys/",
   "socials": "https://ihelpmaybe.github.io/socials/",
+  "bugReport": {
+    "label": "Report a bug",
+    "url": "https://t.me/PulseBugReportbot"
+  },
   "groupChats": [
     {
       "name": "PulseChain Garden / Memes",

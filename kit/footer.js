@@ -1,5 +1,5 @@
 /**
- * Shared ihelpmaybe footer — Hub + survey rail + Socials + X.
+ * Shared ihelpmaybe footer — Hub + survey rail + Socials + X + Report a bug.
  * Survey rail: "<Product> survey" (that face only) · "All surveys" (hub list).
  * Host: https://ihelpmaybe.github.io/footer.js (+ footer.css · survey-by-site.json)
  *
@@ -79,6 +79,7 @@
   const FALLBACK_SURVEYS = PUB + "/surveys/";
   const FALLBACK_SOCIALS = PUB + "/socials/";
   const FALLBACK_X = "https://x.com/StakeHEX5555";
+  const FALLBACK_BUG = "https://t.me/PulseBugReportbot";
   function cleanHubUrl(raw, fallback) {
     const href = String(raw || "").trim();
     if (!href) return fallback;
@@ -106,6 +107,19 @@
       return u.href;
     } catch (_) {
       return FALLBACK_X;
+    }
+  }
+
+  function cleanBugReportUrl(raw) {
+    const href = String(raw || "").trim();
+    if (!href) return FALLBACK_BUG;
+    try {
+      const u = new URL(href);
+      if (u.protocol !== "https:") return FALLBACK_BUG;
+      if (u.hostname !== "t.me" && u.hostname !== "telegram.me") return FALLBACK_BUG;
+      return u.href;
+    } catch (_) {
+      return FALLBACK_BUG;
     }
   }
 
@@ -403,6 +417,11 @@
         socials: cleanSocialsUrl((data && data.socials) || (data && data.chats)),
         xUrl: cleanXUrl((data && data.x && data.x.url) || FALLBACK_X),
         xHandle: (data && data.x && data.x.handle) || "@StakeHEX5555",
+        bugReportUrl: cleanBugReportUrl(
+          (data && data.bugReport && data.bugReport.url) || FALLBACK_BUG
+        ),
+        bugReportLabel:
+          (data && data.bugReport && data.bugReport.label) || "Report a bug",
       };
     } catch (_) {
       return {
@@ -411,6 +430,8 @@
         socials: FALLBACK_SOCIALS,
         xUrl: FALLBACK_X,
         xHandle: "@StakeHEX5555",
+        bugReportUrl: FALLBACK_BUG,
+        bugReportLabel: "Report a bug",
       };
     }
   }
@@ -425,14 +446,14 @@
         if (!/\/footer\.js(\?|#|$)/i.test(src)) continue;
         const u = new URL(src, location.href);
         if (isLoopbackHost(u.hostname)) {
-          return u.href.replace(/footer\.js(\?[^#]*)?(#.*)?$/i, "footer.css?v=28");
+          return u.href.replace(/footer\.js(\?[^#]*)?(#.*)?$/i, "footer.css?v=29");
         }
         if (u.hostname === "ihelpmaybe.github.io") {
-          return PUB + "/footer.css?v=28";
+          return PUB + "/footer.css?v=29";
         }
       }
     } catch (_) {}
-    return ASSETS + "/footer.css?v=28";
+    return ASSETS + "/footer.css?v=29";
   }
 
   function ensureCss() {
@@ -482,12 +503,14 @@
       '<span class="ihmb-footer-survey-rail" aria-label="Surveys"></span>' +
       '<a class="ihmb-footer-link ihmb-footer-socials" rel="noopener">Socials</a>' +
       '<a class="ihmb-footer-link ihmb-footer-x" target="_blank" rel="noopener noreferrer">X</a>' +
+      '<a class="ihmb-footer-link ihmb-footer-bug" target="_blank" rel="noopener noreferrer">Report a bug</a>' +
       "</span>";
 
     const hubA = root.querySelector(".ihmb-footer-hub");
     const rail = root.querySelector(".ihmb-footer-survey-rail");
     const socialsA = root.querySelector(".ihmb-footer-socials");
     const xA = root.querySelector(".ihmb-footer-x");
+    const bugA = root.querySelector(".ihmb-footer-bug");
     const downloads = root.querySelector(".ihmb-footer-downloads");
     const start = root.querySelector(".ihmb-footer-start");
 
@@ -496,6 +519,9 @@
     xA.href = social.xUrl;
     xA.textContent = "X";
     xA.setAttribute("title", social.xHandle);
+    bugA.href = social.bugReportUrl || FALLBACK_BUG;
+    bugA.textContent = social.bugReportLabel || "Report a bug";
+    bugA.setAttribute("title", "Open Telegram bug report bot");
     paintAppsNav(root, nav);
 
     if (rail && surveyRail) {

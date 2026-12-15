@@ -1,6 +1,8 @@
 # Shared footer (hub)
 
-One footer for every public face: **Hub · survey rail · Socials · X**, then a **flat wrap of app links** (no category headers) from `hub-nav.json`. Public tip jar retired.
+One footer for every public face: **Hub · survey rail · Socials · X · Report a bug**, then a **flat wrap of app links** (no category headers) from `hub-nav.json`. Public tip jar retired.
+
+**Report a bug** opens Telegram [@PulseBugReportbot](https://t.me/PulseBugReportbot) (URL in `social.json` → `bugReport`). Change once there — all faces that load hub `footer.js` pick it up.
 
 Keep products current in `hub-nav.json` — do not hardcode a second list in `footer.js`.
 
@@ -10,7 +12,7 @@ Survey rail (per page):
 - **`<Product> survey`** — that face’s feedback form (from `survey-by-site.json`)
 - **All surveys** — full surveys hub list
 
-Survey Telegram bot ([@PulseChainSurveyBot](https://t.me/PulseChainSurveyBot)) lives on the Surveys face + Pulse Me directory — not in the shared footer.
+Survey Telegram bot ([@PulseChainSurveyBot](https://t.me/PulseChainSurveyBot)) lives on the Surveys face + Pulse Me directory — not in the shared footer. The **bug report** bot is in the shared footer (separate from surveys).
 
 Socials is a normal link to its own page (`/socials/`), not a popup.
 
@@ -30,8 +32,8 @@ Hub always links back to https://ihelpmaybe.github.io/
 
 ```html
 <div id="ihmb-footer" data-ihmb-site="perch"></div>
-<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=28" />
-<script src="https://ihelpmaybe.github.io/footer.js?v=28" defer></script>
+<link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=29" />
+<script src="https://ihelpmaybe.github.io/footer.js?v=29" defer></script>
 ```
 
 Local **hub tree** preview only: put `data-ihmb-hub-preview` on `<html>` so JSON/CSS load same-origin. Product desks on `127.0.0.1` must **not** set that — they keep using the live hub assets.
