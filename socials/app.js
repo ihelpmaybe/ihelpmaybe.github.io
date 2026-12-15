@@ -1,6 +1,6 @@
 (() => {
   const wall = document.getElementById("wall");
-  const ROOM_URLS = [new URL("./rooms.json?v=49", location.href).href];
+  const ROOM_URLS = [new URL("./rooms.json?v=50", location.href).href];
   const THEME_KEY = "socials-theme";
   const THEMES = {
     pulse: {

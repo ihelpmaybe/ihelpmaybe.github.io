@@ -2,7 +2,7 @@
   "title": "PulseChain Socials",
   "tagline": "X groups, X accounts, official + community Telegram, and Reddit — links only.",
   "source": "social.json groupChats + Garden links social + official Telegram/Reddit",
-  "updated": "2026-12-07",
+  "updated": "2026-12-15",
   "rooms": [
     {
       "name": "PulseChain Garden / Memes",
@@ -480,6 +480,16 @@
       "icon": "./assets/tg/tg-hexarabia.jpg",
       "group": "Languages",
       "note": "Arabic"
+    },
+    {
+      "name": "HEX TV live alerts",
+      "url": "https://t.me/HEX_TV_GUIDE_BOT",
+      "platform": "telegram",
+      "kind": "bot",
+      "official": false,
+      "icon": "./assets/hex-mark.png",
+      "group": "Community",
+      "note": "Ping when someone goes live"
     },
     {
       "name": "r/Pulsechain",
