@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <style>html,body{background:#000;color:#e8e8e8;margin:0}</style>
+  <title>HEX TV Guide — PulseChain · ihelpmaybe</title>
+  <meta name="description" content="HEX community livestreams, upcoming shows, recent videos, and offline channels on PulseChain. Not financial advice.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ihelpmaybe.github.io/hex-tv-guide/">
+  <link rel="sitemap" type="application/xml" href="https://ihelpmaybe.github.io/hex-tv-guide/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="HEX TV Guide RSS" href="https://ihelpmaybe.github.io/hex-tv-guide/data/feed.rss">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ihelpmaybe">
+  <meta property="og:url" content="https://ihelpmaybe.github.io/hex-tv-guide/">
+  <meta property="og:title" content="HEX TV Guide — PulseChain · ihelpmaybe">
+  <meta property="og:description" content="HEX community livestreams, upcoming shows, recent videos, and offline channels. Not financial advice.">
+  <meta property="og:image" content="https://ihelpmaybe.github.io/hex-tv-guide/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HEX TV Guide — PulseChain · ihelpmaybe">
+  <meta name="twitter:description" content="HEX community livestreams, upcoming shows, recent videos, and offline channels. Not financial advice.">
+  <meta name="twitter:image" content="https://ihelpmaybe.github.io/hex-tv-guide/og.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "HEX TV Guide",
+    "alternateName": "hex-tv-guide",
+    "url": "https://ihelpmaybe.github.io/hex-tv-guide/",
+    "description": "HEX community livestreams, upcoming shows, recent videos, and offline channels. Not financial advice.",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Web",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "ihelpmaybe",
+      "url": "https://ihelpmaybe.github.io/"
+    }
+  }
+  </script>
+
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="kit/guide-bars.css?v=13">
+  <link rel="stylesheet" href="css/app.css?v=47">
+</head>
+<body data-ihmb-site="guide">
+  <a class="skip" href="#main">Skip to guide</a>
+  <section id="live-section" class="live-hero" hidden>
+    <h2>LIVE</h2>
+    <p class="note">Nobody live right now.</p>
+    <div class="grid" id="live"></div>
+  </section>
+  <header class="board-chrome" id="lt-guide-bars" aria-label="HEX TV Guide feeds">
+    <div class="ticker" id="lt-live-bar" hidden>
+      <div class="ticker-track" id="lt-live-track"></div>
+    </div>
+    <div class="price-ticker">
+      <div class="brand-block">
+        <img class="brand-mark" src="assets/hex-mark.png" width="32" height="32" alt="" />
+        <div class="brand-copy">
+          <h1>HEX TV Guide</h1>
+          <a class="alerts-link" id="live-alerts" hidden target="_blank" rel="noopener noreferrer">Telegram when someone goes live</a>
+        </div>
+      </div>
+      <div class="price-crawl" aria-label="PulseChain prices">
+        <div class="ticker-track" id="lt-price-track"></div>
+      </div>
+    </div>
+    <div class="news-ticker" id="lt-news-ticker">
+      <div class="news-crawl" aria-label="News">
+        <div class="ticker-track" id="lt-news-track" aria-live="polite">
+          <span class="tick muted">NEWS · Loading headlines…</span>
+        </div>
+      </div>
+      <button type="button" id="refresh-feed" class="meta-refresh"><span class="btn-label">Refresh</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+  <section id="upcoming-section">
+    <h2>UPCOMING</h2>
+    <p class="note">Nothing scheduled.</p>
+    <div class="grid" id="upcoming"></div>
+  </section>
+
+  <section id="offline-section">
+    <h2>OFFLINE</h2>
+    <p class="note">No channels yet.</p>
+    <div class="grid" id="offline"></div>
+    <div class="more-wrap">
+      <button type="button" id="show-more" hidden aria-controls="offline" aria-expanded="false"><span class="btn-label">View more</span></button>
+      <button type="button" id="show-less" hidden aria-controls="offline" aria-expanded="true"><span class="btn-label">Show less</span></button>
+    </div>
+  </section>
+
+  <section id="featured-section">
+    <h2>FEATURED</h2>
+    <p class="note">Nothing featured.</p>
+    <div class="grid" id="featured"></div>
+  </section>
+
+  <section id="video-section">
+    <h2>VIDEOS</h2>
+    <p class="note">No recent videos.</p>
+    <div class="grid" id="videos"></div>
+  </section>
+
+  <section id="twitch-section">
+    <h2>TWITCH</h2>
+    <p class="note">No channels.</p>
+    <div class="grid" id="twitch"></div>
+  </section>
+
+  <section id="tiktok-section">
+    <h2>TIKTOK</h2>
+    <p class="note">No clips.</p>
+    <div class="grid" id="tiktok"></div>
+  </section>
+
+  <section id="community">
+    <h2>COMMUNITY</h2>
+    <div class="grid" id="community-grid"></div>
+  </section>
+
+  <section id="reddit-section">
+    <h2>REDDIT</h2>
+    <p class="note">No subreddits.</p>
+    <div class="grid" id="reddit"></div>
+  </section>
+  </main>
+
+  <nav class="site-foot" aria-label="Site links">
+    <p class="foot-tagline">
+      Not financial advice.
+      · <a href="https://t.me/HEX_TV_GUIDE_BOT" target="_blank" rel="noopener noreferrer">Telegram alerts</a>
+      · <a href="https://docs.google.com/spreadsheets/d/1cye_PUjUmvki5-V7wlj7Z66XpYA6RaBdFjyHIxZlrhY/edit" target="_blank" rel="noopener noreferrer">Suggest a channel</a>
+      · <a href="data/feed.rss">RSS</a>
+      · <a href="analytics.html">Analytics</a>
+    </p>
+    </nav>
+  <div id="ihmb-footer" data-ihmb-site="guide" data-ihmb-no-donate role="presentation"></div>
+
+  <link rel="stylesheet" href="https://ihelpmaybe.github.io/footer.css?v=14">
+  <script src="https://ihelpmaybe.github.io/footer.js?v=14" defer></script>
+  <script>
+        window.IHMB_GUIDE_BARS = {
+      feedFromHost: true,
+      configUrl: "https://ihelpmaybe.github.io/hex-tv-guide/data/bars-config.json",
+      paperboyUrl: "https://ihelpmaybe.github.io/hex-tv-guide/data/paperboy.json",
+    };
+  </script>
+  <script src="js/board.js?v=9"></script>
+  <script src="kit/guide-bars.js?v=14" defer></script>
+  <script src="js/app.js?v=48" defer></script>
+</body>
+</html>
