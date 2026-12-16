@@ -26,6 +26,7 @@ window.IHMB_VISIT_SITES = [
   { slug: "bubbles", label: "Bubbles", path: "/bubbles/" },
   { slug: "hex-church", label: "Hex Church", path: "/hex-church/" },
   { slug: "just-the-tip", label: "Just The Tip", path: "/Just-The-Tip/" },
+  { slug: "lovense-emu", label: "Lovense emu", path: "/lovense-emu/" },
   { slug: "pulsetape", label: "PulseTape", path: "" },
   { slug: "surveys", label: "Surveys", path: "/surveys/" },
   { slug: "socials", label: "PulseChain Socials", path: "/socials/" },
