@@ -51,8 +51,8 @@
   height: 32px;
   border-radius: 0;
   object-fit: contain;
-  background: #000;
-  border: 1px solid #fff;
+  background: transparent;
+  border: 0;
   flex: none;
 }
 
