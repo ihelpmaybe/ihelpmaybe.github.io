@@ -36,7 +36,7 @@ Editor Save publishes config + news to the Guide data files only. Kit JS/CSS upd
     /* optional: showPrices: false on chart faces */
   };
 </script>
-<script src="https://ihelpmaybe.github.io/kit/guide-bars.js?v=3" defer></script>
+<script src="https://ihelpmaybe.github.io/kit/guide-bars.js?v=11" defer></script>
 ```
 
 Defaults already point at the Guide feed, shared config, and Paperboy. Override only when a face must hide a bar (`showPrices: false`) or when HEX TV Guide paints live itself (`feedFromHost: true`).
