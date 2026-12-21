@@ -335,7 +335,7 @@
     try {
       const u = new URL(href);
       if (u.protocol !== "https:") return null;
-      if (u.hostname !== "ihelpmaybe.github.io") return null;
+      if (u.hostname !== "ihelpmaybe.github.io" && u.hostname !== "hexstreamers.com") return null;
       return u.href;
     } catch (_) {
       return null;
