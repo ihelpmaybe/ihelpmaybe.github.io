@@ -10,8 +10,11 @@
   let kindFilter = "all";
 
   function safeUrl(u) {
+    if (typeof u !== "string") return "";
+    const raw = u.trim();
+    if (!raw) return "";
     try {
-      const x = new URL(String(u), window.location.href);
+      const x = new URL(raw, window.location.href);
       if (x.protocol === "https:" || x.protocol === "http:") return x.href;
     } catch (_) {}
     return "";
